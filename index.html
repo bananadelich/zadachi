@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr" data-theme="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -116,10 +116,10 @@ main{flex:1;overflow-y:auto;padding:0 16px 28px;-webkit-overflow-scrolling:touch
 .btn-add{flex:none;height:48px;width:52px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
 .src-row{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
 .src-row::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
-.src-row .lbl{font-size:13px;color:var(--muted);flex:none;margin-right:2px}
+.src-row .lbl{font-size:13px;color:var(--muted);flex:none;margin-inline-end:2px}
 .chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap;line-height:1.3}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip .n{color:var(--faint);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip .n{color:var(--faint);margin-inline-start:5px;font-variant-numeric:tabular-nums}
 .chip[aria-pressed="true"] .n{color:inherit;opacity:.65}
 
 .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px 0 4px}
@@ -136,19 +136,19 @@ main{flex:1;overflow-y:auto;padding:0 16px 28px;-webkit-overflow-scrolling:touch
 
 .row{display:flex;gap:12px;align-items:flex-start;padding:12px 12px 12px 12px;border-top:1px solid var(--line);position:relative}
 .row:first-child{border-top:0}
-.row.urgent::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--danger)}
+.row.urgent::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--danger)}
 .check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;padding:0;color:transparent;transition:border-color .15s,background .15s}
 .check:hover{border-color:var(--done);color:var(--done)}
 .row.is-done .check{background:var(--done);border-color:var(--done);color:var(--surface)}
 .row.is-cancel .check{background:var(--cancel-soft);border-color:var(--cancel-soft);color:var(--cancel)}
-.row-body{flex:1;min-width:0;background:none;border:0;text-align:left;padding:2px 0 0}
+.row-body{flex:1;min-width:0;background:none;border:0;text-align:start;padding:2px 0 0}
 .row-title{font-weight:500;overflow-wrap:anywhere}
 .row.is-cancel .row-title{text-decoration:line-through;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;margin-top:3px;font-size:13px;color:var(--muted);row-gap:2px}
 .meta span+span::before{content:"·";margin:0 7px;color:var(--faint)}
 .meta .over{color:var(--danger);font-weight:500}
 .meta .soon{color:var(--wait);font-weight:500}
-.ex{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.ex{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 6px;vertical-align:2px;margin-inline-start:4px}
 
 .pill{flex:none;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap;line-height:1.3}
 .st-new{color:var(--new);background:var(--new-soft)}
@@ -164,13 +164,13 @@ main{flex:1;overflow-y:auto;padding:0 16px 28px;-webkit-overflow-scrolling:touch
 .empty p{margin:0 auto;max-width:34ch}
 
 .proj-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.proj{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.proj{display:block;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
 .proj-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .proj-title{font-weight:600;font-size:17px;overflow-wrap:anywhere}
 .bar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .next{margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
-.next li::before{content:"";display:inline-block;width:10px;height:10px;border:1.5px solid var(--faint);border-radius:3px;margin-right:8px;vertical-align:-1px}
+.next li::before{content:"";display:inline-block;width:10px;height:10px;border:1.5px solid var(--faint);border-radius:3px;margin-inline-end:8px;vertical-align:-1px}
 
 .summary{margin:4px 2px 0;font-size:14px;color:var(--muted)}
 .summary b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -227,7 +227,7 @@ select.inp{appearance:auto}
 .cl-add{display:flex;gap:8px;margin-top:10px}
 .btn-small{flex:none;height:44px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;padding:0 14px;font-size:15px}
 .mini{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.mini-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:var(--surface);padding:10px 12px;font-size:15px}
+.mini-row{display:flex;gap:10px;align-items:center;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:var(--surface);padding:10px 12px;font-size:15px}
 .mini-row:first-child{border-top:0}
 .mini-row span:last-child{overflow-wrap:anywhere}
 .hint{color:var(--muted);font-size:14px;margin:0}
@@ -246,7 +246,7 @@ nav.tabs[hidden]{display:none}
 .gate{text-align:center;padding:40px 8px;max-width:420px;margin:0 auto}
 .gate h2{font-family:var(--font-display);font-weight:600;font-size:18px;margin:0 0 10px;text-wrap:balance}
 .gate p{color:var(--muted);margin:0 0 18px}
-.gate .err{color:var(--danger);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-align:left}
+.gate .err{color:var(--danger);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-align:start}
 .big-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:16px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .arch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px}
@@ -260,7 +260,7 @@ nav.tabs[hidden]{display:none}
 .khead span{font-size:12px;color:var(--muted)}
 .khead .kcount{flex:none;min-width:26px;height:26px;border-radius:999px;background:var(--done-soft);color:var(--done);font-weight:700;font-size:13px;display:grid;place-items:center;font-variant-numeric:tabular-nums;padding:0 7px}
 .kcards{display:flex;flex-direction:column;gap:8px}
-.kcard{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 11px;box-shadow:0 1px 2px rgba(20,28,50,.05)}
+.kcard{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 11px;box-shadow:0 1px 2px rgba(20,28,50,.05)}
 .kcard.has-pc{box-shadow:inset 3px 0 0 var(--pc),0 1px 2px rgba(20,28,50,.05)}
 .kmark{flex:none;width:20px;height:20px;border-radius:50%;background:var(--done);color:var(--surface);display:grid;place-items:center;margin-top:1px}
 .kmark svg{width:12px;height:12px}
@@ -273,11 +273,11 @@ nav.tabs[hidden]{display:none}
 .kmore{justify-content:center;background:none;border-style:dashed;min-height:120px}
 
 /* project colors: --pc / --pcs are set inline from the project's color */
-.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:7px;vertical-align:1px;flex:none}
-.meta .ptag{font-style:normal;color:var(--pc);background:var(--pcs);border-radius:6px;padding:0 7px 0 6px;margin-right:8px;font-weight:600;display:inline-flex;align-items:center;max-width:100%}
-.meta .ptag .pdot{width:7px;height:7px;margin-right:5px;vertical-align:0}
+.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-inline-end:7px;vertical-align:1px;flex:none}
+.meta .ptag{font-style:normal;color:var(--pc);background:var(--pcs);border-radius:6px;padding:0 7px 0 6px;margin-inline-end:8px;font-weight:600;display:inline-flex;align-items:center;max-width:100%}
+.meta .ptag .pdot{width:7px;height:7px;margin-inline-end:5px;vertical-align:0}
 .pill.pc{color:var(--pc);background:var(--pcs)}
-.proj{box-shadow:inset 5px 0 0 var(--pc);padding-left:19px}
+.proj{box-shadow:inset 5px 0 0 var(--pc);padding-inline-start:19px}
 .proj .bar i{background:var(--pc)}
 .next li::before{border-color:var(--pc)}
 .swatches{display:flex;flex-wrap:wrap;gap:9px}
@@ -295,11 +295,11 @@ nav.tabs[hidden]{display:none}
 .kmark:hover{border-color:var(--done);color:var(--done)}
 .kmark.on{background:var(--done);border-color:var(--done);color:var(--surface)}
 .kcard.is-cancel .kmark{background:var(--cancel-soft);border-color:var(--cancel-soft);color:var(--cancel)}
-.kbody{border:0;background:none;text-align:left;padding:0;min-width:0;flex:1;display:flex;flex-direction:column}
+.kbody{border:0;background:none;text-align:start;padding:0;min-width:0;flex:1;display:flex;flex-direction:column}
 .kcard[draggable="true"]{cursor:grab}
 .kcard.dragging{opacity:.45}
 .kcol.drop{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;vertical-align:1px}
 .kbadges{display:flex;gap:4px;flex:none}
 .khead .kcount.kc-cancel{background:var(--cancel-soft);color:var(--cancel)}
 .kempty{margin:4px 2px;color:var(--faint);font-size:13px}
@@ -317,6 +317,21 @@ nav.tabs[hidden]{display:none}
   .kcol{flex:none;min-width:0}
 }
 @media (min-width:1100px){ .board.tb{grid-template-columns:repeat(6,minmax(0,1fr))} }
+/* Journal language and appearance */
+.prefs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;margin-block-end:6px}
+.prefs button,.translate-btn{font:inherit;font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);cursor:pointer}
+.prefs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:root[data-theme=paper]{--bg:#F5F1E8;--surface:#FFFCF6;--surface-2:#EFE8DC;--ink:#222A30;--muted:#51615C;--faint:#626B66;--line:#DFD6C8;--accent:#234A3D;--accent-soft:#E0EAE0;--doing:#234A3D;--doing-soft:#E0EAE0;--shadow:0 2px 6px #392b1512,0 12px 28px #392b1510;color-scheme:light}
+:root[data-theme=slate]{--bg:#1C2629;--surface:#253235;--surface-2:#202D2F;--ink:#FBF2DF;--muted:#CED4C9;--faint:#A8B5AC;--line:#485851;--accent:#B2D3BE;--accent-ink:#172D25;--accent-soft:#354B42;--doing:#C3E5CF;--doing-soft:#355247;--new:#DADAD3;--new-soft:#3E4543;--done:#A9E3BC;--done-soft:#365043;--wait:#F8D594;--wait-soft:#55452E;--later:#E0CFF1;--later-soft:#4E405C;--cancel:#D0D6CF;--cancel-soft:#3A4844;--danger:#FFADA3;color-scheme:dark}
+:root[lang=ar]{--font-body:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;--font-display:var(--font-body)}
+:root[dir=rtl] .row.urgent::before{border-radius:3px 0 0 3px}
+:root[dir=rtl] .proj{box-shadow:inset -5px 0 0 var(--pc)}
+:root[dir=rtl] .back{direction:rtl}
+:root[dir=rtl] .title-input,:root[dir=rtl] #f-notes{unicode-bidi:plaintext}
+.translation-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.translation-box p,.translation-box ul{margin-block:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.translation-box a{color:var(--accent)}
+:root[data-theme=paper]{--new:#596071;--new-soft:#ECEEF3;--wait:#8A5000;--wait-soft:#F9E8C8;--later:#615081;--later-soft:#EAE1F2;--done:#236244;--done-soft:#DCE9DF;--cancel:#626769;--cancel-soft:#ECEAE5;--danger:#AA302A}
 </style>
 </head>
 <body>
@@ -326,7 +341,7 @@ nav.tabs[hidden]{display:none}
       <h1>Журнал задач</h1>
       <div class="date" id="head-date"></div>
     </div>
-    <div class="tally" id="tally" aria-live="polite"></div>
+    <div class="head-right"><div id="prefs" class="prefs"></div><div class="tally" id="tally" aria-live="polite"></div></div>
   </header>
   <div class="banner" id="banner" hidden></div>
   <main id="main"></main>
@@ -374,23 +389,140 @@ const firebaseConfig = {
 
 (function(){
 "use strict";
+/* Language and theme preferences do not change stored task data. */
+const AR = Object.freeze({", выполнено":"، اكتمل",", отменено:":"، أُلغي:",", уже были:":"، موجود مسبقًا:","· за 30 дней:":"· خلال ٣٠ يومًا:","· записано":"· سُجّل في","· последнее изменение":"· آخر تعديل","). Попробуй ещё раз.":"). حاول مرة أخرى.","Аккаунт":"الحساب","Активные":"نشطة","активных":"نشطة","Активных задач нет":"لا توجد مهام نشطة","Архив":"الأرشيف","Архив пока пуст":"الأرشيف فارغ حتى الآن","База не пускает: проверь правила Firestore (шаг 4 инструкции).":"تعذّر الوصول إلى قاعدة البيانات. راجع قواعد Firestore (الخطوة الرابعة).","База не пускает. Проверь правила Firestore (шаг 4 инструкции) и обнови страницу.":"تعذّر الوصول إلى قاعدة البيانات. راجع قواعد Firestore (الخطوة الرابعة) ثم حدّث الصفحة.","Без названия":"بدون عنوان","Без проекта":"بدون مشروع","Бесплатный лимит Firebase на сегодня исчерпан. Завтра всё заработает снова.":"تم بلوغ الحد المجاني اليومي في Firebase. جرّب مجددًا غدًا.","Бирюзовый":"فيروزي","В работе":"قيد التنفيذ","В тексте не нашлось задач.":"لم يُعثر على مهام في النص.","В этом статусе сейчас нет задач.":"لا توجد مهام بهذه الحالة الآن.","Вернуть в работу":"إعادة إلى العمل","Весь архив →":"عرض الأرشيف الكامل ←","Вид":"العرض","Возвращено в работу":"أُعيدت إلى العمل","Войди своим Google-аккаунтом. Каждый аккаунт видит только свои задачи, так что чужие люди твой журнал не увидят.":"سجّل الدخول بحساب Google. لكل حساب مهامه الخاصة.","Войти через Google":"تسجيل الدخول باستخدام Google","Все":"الكل","Вставить задачи":"لصق المهام","Вставь скопированные задачи":"ألصق المهام المنسوخة","Вставь сюда текст, скопированный кнопкой «Скопировать все задачи»":"ألصق هنا النص الذي نسخته بزر «نسخ جميع المهام»","Вход в журнал":"تسجيل الدخول إلى السجل","Вход выполнен:":"تم تسجيل الدخول باسم:","Вход через Google не включён. В Firebase открой Authentication → Sign-in method и включи Google.":"تسجيل الدخول باستخدام Google غير مفعّل. فعّله في Firebase من Authentication ← Sign-in method.","Вчера":"أمس","Вчера,":"أمس،","Выдели и скопируй текст":"حدّد النص وانسخه","Выйти":"تسجيل الخروج","Выполнено":"مكتمل","готово":"مكتملة","Готово":"مكتملة","Готово, задача в архиве":"اكتملت المهمة ونُقلت إلى الأرشيف","день":"يوم","Детали, договорённости, контакты, что уточнить":"التفاصيل والاتفاقات وجهات الاتصال وما يحتاج إلى توضيح","дней":"أيام","дня":"يوم","до":"حتى","Добавить":"إضافة","Добавить пункт":"إضافة بند","Доска":"لوحة","есть нюансы":"توجد ملاحظات","Жду":"بانتظار الرد","Жду ответа или материалов":"بانتظار رد أو مواد","Жёлтый":"أصفر","Журнал ещё не подключён к базе":"السجل غير متصل بقاعدة البيانات","Журнал задач":"سجل المهام","за 7 дней":"خلال ٧ أيام","За 7 дней выполнено:":"المهام المكتملة خلال ٧ أيام:","Завершённые":"مكتملة","Загружаю задачи…":"جارٍ تحميل المهام…","Загружаю…":"جارٍ التحميل…","Задача":"مهمة","Задача добавлена в проект:":"أُضيفت مهمة إلى المشروع:","Задача удалена":"حُذفت المهمة","Задачи":"المهام","Задачи проекта":"مهام المشروع","задачу":"المهمة","Закрыть":"إغلاق","Записано":"سُجّلت في","Записать задачу":"حفظ المهمة","Запиши поручение в поле сверху и нажми Enter. Выполненные задачи лежат в архиве по дням.":"اكتب المهمة في الحقل العلوي واضغط Enter. تجد المهام المكتملة في الأرشيف مرتبة حسب اليوم.","Здесь лежат примеры, чтобы было видно, как всё устроено.":"هذه أمثلة توضح طريقة استخدام السجل.","Здесь пусто":"لا شيء هنا","Зелёный":"أخضر","из":"من","Изменён цвет проекта":"تغيّر لون المشروع","Изменено":"عُدّل","Изменены нюансы":"عُدّلت الملاحظات","История изменений":"سجل التعديلات","Красный":"أحمر","Крупный":"كبير","Мелкий":"صغير","На компьютере карточки можно перетаскивать между колонками. На телефоне нажми на карточку и выбери статус.":"على الكمبيوتر، اسحب البطاقات بين الأعمدة. على الهاتف، افتح البطاقة واختر الحالة.","Нажми ещё раз, чтобы удалить":"اضغط مرة أخرى للتأكيد","Название":"العنوان","Название: «":"العنوان: «","Например: заказать буклеты":"مثال: اطلب المنشورات","Настройки Firebase не подходят:":"إعدادات Firebase غير صالحة:","Не начато":"لم تبدأ","Не получилось войти (":"تعذّر تسجيل الدخول (","Не удалось сохранить. Проверь связь и попробуй ещё раз.":"تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.","Неверный apiKey в настройках. Скопируй блок firebaseConfig из Firebase заново.":"مفتاح Firebase غير صالح. انسخ إعدادات firebaseConfig من Firebase مرة أخرى.","неизвестная ошибка":"خطأ غير معروف","Нет доступа к хранилищу: изменения не сохранились.":"لا يوجد إذن بالوصول إلى التخزين. لم تُحفظ التعديلات.","Нет связи с базой. Задачи сохраняются на устройстве и отправятся, когда появится интернет.":"الاتصال بقاعدة البيانات غير متاح. ستُرسل التعديلات المحفوظة محليًا عند عودة الإنترنت.","Нет связи с Google. Проверь интернет или включи VPN.":"لا يوجد اتصال بـ Google. تحقّق من اتصال الإنترنت.","Ничего не найдено":"لم يُعثر على نتائج","Новая задача проекта":"مهمة جديدة في المشروع","Новое поручение":"مهمة جديدة","Новый проект":"مشروع جديد","Новый проект, например «Выставка»":"مشروع جديد، مثل «المعرض»","Новый пункт":"بند جديد","Нюансы":"ملاحظات","Оранжевый":"برتقالي","От кого":"من","От кого:":"من:","Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.":"افتح index.html وأدرج إعدادات firebaseConfig من لوحة Firebase بين علامتَي بداية الإعدادات ونهايتها (الخطوة الخامسة).","Отложено":"مؤجلة","отменено":"ملغاة","Отменено":"ملغاة","Отменить":"تراجع","Отметить выполненной":"وضع علامة «مكتملة»","Отмечай задачи выполненными, и они будут собираться здесь по дням.":"عند إكمال المهام ستظهر هنا مرتبة حسب اليوم.","Отмечено как срочное":"عُلّمت على أنها عاجلة","Отчёт за день скопирован":"نُسخ التقرير اليومي","Перенесено задач:":"المهام المنقولة:","Перенести задачи":"نقل المهام","Перенос задач":"نقل المهام","Перенос и резервная копия":"النقل والنسخ الاحتياطي","Поиск по архиву":"البحث في الأرشيف","Показать более ранние дни":"عرض أيام أقدم","Попробуй другое слово.":"جرّب كلمة أخرى.","пример":"مثال","Примеры удалены":"حُذفت الأمثلة","проект":"مشروع","Проект":"مشروع","Проект — большое дело из многих пунктов: выставка, переезд офиса, запуск. Создай его в поле сверху и распиши, что в него входит.":"المشروع عمل كبير يتألف من عدة بنود، مثل معرض أو نقل مكتب. أنشئ مشروعًا في الحقل العلوي ثم أضف بنوده.","Проект удалён":"حُذف المشروع","Проект:":"المشروع:","Проектов пока нет":"لا توجد مشاريع بعد","Проекты":"المشاريع","просрочено":"متأخرة","просрочено на":"تأخر بمقدار","Пункт выполнен:":"اكتمل البند:","Пункт добавлен:":"أُضيف بند:","Пункт изменён:":"عُدّل البند:","Пункт снова не выполнен:":"أُعيد فتح البند:","Пункт удалён:":"حُذف البند:","пунктов пока нет":"لا توجد بنود بعد","пункты":"بنود","Пункты":"البنود","Пункты выше — для мелочей. Если у части проекта есть свой срок и статус, сделай её задачей проекта.":"أضف التفاصيل الصغيرة كبنود. إذا كان لأحد أجزاء المشروع موعد وحالة مستقلان، فأنشئ له مهمة منفصلة.","Пусто":"فارغ","Разделы":"الأقسام","Размер интерфейса":"حجم الواجهة","Розовый":"وردي","Руководитель":"المدير","Связь с базой прервалась. Обнови страницу.":"انقطع الاتصال بقاعدة البيانات. حدّث الصفحة.","сделано сегодня":"اكتملت اليوم","Сегодня":"اليوم","Сегодня,":"اليوم،","Синий":"أزرق","Скопировано задач:":"المهام المنسوخة:","Скопировать все задачи":"نسخ جميع المهام","Скопировать отчёт":"نسخ التقرير","Снята отметка «Срочно»":"أُزيلت علامة «عاجلة»","Создать проект":"إنشاء مشروع","Список":"قائمة","Средний":"متوسط","Срок":"الموعد","срок завтра":"الموعد غدًا","срок сегодня":"الموعد اليوم","Срок убран":"أُزيل الموعد","Срок:":"الموعد:","срочно":"عاجلة","Срочно":"عاجلة","Статус":"الحالة","Статус:":"الحالة:","Текст отчёта":"نص التقرير","Текст пункта":"نص البند","Текст с задачами":"نص المهام","Убрано «от кого»":"أُزيل اسم مُسنِد المهمة","Убрано из проекта":"أُزيلت من المشروع","Удалить":"حذف","Удалить примеры":"حذف الأمثلة","Удалить пункт":"حذف البند","Фильтр по статусу":"التصفية حسب الحالة","Фиолетовый":"بنفسجي","Хранилище заполнено. Удали старые задачи из архива, чтобы записывать новые.":"مساحة التخزين ممتلئة. احذف مهام قديمة من الأرشيف لإتاحة مساحة.","Цвет проекта":"لون المشروع","Что входит в проект":"بنود المشروع","Что поручили?":"ما المهمة؟","Чтобы перенести задачи из журнала в Claude, нажми там «Скопировать все задачи» внизу архива, а здесь нажми «Вставить задачи».":"لنقل المهام من سجل Claude، اختر هناك «نسخ جميع المهام» أسفل الأرشيف، ثم اختر هنا «لصق المهام».","Это не похоже на скопированные задачи. Скопируй их заново кнопкой «Скопировать все задачи» и вставь целиком.":"لا يبدو أن هذا النص يحتوي على مهام منسوخة. انسخها مجددًا بزر «نسخ جميع المهام» ثم ألصق النص بالكامل.","Этот адрес не разрешён для входа. В Firebase открой Authentication → Settings → Authorized domains и добавь":"هذا العنوان غير مصرّح به لتسجيل الدخول. افتح Authentication ← Settings ← Authorized domains في Firebase ثم أضف"});
+let lang = lsGet('lang') === 'ar' ? 'ar' : 'ru';
+let theme = ['paper','slate','original'].includes(lsGet('theme')) ? lsGet('theme') : 'paper';
+const bilingual = (ru, ar) => lang === 'ar' ? ar : ru;
+const localChunk = s => s.replace(/\S(?:.*\S)?/u, k => Object.hasOwn(AR,k) ? AR[k] : k);
+const T = s => lang === 'ar' ? s.replace(/[^<>"'\n]+/g, localChunk) : s;
+const staticUI = [];
+function initializeStaticUI(){
+  const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  while(nodes.nextNode()){
+    const n=nodes.currentNode, raw=n.nodeValue;
+    if (/[А-Яа-яЁё]/u.test(raw)) staticUI.push(() => { n.nodeValue=T(raw); });
+  }
+  for(const el of document.querySelectorAll('[aria-label],[placeholder]')){
+    for(const attr of ['aria-label','placeholder']){
+      const raw=el.getAttribute(attr); if(raw && /[А-Яа-яЁё]/u.test(raw)) staticUI.push(() => el.setAttribute(attr,T(raw)));
+    }
+  }
+}
+function applyAppearance(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dataset.theme=theme;
+  document.querySelector('meta[name=theme-color]').setAttribute('content', {paper:'#F5F1E8',slate:'#1C2629',original:'#2c47d1'}[theme]);
+  document.title=T('Журнал задач');
+  staticUI.forEach(fn => fn());
+  renderPrefs();
+}
+function renderPrefs(){
+  const prefs=document.querySelector('#prefs');
+  prefs.innerHTML=[['ru','Русский'],['ar','العربية']].map(([key,label])=>
+    '<button type="button" lang="'+key+'" data-act="lang" data-lang="'+key+'" aria-pressed="'+(lang===key)+'">'+label+'</button>').join('')
+    + '<button type="button" data-act="next-theme" aria-label="'+bilingual('Сменить палитру','تغيير الألوان')+'">'+({
+      paper:bilingual('Тёплая','دافئة'),slate:bilingual('Графит','داكنة'),original:bilingual('Исходная','الأصلية')})[theme]+'</button>';
+}
+function changeLanguage(next){
+  if (!['ru','ar'].includes(next) || next===lang) return;
+  const draft = ['q-input','p-input'].map(id=>[id,document.getElementById(id)?.value]).find(x=>x[1]!==undefined);
+  lang=next; lsSet('lang',lang); applyAppearance(); $('#main').dataset.tab=''; renderAll(); renderSheet(true);
+  if(draft && document.getElementById(draft[0])) document.getElementById(draft[0]).value=draft[1];
+  $('#prefs [data-lang="'+lang+'"]')?.focus();
+}
+
+/* Per-card translation never overwrites an input or a Firestore document.
+   Optional Cloud function supports mobile. The browser translator needs no cloud credentials. */
+const cloudTranslationEnabled = false;  // Enable only after deploying the opt-in Firebase callable.
+const translated = new Map(), pendingTranslations = new Map();
+let translateCallable, translator;
+let autoTranslateNew = false;
+const cardText = t => [t.title, t.notes, ...t.checklist.map(c=>c.text)];
+const textKey = t => JSON.stringify(cardText(t));
+const currentTranslation = t => { const cached=translated.get(t.id); return cached?.key === textKey(t) ? cached : null; };
+const cardTitle = t => {
+  const title = lang === 'ar' ? currentTranslation(t)?.values?.[0] || t.title : t.title;
+  return title ? '<bdi dir="auto">'+esc(title)+'</bdi>' : '';
+};
+function translationPanel(t){
+  if(lang!=='ar') return '';
+  const row=currentTranslation(t), busy=pendingTranslations.has(t.id);
+  let result='';
+  if(row?.error) result='<p role="status">'+esc(row.error)+'</p>';
+  if(row?.values){
+    const [title,notes,...checks]=row.values;
+    result='<div lang="ar" role="status">'+(title?'<strong><bdi>'+esc(title)+'</bdi></strong>':'')
+      +(notes?'<p dir="auto">'+esc(notes)+'</p>':'')
+      +(checks.some(Boolean)?'<ul>'+checks.filter(Boolean).map(s=>'<li dir="auto">'+esc(s)+'</li>').join('')+'</ul>':'')
+      +'</div>';
+  }
+  return '<section class="translation-box" aria-label="ترجمة نص البطاقة">'
+    +'<button type="button" class="translate-btn" data-act="translate-card" '+(busy?'disabled':'')+'>'
+    +(busy?'جارٍ الترجمة…':'ترجمة نص البطاقة عبر Google')+'</button>'
+    +'<p class="hint">'+(cloudTranslationEnabled?'يُرسل العنوان والملاحظات والبنود إلى Google عند الطلب. لا يتغير النص الأصلي.':'لا يتغيّر النص الأصلي. يمكن التجربة بمتصفح Chrome على الكمبيوتر.')+'</p>'
+    +'<button type="button" class="translate-btn" data-act="translate-auto" aria-pressed="'+autoTranslateNew+'">الترجمة التلقائية للمهام الجديدة في هذه الجلسة</button>'
+    +result+'</section>';
+}
+async function requestGoogle(texts){
+  const keep=texts.map((text,i)=>({text,i})).filter(({text})=>/\p{Script=Cyrillic}/u.test(text));
+  if(!keep.length) return texts.slice();
+  let output;
+  if(cloudTranslationEnabled){
+    if(!translateCallable){
+      const {getFunctions,httpsCallable}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js');
+      translateCallable=httpsCallable(getFunctions(fb.app,'us-central1'),'translateJournalCard',{timeout:15000});
+    }
+    const result=await translateCallable({texts:keep.map(x=>x.text)});
+    output=result.data?.translations;
+  } else {
+    if(typeof globalThis.Translator?.availability!=='function') throw Error('unsupported');
+    const config={sourceLanguage:'ru',targetLanguage:'ar'};
+    if(await globalThis.Translator.availability(config)==='unavailable') throw Error('unsupported');
+    translator ??= await globalThis.Translator.create(config);
+    output=[];
+    for(const {text} of keep) output.push(await translator.translate(text));
+  }
+  if(!Array.isArray(output) || output.length!==keep.length || output.some(x=>typeof x!=='string')) throw Error('translation');
+  const copy=texts.slice(); keep.forEach(({i},k)=>{copy[i]=output[k];}); return copy;
+}
+async function translateCard(t){
+  if(pendingTranslations.has(t.id)) return;
+  const key=textKey(t), ticket={};
+  pendingTranslations.set(t.id,ticket); if(state.openId===t.id) renderSheet(true);
+  try{
+    const values=await requestGoogle(cardText(t));
+    if(pendingTranslations.get(t.id)===ticket && state.tasks.has(t.id) && key===textKey(state.tasks.get(t.id))) translated.set(t.id,{key,values});
+  }catch(e){
+    if(pendingTranslations.get(t.id)===ticket && state.tasks.has(t.id)) translated.set(t.id,{key,error:e.message==='unsupported'
+      ?'الترجمة على هذا الجهاز غير متاحة بعد. جرّب Chrome على الكمبيوتر؛ ترجمة الهاتف تحتاج إلى تفعيل الخدمة السحابية.'
+      :'تعذّرت الترجمة. بقي النص الأصلي كما هو. حاول مرة أخرى.'});
+  }finally{
+    if(pendingTranslations.get(t.id)===ticket) pendingTranslations.delete(t.id);
+    // Refresh lists; do not rebuild an open form if someone has started typing.
+    renderMain(); lastSheetSig=''; renderSheet(false);
+  }
+}
+
+function sourceLabel(s){return s==="Руководитель" ? bilingual(s,"المدير") : s==="Сам" ? bilingual(s,"نفسي") : s;}
 
 /* ---------- constants ---------- */
 const STATUSES = [
-  {id:'new',    label:'Не начато', group:'Не начато'},
-  {id:'doing',  label:'В работе',  group:'В работе'},
-  {id:'wait',   label:'Жду',       group:'Жду ответа или материалов'},
-  {id:'later',  label:'Отложено',  group:'Отложено'},
-  {id:'done',   label:'Готово',    group:'Готово'},
-  {id:'cancel', label:'Отменено',  group:'Отменено'}
+  {id:'new',    get label(){return T("Не начато")}, get group(){return T("Не начато")}},
+  {id:'doing',  get label(){return T("В работе")},  get group(){return T("В работе")}},
+  {id:'wait',   get label(){return T("Жду")},       get group(){return T("Жду ответа или материалов")}},
+  {id:'later',  get label(){return T("Отложено")},  get group(){return T("Отложено")}},
+  {id:'done',   get label(){return T("Готово")},    get group(){return T("Готово")}},
+  {id:'cancel', get label(){return T("Отменено")},  get group(){return T("Отменено")}}
 ];
 const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
 const ACTIVE = ['doing','new','wait','later'];
 const CLOSED = ['done','cancel'];
 const BASE_SOURCES = ['Руководитель','Сам'];
 const COLORS = [
-  {id:'blue', name:'Синий'}, {id:'orange', name:'Оранжевый'}, {id:'green', name:'Зелёный'}, {id:'violet', name:'Фиолетовый'},
-  {id:'red', name:'Красный'}, {id:'teal', name:'Бирюзовый'}, {id:'amber', name:'Жёлтый'}, {id:'pink', name:'Розовый'}
+  {id:'blue', get name(){return T("Синий")}}, {id:'orange', get name(){return T("Оранжевый")}}, {id:'green', get name(){return T("Зелёный")}}, {id:'violet', get name(){return T("Фиолетовый")}},
+  {id:'red', get name(){return T("Красный")}}, {id:'teal', get name(){return T("Бирюзовый")}}, {id:'amber', get name(){return T("Жёлтый")}}, {id:'pink', get name(){return T("Розовый")}}
 ];
 
 const ICON = {
@@ -415,7 +547,7 @@ const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new D
 const daysBetween = (a, b) => { const A = parseKey(a), B = parseKey(b); return Math.round((Date.UTC(B.getFullYear(), B.getMonth(), B.getDate()) - Date.UTC(A.getFullYear(), A.getMonth(), A.getDate())) / 864e5); };
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const F = o => new Intl.DateTimeFormat('ru-RU', o);
+const F = o => { const ru = new Intl.DateTimeFormat('ru-RU',o), ar = new Intl.DateTimeFormat('ar',{...o,calendar:'gregory'}); return {format:d => (lang === 'ar' ? ar : ru).format(d)}; };
 const F_HEAD = F({weekday:'long', day:'numeric', month:'long'});
 const F_DAY = F({weekday:'short', day:'numeric', month:'long'});
 const F_DAY_Y = F({weekday:'short', day:'numeric', month:'long', year:'numeric'});
@@ -429,17 +561,17 @@ function lsSet(k, v){ try { localStorage.setItem('journal.' + k, v); } catch(e){
 function dayTitle(k){
   const diff = daysBetween(k, todayKey()); const d = parseKey(k);
   const base = (d.getFullYear() === new Date().getFullYear() ? F_DAY : F_DAY_Y).format(d);
-  if (diff === 0) return 'Сегодня, ' + base;
-  if (diff === 1) return 'Вчера, ' + base;
+  if (diff === 0) return T("Сегодня, ") + base;
+  if (diff === 1) return T("Вчера, ") + base;
   return cap(base);
 }
 function dueLabel(due){
   if (!due) return null;
   const diff = daysBetween(todayKey(), due);
-  if (diff < 0) return {text:'просрочено на ' + (-diff) + ' ' + plural(-diff, ['день','дня','дней']), cls:'over'};
-  if (diff === 0) return {text:'срок сегодня', cls:'soon'};
-  if (diff === 1) return {text:'срок завтра', cls:'soon'};
-  return {text:'до ' + F_SHORT.format(parseKey(due)), cls:''};
+  if (diff < 0) return {text:T("просрочено на ") + (-diff) + ' ' + plural(-diff, [T("день"),T("дня"),T("дней")]), cls:'over'};
+  if (diff === 0) return {text:T("срок сегодня"), cls:'soon'};
+  if (diff === 1) return {text:T("срок завтра"), cls:'soon'};
+  return {text:T("до ") + F_SHORT.format(parseKey(due)), cls:''};
 }
 function autogrow(el){ if (!el) return; el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
 
@@ -497,7 +629,7 @@ function fbStore(db, uid){
     kind: 'firebase',
     subscribe(next, onErr){
       let confirmed = false;
-      const timer = setTimeout(() => { if (!confirmed) showBanner('conn', 'Нет связи с базой. Задачи сохраняются на устройстве и отправятся, когда появится интернет.'); }, 10000);
+      const timer = setTimeout(() => { if (!confirmed) showBanner('conn', T("Нет связи с базой. Задачи сохраняются на устройстве и отправятся, когда появится интернет.")); }, 10000);
       return onSnapshot(col, {includeMetadataChanges: true}, snap => {
         const map = new Map();
         snap.docs.forEach(d => map.set(d.id, Object.assign({}, d.data(), {id: d.id})));
@@ -512,11 +644,11 @@ function fbStore(db, uid){
 }
 function authErrorText(e){
   const c = (e && e.code) || '';
-  if (c === 'auth/unauthorized-domain') return 'Этот адрес не разрешён для входа. В Firebase открой Authentication → Settings → Authorized domains и добавь ' + location.hostname + '.';
-  if (c === 'auth/operation-not-allowed') return 'Вход через Google не включён. В Firebase открой Authentication → Sign-in method и включи Google.';
-  if (c === 'auth/network-request-failed') return 'Нет связи с Google. Проверь интернет или включи VPN.';
-  if (c === 'auth/invalid-api-key' || c === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') return 'Неверный apiKey в настройках. Скопируй блок firebaseConfig из Firebase заново.';
-  return 'Не получилось войти (' + (c || 'неизвестная ошибка') + '). Попробуй ещё раз.';
+  if (c === 'auth/unauthorized-domain') return T("Этот адрес не разрешён для входа. В Firebase открой Authentication → Settings → Authorized domains и добавь ") + location.hostname + '.';
+  if (c === 'auth/operation-not-allowed') return T("Вход через Google не включён. В Firebase открой Authentication → Sign-in method и включи Google.");
+  if (c === 'auth/network-request-failed') return T("Нет связи с Google. Проверь интернет или включи VPN.");
+  if (c === 'auth/invalid-api-key' || c === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') return T("Неверный apiKey в настройках. Скопируй блок firebaseConfig из Firebase заново.");
+  return T("Не получилось войти (") + (c || T("неизвестная ошибка")) + T("). Попробуй ещё раз.");
 }
 async function login(){
   if (!fb.auth) return;
@@ -537,11 +669,11 @@ async function initStore(){
   if (!firebaseConfig.apiKey){ state.gate = 'config'; state.loaded = true; renderAll(); return; }
   let db;
   try {
-    const app = initializeApp(firebaseConfig);
+    const app = initializeApp(firebaseConfig); fb.app = app;
     fb.auth = getAuth(app);
     try { db = initializeFirestore(app, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
     catch(e){ db = initializeFirestore(app, {}); }
-  } catch(e){ state.gate = 'config'; state.gateError = 'Настройки Firebase не подходят: ' + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
+  } catch(e){ state.gate = 'config'; state.gateError = T("Настройки Firebase не подходят: ") + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
   getRedirectResult(fb.auth).catch(e => { state.gateError = authErrorText(e); renderMain(); });
   let unsub = null;
   onAuthStateChanged(fb.auth, user => {
@@ -549,7 +681,7 @@ async function initStore(){
     if (!user){
       if (state.user){ storeReady = new Promise(r => resolveStore = r); }
       state.user = null; state.gate = 'login'; state.loaded = true;
-      state.tasks = new Map(); pend.clear(); state.unsynced.clear(); state.deleted.clear();
+      state.tasks = new Map(); translated.clear(); pendingTranslations.clear(); autoTranslateNew=false; pend.clear(); state.unsynced.clear(); state.deleted.clear();
       closeSheet(true); renderAll(); return;
     }
     state.user = {email: user.email || '', name: user.displayName || ''};
@@ -560,7 +692,7 @@ async function initStore(){
     unsub = store.subscribe(onData, e => {
       state.loaded = true;
       const c = e && e.code;
-      showBanner('conn', c === 'permission-denied' ? 'База не пускает. Проверь правила Firestore (шаг 4 инструкции) и обнови страницу.' : 'Связь с базой прервалась. Обнови страницу.');
+      showBanner('conn', c === 'permission-denied' ? T("База не пускает. Проверь правила Firestore (шаг 4 инструкции) и обнови страницу.") : T("Связь с базой прервалась. Обнови страницу."));
       renderAll();
     });
   });
@@ -571,11 +703,11 @@ var pend = new Map();
 function pendOf(id){ let p = pend.get(id); if (!p){ p = {patch:{}, timer:null, chain:Promise.resolve()}; pend.set(id, p); } return p; }
 function writeError(e){
   const code = e && e.code;
-  if (code === 'permission-denied') toast('База не пускает: проверь правила Firestore (шаг 4 инструкции).');
-  else if (code === 'resource-exhausted') toast('Бесплатный лимит Firebase на сегодня исчерпан. Завтра всё заработает снова.');
-  else if (code === 'quota_exceeded') toast('Хранилище заполнено. Удали старые задачи из архива, чтобы записывать новые.');
-  else if (code === 'revoked' || code === 'not_granted') toast('Нет доступа к хранилищу: изменения не сохранились.');
-  else toast('Не удалось сохранить. Проверь связь и попробуй ещё раз.');
+  if (code === 'permission-denied') toast(T("База не пускает: проверь правила Firestore (шаг 4 инструкции)."));
+  else if (code === 'resource-exhausted') toast(T("Бесплатный лимит Firebase на сегодня исчерпан. Завтра всё заработает снова."));
+  else if (code === 'quota_exceeded') toast(T("Хранилище заполнено. Удали старые задачи из архива, чтобы записывать новые."));
+  else if (code === 'revoked' || code === 'not_granted') toast(T("Нет доступа к хранилищу: изменения не сохранились."));
+  else toast(T("Не удалось сохранить. Проверь связь и попробуй ещё раз."));
 }
 function patchTask(id, patch, delay){
   const t = state.tasks.get(id); if (!t) return;
@@ -611,6 +743,7 @@ function createTask(fields){
   const p = pendOf(id);
   p.chain = p.chain.then(() => storeReady).then(s => s.set(id, body)).then(() => state.unsynced.delete(id)).catch(e => { state.unsynced.delete(id); writeError(e); });
   renderAll();
+  if (lang === "ar" && autoTranslateNew) translateCard(t);
   return id;
 }
 function deleteTask(id){
@@ -646,8 +779,8 @@ function changeStatus(id, st){
 function toggleDone(id){
   const t = state.tasks.get(id); if (!t) return;
   const prev = snapshotOf(t);
-  if (CLOSED.includes(t.status)){ changeStatus(id, 'doing'); toast('Возвращено в работу', 'Отменить', () => patchTask(id, prev, 0)); }
-  else { changeStatus(id, 'done'); toast('Готово, задача в архиве', 'Отменить', () => patchTask(id, prev, 0)); }
+  if (CLOSED.includes(t.status)){ changeStatus(id, 'doing'); toast(T("Возвращено в работу"), T("Отменить"), () => patchTask(id, prev, 0)); }
+  else { changeStatus(id, 'done'); toast(T("Готово, задача в архиве"), T("Отменить"), () => patchTask(id, prev, 0)); }
 }
 
 /* ---------- derived ---------- */
@@ -686,6 +819,7 @@ function nextColor(){
 
 /* ---------- render ---------- */
 function renderAll(){
+  renderPrefs();
   renderHeader(); renderMain(); renderNav(); renderSheet(false); renderDatalist();
 }
 function tile(n, label, cls){ return '<div class="tile ' + (cls || '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; }
@@ -695,25 +829,25 @@ function renderHeader(){
   const active = list.filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
   const overdue = list.filter(t => ACTIVE.includes(t.status) && t.due && t.due < tk).length;
   $('#head-date').textContent = cap(F_HEAD.format(new Date()));
-  $('#tally').innerHTML = tile(doneToday, 'сделано сегодня', 'done') + tile(active, 'активных') + (overdue ? tile(overdue, 'просрочено', 'over') : '');
+  $('#tally').innerHTML = tile(doneToday, T("сделано сегодня"), 'done') + tile(active, T("активных")) + (overdue ? tile(overdue, T("просрочено"), 'over') : '');
 }
 function renderNav(){
   const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
-  const tabs = [['tasks', 'Задачи', ICON.tasks, active], ['projects', 'Проекты', ICON.proj, 0], ['archive', 'Архив', ICON.archive, 0]];
+  const tabs = [['tasks', T("Задачи"), ICON.tasks, active], ['projects', T("Проекты"), ICON.proj, 0], ['archive', T("Архив"), ICON.archive, 0]];
   $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => '<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
 function topHTML(){
-  if (state.tab === 'tasks') return '<div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">Новое поручение</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="Что поручили?"><button class="btn-add" type="submit" aria-label="Записать задачу">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
-  if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">Новый проект</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="Новый проект, например «Выставка»"><button class="btn-add" type="submit" aria-label="Создать проект">' + ICON.plus + '</button></form></div>';
-  return '<div class="quick"><label class="sr" for="arch-q">Поиск по архиву</label><input id="arch-q" type="search" class="field-big" placeholder="Поиск по архиву" autocomplete="off" value="' + esc(state.query) + '"></div>';
+  if (state.tab === 'tasks') return T("<div class=\"quick\"><form data-form=\"quick\" autocomplete=\"off\"><label class=\"sr\" for=\"q-input\">Новое поручение</label><input id=\"q-input\" class=\"field-big\" enterkeyhint=\"done\" placeholder=\"Что поручили?\"><button class=\"btn-add\" type=\"submit\" aria-label=\"Записать задачу\">") + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
+  if (state.tab === 'projects') return T("<div class=\"quick\"><form data-form=\"proj\" autocomplete=\"off\"><label class=\"sr\" for=\"p-input\">Новый проект</label><input id=\"p-input\" class=\"field-big\" enterkeyhint=\"done\" placeholder=\"Новый проект, например «Выставка»\"><button class=\"btn-add\" type=\"submit\" aria-label=\"Создать проект\">") + ICON.plus + '</button></form></div>';
+  return T("<div class=\"quick\"><label class=\"sr\" for=\"arch-q\">Поиск по архиву</label><input id=\"arch-q\" type=\"search\" class=\"field-big\" placeholder=\"Поиск по архиву\" autocomplete=\"off\" value=\"") + esc(state.query) + '"></div>';
 }
 function gateHTML(){
   const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
-  if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
-  if (state.gate === 'login') return '<div class="gate"><h2>Вход в журнал</h2><p>Войди своим Google-аккаунтом. Каждый аккаунт видит только свои задачи, так что чужие люди твой журнал не увидят.</p>' + err + '<button type="button" class="big-btn" data-act="login">Войти через Google</button></div>';
-  return '<div class="gate"><p>Загружаю…</p>' + err + '</div>';
+  if (state.gate === 'config') return T("<div class=\"gate\"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>") + err + '</div>';
+  if (state.gate === 'login') return T("<div class=\"gate\"><h2>Вход в журнал</h2><p>Войди своим Google-аккаунтом. Каждый аккаунт видит только свои задачи, так что чужие люди твой журнал не увидят.</p>") + err + T("<button type=\"button\" class=\"big-btn\" data-act=\"login\">Войти через Google</button></div>");
+  return T("<div class=\"gate\"><p>Загружаю…</p>") + err + '</div>';
 }
 function renderMain(){
   const main = $('#main');
@@ -722,12 +856,12 @@ function renderMain(){
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
   if (state.tab === 'tasks') renderSrcRow();
-  $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>Загружаю задачи…</p></div>'
+  $('#dyn').innerHTML = !state.loaded ? T("<div class=\"empty\"><p>Загружаю задачи…</p></div>")
     : state.tab === 'tasks' ? tasksHTML() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
 }
 function renderSrcRow(){
   const el = $('#src-row'); if (!el) return;
-  el.innerHTML = '<span class="lbl">От кого:</span>' + sources().slice(0, 8).map(s => '<button type="button" class="chip" data-act="src" data-src="' + esc(s) + '" aria-pressed="' + (state.src === s) + '">' + esc(s) + '</button>').join('');
+  el.innerHTML = T("<span class=\"lbl\">От кого:</span>") + sources().slice(0, 8).map(s => '<button type="button" class="chip" data-act="src" data-src="' + esc(s) + '" aria-pressed="' + (state.src === s) + '">' + esc(s) + '</button>').join('');
 }
 function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div>'; }
 
@@ -736,32 +870,32 @@ function rowHTML(t, opts){
   const closed = CLOSED.includes(t.status);
   const meta = [];
   if (opts.time && t.closedAt) meta.push('<span>' + F_TIME.format(new Date(t.closedAt)) + '</span>');
-  if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
+  if (t.source.trim()) meta.push('<span>' + esc(sourceLabel(t.source.trim())) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
-  if (t.checklist.length) meta.push('<span>пункты ' + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
+  if (t.checklist.length) meta.push(T("<span>пункты ") + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
   const pr = t.projectId && state.tasks.get(t.projectId);
-  const chip = pr && !opts.noProject ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + esc(pr.title || 'Проект') + '</em>' : '';
-  if (t.notes.trim()) meta.push('<span>есть нюансы</span>');
+  const chip = pr && !opts.noProject ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + (cardTitle(pr) || esc(T("Проект"))) + '</em>' : '';
+  if (t.notes.trim()) meta.push(T("<span>есть нюансы</span>"));
   const cls = ['row']; if (t.urgent && !closed) cls.push('urgent'); if (t.status === 'done') cls.push('is-done'); if (t.status === 'cancel') cls.push('is-cancel');
   let pill = '';
   if (opts.pill) pill = '<span class="pill st-' + t.status + '">' + ST[t.status].label + '</span>';
-  else if (t.kind === 'project') pill = '<span class="pill pc" style="' + pcStyle(projColor(t)) + '">проект</span>';
+  else if (t.kind === 'project') pill = '<span class="pill pc" style="' + pcStyle(projColor(t)) + T("\">проект</span>");
   return '<div class="' + cls.join(' ') + '">'
-    + '<button type="button" class="check" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'Вернуть в работу' : 'Отметить выполненной') + '">' + (t.status === 'cancel' ? ICON.x : ICON.check) + '</button>'
-    + '<button type="button" class="row-body" data-act="open" data-id="' + t.id + '"><div class="row-title">' + (esc(t.title) || '<i>Без названия</i>') + (t.example ? '<span class="ex">пример</span>' : '') + '</div>'
+    + '<button type="button" class="check" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? T("Вернуть в работу") : T("Отметить выполненной")) + '">' + (t.status === 'cancel' ? ICON.x : ICON.check) + '</button>'
+    + '<button type="button" class="row-body" data-act="open" data-id="' + t.id + '"><div class="row-title">' + (cardTitle(t) || T("<i>Без названия</i>")) + (t.example ? T("<span class=\"ex\">пример</span>") : '') + '</div>'
     + (meta.length || chip ? '<div class="meta">' + chip + meta.join('') + '</div>' : '') + '</button>' + pill + '</div>';
 }
 
 function examplesNote(){
-  return all().some(t => t.example) ? '<div class="note"><span>Здесь лежат примеры, чтобы было видно, как всё устроено.</span><button type="button" data-act="clear-examples">Удалить примеры</button></div>' : '';
+  return all().some(t => t.example) ? T("<div class=\"note\"><span>Здесь лежат примеры, чтобы было видно, как всё устроено.</span><button type=\"button\" data-act=\"clear-examples\">Удалить примеры</button></div>") : '';
 }
 function tasksHTML(){
   const items = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status));
   const count = s => items.filter(t => t.status === s).length;
   let h = examplesNote() + '<div class="viewbar">' + viewbar('task-view', state.taskView) + '</div>';
   if (state.taskView === 'board') return h + taskBoardHTML();
-  h += '<div class="filters" role="group" aria-label="Фильтр по статусу">' + [['all', 'Все', items.length]].concat(ACTIVE.map(s => [s, ST[s].label, count(s)])).map(([id, l, n]) => '<button type="button" class="chip" data-act="filter" data-f="' + id + '" aria-pressed="' + (state.filter === id) + '">' + l + '<span class="n">' + n + '</span></button>').join('') + '</div>';
-  if (!items.length) return h + emptyHTML('Активных задач нет', 'Запиши поручение в поле сверху и нажми Enter. Выполненные задачи лежат в архиве по дням.');
+  h += T("<div class=\"filters\" role=\"group\" aria-label=\"Фильтр по статусу\">") + [['all', T("Все"), items.length]].concat(ACTIVE.map(s => [s, ST[s].label, count(s)])).map(([id, l, n]) => '<button type="button" class="chip" data-act="filter" data-f="' + id + '" aria-pressed="' + (state.filter === id) + '">' + l + '<span class="n">' + n + '</span></button>').join('') + '</div>';
+  if (!items.length) return h + emptyHTML(T("Активных задач нет"), T("Запиши поручение в поле сверху и нажми Enter. Выполненные задачи лежат в архиве по дням."));
   let any = false;
   for (const s of ACTIVE){
     if (state.filter !== 'all' && state.filter !== s) continue;
@@ -769,18 +903,18 @@ function tasksHTML(){
     if (!g.length) continue; any = true;
     h += '<section class="group"><h2><span class="dot" style="background:var(--' + s + ')"></span>' + ST[s].group + '<span class="gn">' + g.length + '</span></h2><div class="list">' + g.map(t => rowHTML(t)).join('') + '</div></section>';
   }
-  if (!any) h += emptyHTML('Здесь пусто', 'В этом статусе сейчас нет задач.');
+  if (!any) h += emptyHTML(T("Здесь пусто"), T("В этом статусе сейчас нет задач."));
   return h;
 }
 function projCard(p){
   const s = projStats(p); const pct = s.total ? Math.round(s.done / s.total * 100) : 0;
   const closed = CLOSED.includes(p.status);
-  const meta = ['<span>' + (s.total ? s.done + ' из ' + s.total + ' готово' : 'пунктов пока нет') + '</span>'];
+  const meta = ['<span>' + (s.total ? s.done + T(" из ") + s.total + T(" готово") : T("пунктов пока нет")) + '</span>'];
   if (p.source.trim()) meta.push('<span>' + esc(p.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(p.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
   const nextItems = closed ? [] : p.checklist.filter(c => !c.done && c.text.trim()).slice(0, 3);
   return '<button type="button" class="proj' + (closed ? ' closed' : '') + '" style="' + pcStyle(projColor(p)) + '" data-act="open" data-id="' + p.id + '">'
-    + '<div class="proj-top"><span class="proj-title"><i class="pdot"></i>' + (esc(p.title) || 'Без названия') + (p.example ? '<span class="ex">пример</span>' : '') + '</span><span class="pill st-' + p.status + '">' + ST[p.status].label + '</span></div>'
+    + '<div class="proj-top"><span class="proj-title"><i class="pdot"></i>' + (cardTitle(p) || T("Без названия")) + (p.example ? T("<span class=\"ex\">пример</span>") : '') + '</span><span class="pill st-' + p.status + '">' + ST[p.status].label + '</span></div>'
     + '<div class="meta">' + meta.join('') + '</div>'
     + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>'
     + (nextItems.length ? '<ul class="next">' + nextItems.map(c => '<li>' + esc(c.text) + '</li>').join('') + '</ul>' : '')
@@ -788,24 +922,24 @@ function projCard(p){
 }
 function projectsHTML(){
   const ps = all().filter(t => t.kind === 'project');
-  if (!ps.length) return examplesNote() + emptyHTML('Проектов пока нет', 'Проект — большое дело из многих пунктов: выставка, переезд офиса, запуск. Создай его в поле сверху и распиши, что в него входит.');
+  if (!ps.length) return examplesNote() + emptyHTML(T("Проектов пока нет"), T("Проект — большое дело из многих пунктов: выставка, переезд офиса, запуск. Создай его в поле сверху и распиши, что в него входит."));
   const act = ps.filter(p => !CLOSED.includes(p.status)).sort((a, b) => a.createdAt > b.createdAt ? -1 : 1);
   const closed = ps.filter(p => CLOSED.includes(p.status)).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
   let h = examplesNote();
-  if (act.length) h += '<section class="group"><h2>Активные<span class="gn">' + act.length + '</span></h2><div class="proj-list">' + act.map(projCard).join('') + '</div></section>';
-  if (closed.length) h += '<section class="group"><h2>Завершённые<span class="gn">' + closed.length + '</span></h2><div class="proj-list">' + closed.map(projCard).join('') + '</div></section>';
+  if (act.length) h += T("<section class=\"group\"><h2>Активные<span class=\"gn\">") + act.length + '</span></h2><div class="proj-list">' + act.map(projCard).join('') + '</div></section>';
+  if (closed.length) h += T("<section class=\"group\"><h2>Завершённые<span class=\"gn\">") + closed.length + '</span></h2><div class="proj-list">' + closed.map(projCard).join('') + '</div></section>';
   return h;
 }
 function toolsHTML(){
-  return '<section class="group"><h2>Перенос и резервная копия</h2><div class="tools-box"><p>Чтобы перенести задачи из журнала в Claude, нажми там «Скопировать все задачи» внизу архива, а здесь нажми «Вставить задачи».</p><div class="btns"><button type="button" class="more" data-act="import">Вставить задачи</button><button type="button" class="more" data-act="export">Скопировать все задачи</button></div></div></section>'
-    + (state.user ? '<section class="group"><h2>Аккаунт</h2><div class="tools-box"><p>Вход выполнен: ' + esc(state.user.email) + '</p><button type="button" class="more" data-act="logout">Выйти</button></div></section>' : '');
+  return T("<section class=\"group\"><h2>Перенос и резервная копия</h2><div class=\"tools-box\"><p>Чтобы перенести задачи из журнала в Claude, нажми там «Скопировать все задачи» внизу архива, а здесь нажми «Вставить задачи».</p><div class=\"btns\"><button type=\"button\" class=\"more\" data-act=\"import\">Вставить задачи</button><button type=\"button\" class=\"more\" data-act=\"export\">Скопировать все задачи</button></div></div></section>")
+    + (state.user ? T("<section class=\"group\"><h2>Аккаунт</h2><div class=\"tools-box\"><p>Вход выполнен: ") + esc(state.user.email) + T("</p><button type=\"button\" class=\"more\" data-act=\"logout\">Выйти</button></div></section>") : '');
 }
 function runImport(){
   const msg = $('#imp-msg');
   let obj;
-  try { obj = JSON.parse($('#imp-text').value.trim()); } catch(e){ msg.textContent = 'Это не похоже на скопированные задачи. Скопируй их заново кнопкой «Скопировать все задачи» и вставь целиком.'; return; }
+  try { obj = JSON.parse($('#imp-text').value.trim()); } catch(e){ msg.textContent = T("Это не похоже на скопированные задачи. Скопируй их заново кнопкой «Скопировать все задачи» и вставь целиком."); return; }
   const list = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.tasks) ? obj.tasks : null);
-  if (!list){ msg.textContent = 'В тексте не нашлось задач.'; return; }
+  if (!list){ msg.textContent = T("В тексте не нашлось задач."); return; }
   let added = 0, skipped = 0;
   list.forEach(raw => {
     if (!raw || typeof raw !== 'object') return;
@@ -821,24 +955,24 @@ function runImport(){
   const d = $('#imp'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true');
   $('#imp-text').value = ''; msg.textContent = '';
   renderAll();
-  toast('Перенесено задач: ' + added + (skipped ? ', уже были: ' + skipped : ''));
+  toast(T("Перенесено задач: ") + added + (skipped ? T(", уже были: ") + skipped : ''));
 }
 function cardHTML(t, mode){
   const closed = CLOSED.includes(t.status), cancel = t.status === 'cancel';
   const pr = t.kind === 'project' ? t : (t.projectId && state.tasks.get(t.projectId));
   const meta = [];
   if (closed && t.closedAt) meta.push('<span>' + (mode === 'arch' || dayKeyISO(t.closedAt) === todayKey() ? F_TIME.format(new Date(t.closedAt)) : F_SHORT.format(new Date(t.closedAt))) + '</span>');
-  if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
+  if (t.source.trim()) meta.push('<span>' + esc(sourceLabel(t.source.trim())) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
-  if (t.urgent && !closed) meta.push('<span class="over">срочно</span>');
-  if (t.checklist.length) meta.push('<span>пункты ' + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
-  if (mode === 'board' && !closed && t.notes.trim()) meta.push('<span>есть нюансы</span>');
-  if (cancel) meta.push('<span>отменено</span>');
-  const chip = t.kind === 'project' ? '<em class="ptag" style="' + pcStyle(projColor(t)) + '"><i class="pdot"></i>проект</em>'
-    : (pr ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + esc(pr.title || 'Проект') + '</em>' : '');
+  if (t.urgent && !closed) meta.push(T("<span class=\"over\">срочно</span>"));
+  if (t.checklist.length) meta.push(T("<span>пункты ") + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
+  if (mode === 'board' && !closed && t.notes.trim()) meta.push(T("<span>есть нюансы</span>"));
+  if (cancel) meta.push(T("<span>отменено</span>"));
+  const chip = t.kind === 'project' ? '<em class="ptag" style="' + pcStyle(projColor(t)) + T("\"><i class=\"pdot\"></i>проект</em>")
+    : (pr ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + (cardTitle(pr) || esc(T("Проект"))) + '</em>' : '');
   return '<div class="kcard' + (cancel ? ' is-cancel' : '') + (pr ? ' has-pc' : '') + '"' + (pr ? ' style="' + pcStyle(projColor(pr)) + '"' : '') + (mode === 'board' ? ' draggable="true"' : '') + ' data-id="' + t.id + '">'
-    + '<button type="button" class="kmark' + (closed ? ' on' : '') + '" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'Вернуть в работу' : 'Отметить выполненной') + '">' + (cancel ? ICON.x : ICON.check) + '</button>'
-    + '<button type="button" class="kbody" data-act="open" data-id="' + t.id + '"><span class="ktitle">' + (esc(t.title) || 'Без названия') + '</span>'
+    + '<button type="button" class="kmark' + (closed ? ' on' : '') + '" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? T("Вернуть в работу") : T("Отметить выполненной")) + '">' + (cancel ? ICON.x : ICON.check) + '</button>'
+    + '<button type="button" class="kbody" data-act="open" data-id="' + t.id + '"><span class="ktitle">' + (cardTitle(t) || T("Без названия")) + '</span>'
     + (meta.length || chip ? '<span class="meta">' + chip + meta.join('') + '</span>' : '') + '</button></div>';
 }
 function taskBoardHTML(){
@@ -851,18 +985,18 @@ function taskBoardHTML(){
       g = g.filter(t => t.closedAt && daysBetween(dayKeyISO(t.closedAt), tk) < 7).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
       if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
     } else g.sort(cmpActive);
-    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>за 7 дней</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
-      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || '<p class="kempty">Пусто</p>') + '</div>'
-      + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">Весь архив →</button>' : '') + '</section>';
+    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? T("<span>за 7 дней</span>") : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
+      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || T("<p class=\"kempty\">Пусто</p>")) + '</div>'
+      + (isClosed ? T("<button type=\"button\" class=\"copy kcopy\" data-act=\"tab\" data-tab=\"archive\">Весь архив →</button>") : '') + '</section>';
   });
-  return h + '</div><p class="hint khint">На компьютере карточки можно перетаскивать между колонками. На телефоне нажми на карточку и выбери статус.</p>';
+  return h + T("</div><p class=\"hint khint\">На компьютере карточки можно перетаскивать между колонками. На телефоне нажми на карточку и выбери статус.</p>");
 }
 function viewbar(act, cur){
-  return '<div class="seg" role="group" aria-label="Вид"><button type="button" class="chip" data-act="' + act + '" data-v="list" aria-pressed="' + (cur === 'list') + '">Список</button><button type="button" class="chip" data-act="' + act + '" data-v="board" aria-pressed="' + (cur === 'board') + '">Доска</button></div>';
+  return T("<div class=\"seg\" role=\"group\" aria-label=\"Вид\"><button type=\"button\" class=\"chip\" data-act=\"") + act + '" data-v="list" aria-pressed="' + (cur === 'list') + T("\">Список</button><button type=\"button\" class=\"chip\" data-act=\"") + act + '" data-v="board" aria-pressed="' + (cur === 'board') + T("\">Доска</button></div>");
 }
 function viewHTML(){
-  const opts = [[0.8, 'Мелкий'], [0.875, 'Средний'], [1, 'Крупный']];
-  return '<section class="group"><h2>Размер интерфейса</h2><div class="tools-box"><div class="seg">' + opts.map(([z, l]) => '<button type="button" class="chip" data-act="scale" data-z="' + z + '" aria-pressed="' + (state.scale === z) + '">' + l + '</button>').join('') + '</div></div></section>';
+  const opts = [[0.8, T("Мелкий")], [0.875, T("Средний")], [1, T("Крупный")]];
+  return T("<section class=\"group\"><h2>Размер интерфейса</h2><div class=\"tools-box\"><div class=\"seg\">") + opts.map(([z, l]) => '<button type="button" class="chip" data-act="scale" data-z="' + z + '" aria-pressed="' + (state.scale === z) + '">' + l + '</button>').join('') + '</div></div></section>';
 }
 function applyScale(){
   const r = document.documentElement.style;
@@ -883,12 +1017,12 @@ function boardHTML(keys, byDay){
     const g = byDay.get(k).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
     const nDone = g.filter(t => t.status === 'done').length;
     const diff = daysBetween(k, todayKey()); const d = parseKey(k);
-    const big = diff === 0 ? 'Сегодня' : diff === 1 ? 'Вчера' : cap(F({weekday:'long'}).format(d));
-    h += '<section class="kcol' + (diff === 0 ? ' today' : '') + '"><header class="khead"><div><b>' + big + '</b><span>' + F_LONG.format(d) + '</span></div><span class="kbadges"><span class="kcount">' + nDone + '</span>' + (g.length - nDone ? '<span class="kcount kc-cancel" title="отменено">' + (g.length - nDone) + '</span>' : '') + '</span></header>'
+    const big = diff === 0 ? T("Сегодня") : diff === 1 ? T("Вчера") : cap(F({weekday:'long'}).format(d));
+    h += '<section class="kcol' + (diff === 0 ? ' today' : '') + '"><header class="khead"><div><b>' + big + '</b><span>' + F_LONG.format(d) + '</span></div><span class="kbadges"><span class="kcount">' + nDone + '</span>' + (g.length - nDone ? T("<span class=\"kcount kc-cancel\" title=\"отменено\">") + (g.length - nDone) + '</span>' : '') + '</span></header>'
       + '<div class="kcards">' + g.map(t => cardHTML(t, 'arch')).join('') + '</div>'
-      + '<button type="button" class="copy kcopy" data-act="copy-day" data-day="' + k + '">Скопировать отчёт</button>' + '</section>';
+      + '<button type="button" class="copy kcopy" data-act="copy-day" data-day="' + k + T("\">Скопировать отчёт</button>") + '</section>';
   });
-  if (keys.length > state.archiveDays) h += '<section class="kcol kmore"><button type="button" class="more" data-act="more-archive">Показать более ранние дни</button></section>';
+  if (keys.length > state.archiveDays) h += T("<section class=\"kcol kmore\"><button type=\"button\" class=\"more\" data-act=\"more-archive\">Показать более ранние дни</button></section>");
   return h + '</div>';
 }
 function archiveHTML(){ return archiveListHTML() + viewHTML() + toolsHTML(); }
@@ -902,8 +1036,8 @@ function archiveListHTML(){
   const w = doneAll.filter(t => daysBetween(dayKeyISO(t.closedAt), tk) < 7).length;
   const m = doneAll.filter(t => daysBetween(dayKeyISO(t.closedAt), tk) < 30).length;
   const cw = closedAll.filter(t => t.status === 'cancel' && daysBetween(dayKeyISO(t.closedAt), tk) < 7).length;
-  let h = '<div class="arch-top"><p class="summary">За 7 дней выполнено: <b>' + w + '</b>' + (cw ? ', отменено: <b>' + cw + '</b>' : '') + ' · за 30 дней: <b>' + m + '</b></p>' + viewbar('arch-view', state.archView) + '</div>';
-  if (!items.length) return h + emptyHTML(q ? 'Ничего не найдено' : 'Архив пока пуст', q ? 'Попробуй другое слово.' : 'Отмечай задачи выполненными, и они будут собираться здесь по дням.');
+  let h = T("<div class=\"arch-top\"><p class=\"summary\">За 7 дней выполнено: <b>") + w + '</b>' + (cw ? T(", отменено: <b>") + cw + '</b>' : '') + T(" · за 30 дней: <b>") + m + '</b></p>' + viewbar('arch-view', state.archView) + '</div>';
+  if (!items.length) return h + emptyHTML(q ? T("Ничего не найдено") : T("Архив пока пуст"), q ? T("Попробуй другое слово.") : T("Отмечай задачи выполненными, и они будут собираться здесь по дням."));
   const byDay = new Map();
   items.forEach(t => { const k = dayKeyISO(t.closedAt); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(t); });
   const keys = Array.from(byDay.keys()).sort().reverse();
@@ -911,39 +1045,39 @@ function archiveListHTML(){
   keys.slice(0, state.archiveDays).forEach(k => {
     const g = byDay.get(k).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
     const nDone = g.filter(t => t.status === 'done').length;
-    h += '<section class="group"><h2><span>' + dayTitle(k) + '</span><span class="gn">' + nDone + '</span><span class="grow"></span>' + (nDone ? '<button type="button" class="copy" data-act="copy-day" data-day="' + k + '">Скопировать отчёт</button>' : '') + '</h2><div class="list">' + g.map(t => rowHTML(t, {time: true, pill: t.status === 'cancel'})).join('') + '</div></section>';
+    h += '<section class="group"><h2><span>' + dayTitle(k) + '</span><span class="gn">' + nDone + '</span><span class="grow"></span>' + (nDone ? '<button type="button" class="copy" data-act="copy-day" data-day="' + k + T("\">Скопировать отчёт</button>") : '') + '</h2><div class="list">' + g.map(t => rowHTML(t, {time: true, pill: t.status === 'cancel'})).join('') + '</div></section>';
   });
-  if (keys.length > state.archiveDays) h += '<button type="button" class="more" data-act="more-archive">Показать более ранние дни</button>';
+  if (keys.length > state.archiveDays) h += T("<button type=\"button\" class=\"more\" data-act=\"more-archive\">Показать более ранние дни</button>");
   return h;
 }
 
 /* ---------- sheet ---------- */
 function histText(h){
   const v = h.v ? esc(h.v) : '';
-  if (h.s === 'created') return 'Записано';
-  if (h.s !== 'edit') return 'Статус: <b>' + (ST[h.s] ? ST[h.s].label : esc(h.s)) + '</b>';
+  if (h.s === 'created') return T("Записано");
+  if (h.s !== 'edit') return T("Статус: <b>") + (ST[h.s] ? ST[h.s].label : esc(h.s)) + '</b>';
   switch (h.f){
-    case 'title': return 'Название: «' + v + '»';
-    case 'source': return v ? 'От кого: ' + v : 'Убрано «от кого»';
-    case 'due': return h.v ? 'Срок: ' + F_SHORT.format(parseKey(h.v)) : 'Срок убран';
-    case 'urgent': return h.v ? 'Отмечено как срочное' : 'Снята отметка «Срочно»';
-    case 'project': return v ? 'Проект: ' + v : 'Убрано из проекта';
-    case 'notes': return 'Изменены нюансы';
-    case 'cl-add': return 'Пункт добавлен: ' + v;
-    case 'cl-done': return 'Пункт выполнен: ' + v;
-    case 'cl-undo': return 'Пункт снова не выполнен: ' + v;
-    case 'cl-del': return 'Пункт удалён: ' + v;
-    case 'cl-edit': return 'Пункт изменён: ' + v;
-    case 'color': return 'Изменён цвет проекта';
-    case 'task-add': return 'Задача добавлена в проект: ' + v;
-    default: return 'Изменено';
+    case 'title': return T("Название: «") + v + '»';
+    case 'source': return v ? T("От кого: ") + v : T("Убрано «от кого»");
+    case 'due': return h.v ? T("Срок: ") + F_SHORT.format(parseKey(h.v)) : T("Срок убран");
+    case 'urgent': return h.v ? T("Отмечено как срочное") : T("Снята отметка «Срочно»");
+    case 'project': return v ? T("Проект: ") + v : T("Убрано из проекта");
+    case 'notes': return T("Изменены нюансы");
+    case 'cl-add': return T("Пункт добавлен: ") + v;
+    case 'cl-done': return T("Пункт выполнен: ") + v;
+    case 'cl-undo': return T("Пункт снова не выполнен: ") + v;
+    case 'cl-del': return T("Пункт удалён: ") + v;
+    case 'cl-edit': return T("Пункт изменён: ") + v;
+    case 'color': return T("Изменён цвет проекта");
+    case 'task-add': return T("Задача добавлена в проект: ") + v;
+    default: return T("Изменено");
   }
 }
 function historyHTML(t){
   const items = t.history.slice().sort((a, b) => a.at < b.at ? 1 : -1);
-  if (!items.length) return '<p class="hint">Записано ' + F_DT.format(new Date(t.createdAt)) + '</p>';
+  if (!items.length) return T("<p class=\"hint\">Записано ") + F_DT.format(new Date(t.createdAt)) + '</p>';
   const last = items[0].at;
-  let h = '<p class="hint">Записано ' + F_DT.format(new Date(t.createdAt)) + ' · последнее изменение ' + F_DT.format(new Date(last)) + '</p>';
+  let h = T("<p class=\"hint\">Записано ") + F_DT.format(new Date(t.createdAt)) + T(" · последнее изменение ") + F_DT.format(new Date(last)) + '</p>';
   let day = '';
   items.forEach(it => {
     const k = dayKeyISO(it.at);
@@ -976,33 +1110,34 @@ function renderSheet(force){
   lastSheetSig = sig;
   const pcol = isProj ? projColor(t) : parent ? projColor(parent) : '';
   let h = '<div class="sheet-head">'
-    + (parent ? '<button type="button" class="back" data-act="open" data-id="' + parent.id + '">←<i class="pdot"></i>' + esc(parent.title || 'Проект') + '</button><span class="grow"></span>' : '<span class="kind grow">' + (isProj ? '<i class="pdot"></i>Проект' : 'Задача') + ' · записано ' + F_SHORT.format(new Date(t.createdAt)) + '</span>')
-    + '<button type="button" class="icon-btn" data-act="close" aria-label="Закрыть">' + ICON.close + '</button></div>'
+    + (parent ? '<button type="button" class="back" data-act="open" data-id="' + parent.id + '">←<i class="pdot"></i>' + (cardTitle(parent) || esc(T("Проект"))) + '</button><span class="grow"></span>' : '<span class="kind grow">' + (isProj ? T("<i class=\"pdot\"></i>Проект") : T("Задача")) + T(" · записано ") + F_SHORT.format(new Date(t.createdAt)) + '</span>')
+    + T("<button type=\"button\" class=\"icon-btn\" data-act=\"close\" aria-label=\"Закрыть\">") + ICON.close + '</button></div>'
     + '<div class="sheet-body">'
-    + '<label class="sr" for="f-title">Название</label><textarea id="f-title" class="title-input" rows="1" placeholder="Название">' + esc(t.title) + '</textarea>'
-    + (isProj ? '<div><span class="fl">Цвет проекта</span><div class="swatches" role="group" aria-label="Цвет проекта">' + COLORS.map(c => '<button type="button" class="swatch" data-act="pcolor" data-color="' + c.id + '" style="' + pcStyle(c.id) + '" aria-pressed="' + (pcol === c.id) + '" aria-label="' + c.name + '">' + ICON.check + '</button>').join('') + '</div></div>' : '')
-    + '<div><span class="fl">Статус</span><div class="status-picker" role="group" aria-label="Статус">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
-    + '<div class="grid2"><div><label class="fl" for="f-src">От кого</label><input id="f-src" class="inp" list="src-list" autocomplete="off" value="' + esc(t.source) + '" placeholder="Руководитель"></div>'
-    + '<div><label class="fl" for="f-due">Срок</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div></div>'
+    + translationPanel(t)
+    + T("<label class=\"sr\" for=\"f-title\">Название</label><textarea id=\"f-title\" class=\"title-input\" rows=\"1\" placeholder=\"Название\">") + esc(t.title) + '</textarea>'
+    + (isProj ? T("<div><span class=\"fl\">Цвет проекта</span><div class=\"swatches\" role=\"group\" aria-label=\"Цвет проекта\">") + COLORS.map(c => '<button type="button" class="swatch" data-act="pcolor" data-color="' + c.id + '" style="' + pcStyle(c.id) + '" aria-pressed="' + (pcol === c.id) + '" aria-label="' + c.name + '">' + ICON.check + '</button>').join('') + '</div></div>' : '')
+    + T("<div><span class=\"fl\">Статус</span><div class=\"status-picker\" role=\"group\" aria-label=\"Статус\">") + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
+    + T("<div class=\"grid2\"><div><label class=\"fl\" for=\"f-src\">От кого</label><input id=\"f-src\" class=\"inp\" list=\"src-list\" autocomplete=\"off\" value=\"") + esc(t.source) + T("\" placeholder=\"Руководитель\"></div>")
+    + T("<div><label class=\"fl\" for=\"f-due\">Срок</label><input id=\"f-due\" type=\"date\" class=\"inp\" value=\"") + esc(t.due) + '"></div></div>'
     + '<div class="inline">'
-    + (!isProj ? '<div><label class="fl" for="f-proj">Проект</label><select id="f-proj" class="inp"><option value="">Без проекта</option>' + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + esc(p.title || 'Без названия') + '</option>').join('') + '</select></div>' : '<div></div>')
-    + '<button type="button" class="urgent-btn" data-act="urgent" aria-pressed="' + t.urgent + '">Срочно</button></div>'
-    + '<div><label class="fl" for="f-notes">Нюансы</label><textarea id="f-notes" class="inp" placeholder="Детали, договорённости, контакты, что уточнить">' + esc(t.notes) + '</textarea></div>'
-    + '<div><span class="fl">' + (isProj ? 'Что входит в проект' : 'Пункты') + ' <span class="n">' + (t.checklist.length ? clDone + '/' + t.checklist.length : '') + '</span></span><div class="cl">'
-    + t.checklist.map(c => '<div class="cl-item' + (c.done ? ' done' : '') + '"><input type="checkbox" id="cl-' + esc(c.id) + '" data-cl-check="' + esc(c.id) + '"' + (c.done ? ' checked' : '') + ' aria-label="Выполнено"><input type="text" data-cl-text="' + esc(c.id) + '" value="' + esc(c.text) + '" aria-label="Текст пункта"><button type="button" class="icon-btn" data-act="cl-del" data-cl="' + esc(c.id) + '" aria-label="Удалить пункт">' + ICON.x + '</button></div>').join('')
-    + '</div><form class="cl-add" data-form="cl-add" autocomplete="off"><label class="sr" for="f-cl-new">Новый пункт</label><input id="f-cl-new" class="inp" enterkeyhint="done" placeholder="' + (isProj ? 'Например: заказать буклеты' : 'Добавить пункт') + '"><button class="btn-small" type="submit">Добавить</button></form></div>';
+    + (!isProj ? T("<div><label class=\"fl\" for=\"f-proj\">Проект</label><select id=\"f-proj\" class=\"inp\"><option value=\"\">Без проекта</option>") + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + (cardTitle(p) || esc(T("Без названия"))) + '</option>').join('') + '</select></div>' : '<div></div>')
+    + '<button type="button" class="urgent-btn" data-act="urgent" aria-pressed="' + t.urgent + T("\">Срочно</button></div>")
+    + T("<div><label class=\"fl\" for=\"f-notes\">Нюансы</label><textarea id=\"f-notes\" class=\"inp\" placeholder=\"Детали, договорённости, контакты, что уточнить\">") + esc(t.notes) + '</textarea></div>'
+    + '<div><span class="fl">' + (isProj ? T("Что входит в проект") : T("Пункты")) + ' <span class="n">' + (t.checklist.length ? clDone + '/' + t.checklist.length : '') + '</span></span><div class="cl">'
+    + t.checklist.map(c => '<div class="cl-item' + (c.done ? ' done' : '') + '"><input type="checkbox" id="cl-' + esc(c.id) + '" data-cl-check="' + esc(c.id) + '"' + (c.done ? ' checked' : '') + T(" aria-label=\"Выполнено\"><input type=\"text\" data-cl-text=\"") + esc(c.id) + '" value="' + esc(c.text) + T("\" aria-label=\"Текст пункта\"><button type=\"button\" class=\"icon-btn\" data-act=\"cl-del\" data-cl=\"") + esc(c.id) + T("\" aria-label=\"Удалить пункт\">") + ICON.x + '</button></div>').join('')
+    + T("</div><form class=\"cl-add\" data-form=\"cl-add\" autocomplete=\"off\"><label class=\"sr\" for=\"f-cl-new\">Новый пункт</label><input id=\"f-cl-new\" class=\"inp\" enterkeyhint=\"done\" placeholder=\"") + (isProj ? T("Например: заказать буклеты") : T("Добавить пункт")) + T("\"><button class=\"btn-small\" type=\"submit\">Добавить</button></form></div>");
   if (isProj){
     const s = projStats(t);
     const linked = s.linked.slice().sort((a, b) => (CLOSED.includes(a.status) - CLOSED.includes(b.status)) || (a.createdAt > b.createdAt ? 1 : -1));
-    h += '<div><span class="fl">Задачи проекта <span class="n">' + (linked.length ? linked.filter(x => x.status === 'done').length + '/' + linked.length : '') + '</span></span>'
-      + (linked.length ? '<div class="mini">' + linked.map(x => '<button type="button" class="mini-row" data-act="open" data-id="' + x.id + '"><span class="pill st-' + x.status + '">' + ST[x.status].label + '</span><span>' + esc(x.title || 'Без названия') + '</span></button>').join('') + '</div>' : '<p class="hint">Пункты выше — для мелочей. Если у части проекта есть свой срок и статус, сделай её задачей проекта.</p>')
-      + '<form class="cl-add" data-form="ptask" autocomplete="off"><label class="sr" for="f-ptask">Новая задача проекта</label><input id="f-ptask" class="inp" enterkeyhint="done" placeholder="Новая задача проекта"><button class="btn-small" type="submit">Добавить</button></form></div>';
+    h += T("<div><span class=\"fl\">Задачи проекта <span class=\"n\">") + (linked.length ? linked.filter(x => x.status === 'done').length + '/' + linked.length : '') + '</span></span>'
+      + (linked.length ? '<div class="mini">' + linked.map(x => '<button type="button" class="mini-row" data-act="open" data-id="' + x.id + '"><span class="pill st-' + x.status + '">' + ST[x.status].label + '</span><span>' + (cardTitle(x) || esc(T("Без названия"))) + '</span></button>').join('') + '</div>' : T("<p class=\"hint\">Пункты выше — для мелочей. Если у части проекта есть свой срок и статус, сделай её задачей проекта.</p>"))
+      + T("<form class=\"cl-add\" data-form=\"ptask\" autocomplete=\"off\"><label class=\"sr\" for=\"f-ptask\">Новая задача проекта</label><input id=\"f-ptask\" class=\"inp\" enterkeyhint=\"done\" placeholder=\"Новая задача проекта\"><button class=\"btn-small\" type=\"submit\">Добавить</button></form></div>");
   }
-  h += '<div><span class="fl">История изменений</span><div id="hist">' + historyHTML(t) + '</div></div>'
-    + '<button type="button" class="danger-btn' + (state.confirmDel ? ' armed' : '') + '" data-act="delete">' + (state.confirmDel ? 'Нажми ещё раз, чтобы удалить' : 'Удалить ' + (isProj ? 'проект' : 'задачу')) + '</button>'
+  h += T("<div><span class=\"fl\">История изменений</span><div id=\"hist\">") + historyHTML(t) + '</div></div>'
+    + '<button type="button" class="danger-btn' + (state.confirmDel ? ' armed' : '') + '" data-act="delete">' + (state.confirmDel ? T("Нажми ещё раз, чтобы удалить") : T("Удалить ") + (isProj ? T("проект") : T("задачу"))) + '</button>'
     + '</div>';
   sheet.innerHTML = h;
-  sheet.setAttribute('aria-label', isProj ? 'Проект' : 'Задача');
+  sheet.setAttribute('aria-label', isProj ? T("Проект") : T("Задача"));
   sheet.classList.toggle('has-pc', !!pcol);
   sheet.style.cssText = pcol ? pcStyle(pcol) : '';
   autogrow($('#f-title')); autogrow($('#f-notes'));
@@ -1043,16 +1178,16 @@ function showText(text){
 async function exportAll(){
   const tasks = all().filter(t => !t.example);
   const text = JSON.stringify({app: 'zhurnal-zadach', v: 1, exportedAt: nowISO(), tasks: tasks});
-  try { await navigator.clipboard.writeText(text); toast('Скопировано задач: ' + tasks.length); }
+  try { await navigator.clipboard.writeText(text); toast(T("Скопировано задач: ") + tasks.length); }
   catch(e){ showText(text); }
 }
 async function copyDay(k){
   const day = all().filter(t => CLOSED.includes(t.status) && t.closedAt && dayKeyISO(t.closedAt) === k).sort((a, b) => a.closedAt > b.closedAt ? 1 : -1);
   const line = (t, i) => (i + 1) + '. ' + t.title.trim() + (t.source.trim() ? ' (' + t.source.trim() + ')' : '');
   const done = day.filter(t => t.status === 'done'), canc = day.filter(t => t.status === 'cancel');
-  let text = F_LONG.format(parseKey(k)) + ', выполнено ' + done.length + ':\n' + done.map(line).join('\n');
-  if (canc.length) text += '\n\nОтменено ' + canc.length + ':\n' + canc.map(line).join('\n');
-  try { await navigator.clipboard.writeText(text); toast('Отчёт за день скопирован'); }
+  let text = F_LONG.format(parseKey(k)) + T(", выполнено ") + done.length + ':\n' + done.map(line).join('\n');
+  if (canc.length) text += T("\n\nОтменено ") + canc.length + ':\n' + canc.map(line).join('\n');
+  try { await navigator.clipboard.writeText(text); toast(T("Отчёт за день скопирован")); }
   catch(e){ showText(text); }
 }
 
@@ -1067,6 +1202,10 @@ document.addEventListener('click', e => {
   }
   const act = b.dataset.act, id = b.dataset.id, cur = state.openId && state.tasks.get(state.openId);
   switch (act){
+    case 'lang': changeLanguage(b.dataset.lang); break;
+    case 'next-theme': theme = ({paper:'slate',slate:'original',original:'paper'})[theme]; lsSet('theme', theme); applyAppearance(); break;
+    case 'translate-card': if (cur) translateCard(cur); break;
+    case 'translate-auto': autoTranslateNew = !autoTranslateNew; renderSheet(true); break;
     case 'tab': state.tab = b.dataset.tab; lsSet('tab', state.tab); renderMain(); renderNav(); break;
     case 'filter': state.filter = b.dataset.f; renderMain(); break;
     case 'src': state.src = state.src === b.dataset.src ? '' : b.dataset.src; lsSet('src', state.src); renderSrcRow(); break;
@@ -1083,7 +1222,7 @@ document.addEventListener('click', e => {
       else {
         const tid = cur.id, isProj = cur.kind === 'project';
         if (isProj) all().filter(t => t.projectId === tid).forEach(t => patchTask(t.id, {projectId: ''}, 0));
-        closeSheet(true); deleteTask(tid); renderAll(); toast(isProj ? 'Проект удалён' : 'Задача удалена');
+        closeSheet(true); deleteTask(tid); renderAll(); toast(isProj ? T("Проект удалён") : T("Задача удалена"));
       }
       break;
     case 'copy-day': copyDay(b.dataset.day); break;
@@ -1097,7 +1236,7 @@ document.addEventListener('click', e => {
     case 'scale': state.scale = parseFloat(b.dataset.z); lsSet('scale', String(state.scale)); applyScale(); renderMain(); break;
     case 'arch-view': state.archView = b.dataset.v; lsSet('archView', state.archView); renderMain(); break;
     case 'more-archive': state.archiveDays += 30; renderMain(); break;
-    case 'clear-examples': all().filter(t => t.example).forEach(t => deleteTask(t.id)); renderAll(); toast('Примеры удалены'); break;
+    case 'clear-examples': all().filter(t => t.example).forEach(t => deleteTask(t.id)); renderAll(); toast(T("Примеры удалены")); break;
     case 'dlg-close': { const d = $('#dlg'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); break; }
   }
 });
@@ -1159,9 +1298,11 @@ document.addEventListener('drop', e => {
   const col = e.target.closest && e.target.closest('.kcol[data-st]'); if (!col) return; e.preventDefault(); col.classList.remove('drop');
   const id = e.dataTransfer.getData('text/plain'); const t = state.tasks.get(id); const st = col.dataset.st;
   if (!t || t.status === st) return;
-  const prev = snapshotOf(t); changeStatus(id, st); toast('Статус: ' + ST[st].label, 'Отменить', () => patchTask(id, prev, 0));
+  const prev = snapshotOf(t); changeStatus(id, st); toast(T("Статус: ") + ST[st].label, T("Отменить"), () => patchTask(id, prev, 0));
 });
 
+initializeStaticUI();
+applyAppearance();
 applyScale();
 renderAll();
 initStore();
