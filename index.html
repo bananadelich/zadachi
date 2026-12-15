@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2c47d1">
+<meta name="theme-color" content="#064b45">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Журнал задач</title>
+<title>bananasist</title>
 
 
 
@@ -333,12 +333,19 @@ nav.tabs{padding-top:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #223
 .langPick{display:flex;align-items:end;gap:10px;margin-bottom:12px}.langPick label{flex:1;min-width:0;margin:0}.langPick .x,.langPick .inp{height:44px;margin-bottom:0}.recordPanel{text-align:center;background:var(--surface-2);border-radius:20px;padding:14px 10px;display:grid;justify-items:center;gap:8px}.pulse{border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);height:44px;width:44px}.recordPanel[data-mode=speech] .pulse{background:#cb3a50;color:white;box-shadow:0 0 0 6px #cb3a501c}.recordPanel[data-mode=test] .pulse{color:var(--wait);background:var(--wait-soft)}#micInfo{white-space:pre-line;font-weight:550;font-size:15px}#listening:empty{display:none}.voiceButtons{display:flex;gap:10px;margin:14px 0}.voiceButtons button{flex:1;min-height:46px}.voiceButtons button:disabled{display:none}.voiceButtons [data-x=stop]{background:#bb2944;color:white}dialog button:disabled{opacity:.55}dialog #phrase{height:78px;min-height:60px}dialog:has(#phrase){padding:16px}dialog:has(#phrase)>.line:first-child{margin-top:0}
 @media(max-width:540px){main{padding-inline:12px}header.top{padding:12px 14px}.brand h1{font-size:18px}.scene{padding:17px 18px 39px}.sky{height:85%}.scene strong{font-size:29px}.scene>div{font-size:13px}.metric{font-size:12px}.metrics{margin-inline:8px;padding:6px 3px;margin-bottom:8px}.dayTabs .x{font-size:14px;padding:10px 8px}.welcomeBody{padding:22px}.welcome .sky{height:71%}.welcome .scene strong{font-size:22px}.row .pill{font-size:11px}}
 @media(max-width:385px){.brand h1{font-size:16px}#prefs button{padding:5px 6px}.brand{padding-inline-start:39px}.sky{height:72%}.metric{font-size:11px}.dayTabs .x{font-size:13px;padding:8px 5px}.welcome .sky{height:60%}.langPick .x{font-size:12px;padding:6px}.langPick .inp{font-size:15px;padding-inline:6px}}
+</style><style>:root,:root[data-theme=light]{--accent:#007664;--accent-soft:#d9f4eb;--bg:#edf3f4;--ink:#112f34;--muted:#51696e;--line:#dce7e7;--surface:#fff;--surface-2:#f6faf9;--accent-ink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#70dfbf;--accent-soft:#1d443e;--bg:#101e21;--ink:#edf9f7;--muted:#acc3c4;--line:#2c4347;--surface:#1a2c30;--surface-2:#17282c;--accent-ink:#073732}}
+:root[data-theme=dark]{--accent:#70dfbf;--accent-soft:#1d443e;--bg:#101e21;--ink:#edf9f7;--muted:#acc3c4;--line:#2c4347;--surface:#1a2c30;--surface-2:#17282c;--accent-ink:#073732}
+.brand{padding:0}.brand:before,.brand:after{display:none}.brand h1{font-size:26px;font-weight:800;letter-spacing:-1.3px;color:var(--accent);line-height:1.1}.brand .date{font-size:11px}.daily,.welcome .scene{background:radial-gradient(circle at 95% -35%,transparent 0 108px,#79e4bd18 109px 132px,transparent 133px 147px,#79e4bd22 148px 174px,transparent 175px),linear-gradient(112deg,#043d3d,#087561);color:#fff;border-radius:22px;padding:18px 22px}.welcome .scene{border-radius:0;padding:35px 20px}.welcome .scene strong{max-width:none}.welcome .scene>div{color:#cbefe3}.sky{display:none}.dailyHead,.boardTools,.boardTools>div,.nextMeeting{display:flex;align-items:center;gap:7px}.dailyHead,.boardTools{justify-content:space-between}.daily h2{margin:2px 0;font-size:26px;letter-spacing:-.4px}.daily small{color:#c6eee2;font-size:14px}.daily .x{display:flex;gap:6px;align-items:center;border:0;color:#053f37;background:#e2fff3}.figures{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}.figures button{border:0;background:none;color:#d4f4eb;font-size:13px;text-align:start;padding:0 6px}.figures button+button{border-inline-start:1px solid #ffffff44;padding-inline-start:16px}.figures button:first-child{padding-inline-start:0}.figures b{display:block;color:white;font-size:23px}.figures button[aria-pressed=true]{color:#ffe28d;text-decoration:underline;text-underline-offset:4px}.daily{margin-bottom:9px}.boardTools{margin:4px 0 8px}.boardTools>div{background:var(--surface);border-radius:14px;padding:3px;gap:0}.boardTools .x{border:none;padding:7px 14px;min-height:36px;border-radius:11px}.boardTools .x.on{background:var(--accent);color:var(--accent-ink)}.boardTools>.x{display:grid;place-items:center}.nextMeeting{border:0;border-radius:16px;background:var(--surface);padding:11px 15px;text-align:start;width:100%;margin-bottom:5px;gap:12px}.nextMeeting svg{color:var(--accent);flex:none}.nextMeeting span{min-width:0}.nextMeeting small{display:block;color:var(--muted)}.nextMeeting b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app.wide{max-width:1380px}.board.tb{display:flex;overflow-x:auto;margin-top:8px;align-items:stretch}.board.tb .kcol{flex:1 0 198px;border-radius:18px;padding:10px;background:var(--surface-2);min-height:156px}.kcard{border-radius:14px}.khead b{font-size:14px}.kempty{padding:10px 0}.kmark{border-color:var(--faint)}.meetingTag{display:inline-block;color:var(--accent);font-weight:650;font-size:12px;background:var(--accent-soft);padding:3px 8px;border-radius:7px;margin-bottom:5px}nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px max(5px,env(safe-area-inset-bottom))}nav.tabs[hidden]{display:none}nav #mic{width:60px;height:60px;border-radius:50%;justify-self:center;align-self:start;margin-top:-22px;box-shadow:0 0 0 6px var(--bg),0 8px 18px #06302b33;background:#007765;color:white}nav #mic svg{width:24px;height:24px}nav.tabs button{font-size:12px}nav.tabs button:not(#mic){gap:0}main{padding-bottom:44px}
+@media(max-width:759px){.board.tb .kcol{flex:0 0 79%}.daily{padding:14px 16px}.figures button{font-size:12px}.boardTools .x{padding:7px 11px}.figures button+button{padding-inline-start:10px}.daily h2{font-size:23px}.brand h1{font-size:23px}}
+@media(min-width:850px){.app.wide .daily{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.app.wide .figures{margin:0}.app.wide .quick{display:flex;gap:14px;align-items:center}.app.wide .quick form{flex:1}.app.wide .src-row{max-width:40%;margin:0}.app.wide nav.tabs{max-width:850px;width:100%;margin:auto auto 0}}
 </style></head>
 <body>
 <div class="app">
   <header class="top">
     <div class="brand">
-      <h1>Журнал задач</h1>
+      <h1>bananasist</h1>
       <div class="date" id="head-date"></div></div><div class="flex" id="prefs">
     </div>
     <div class="tally" id="tally" aria-live="polite"></div>
@@ -373,7 +380,7 @@ nav.tabs{padding-top:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #223
 
 <dialog id="pop"></dialog><script>
 let useAR=false;try{useAR=localStorage.getItem("journal.lang")==="ar"}catch{}
-if(useAR){document.title="دفتر المهام";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>دفتر المهام</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من الدفتر\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n<datalist id=\"src-list\"></datalist>\n\n<dialog id=\"pop\"></dialog>";
+if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>bananasist</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من الدفتر\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n<datalist id=\"src-list\"></datalist>\n\n<dialog id=\"pop\"></dialog>";
 
 
 
@@ -475,7 +482,7 @@ function norm(t){
     source: String(t.source || ''),
     notes: String(t.notes || ''),
     due: typeof t.due === 'string' ? t.due : '',
-    hour:String(t.hour||""),repeat:String(t.repeat||""),origin:String(t.origin||""),
+    meeting:t.meeting===true,hour:String(t.hour||""),repeat:String(t.repeat||""),origin:String(t.origin||""),
     urgent: !!t.urgent,
     projectId: String(t.projectId || ''),
     checklist: Array.isArray(t.checklist) ? t.checklist.filter(x => x && typeof x === 'object').map((x, i) => ({id: String(x.id || ('i' + i)), text: String(x.text || ''), done: !!x.done})) : [],
@@ -492,7 +499,7 @@ function norm(t){
 const state = {
   tasks: new Map(),
   loaded: false,
-  tab: ['tasks','projects','archive','calendar','money'].includes(lsGet('tab')) ? lsGet('tab') : 'tasks',
+  tab:'tasks',
   filter: 'all',
   src: lsGet('src') || '',
   openId: null,
@@ -500,7 +507,7 @@ const state = {
   query: '',
   archiveDays: 21,
   archView: lsGet('archView') === 'list' ? 'list' : 'board',
-  taskView: lsGet('taskView') === 'board' ? 'board' : 'list',
+  taskView:'board',
   scale: [0.8, 0.875, 1].includes(parseFloat(lsGet('scale'))) ? parseFloat(lsGet('scale')) : 0.875,
   deleted: new Set(),
   unsynced: new Set(),
@@ -727,12 +734,18 @@ function renderHeader(){
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
 function intro(err){
- return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в журнал','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
+ return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в bananasist','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
-  const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
-  const tabs = [['tasks', 'المهام', ICON.tasks, active], ['projects', 'المشاريع', ICON.proj, 0], ['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16'),0],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6'),0],['archive', 'الأرشيف', ICON.archive, 0]];
-  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
+ const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
+ $('#tabs').innerHTML=tabs.map(([id,label,ic])=>(id==='money'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="'+id+'" aria-selected="'+(state.tab===id)+'">'+ic+'<span>'+label+'</span></button>').join('')+'<button data-x="more" role="tab" aria-selected="'+['projects','archive'].includes(state.tab)+'">'+glyph('M4 6h16M4 12h16M4 18h16')+'<span>'+L('Ещё','المزيد')+'</span></button>'
+}
+function moreMenu(){
+ const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
+ modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
+}
+function moveTo(k){
+ if(pop.open)pop.close();state.tab=k;renderAll()
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
@@ -755,8 +768,10 @@ function renderMain(){
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
   if (state.tab === 'tasks'){ renderSrcRow(); $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
+  const oldBoard=$('.board.tb');const scrollX=oldBoard?.scrollLeft||0;
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>جارٍ تحميل المهام…</p></div>'
     : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
+  const nextBoard=$('.board.tb');if(nextBoard&&scrollX)nextBoard.scrollLeft=scrollX;
 }
 function renderSrcRow(){
   const el = $('#src-row'); if (!el) return;
@@ -767,7 +782,7 @@ function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + 
 function rowHTML(t, opts){
   opts = opts || {};
   const closed = CLOSED.includes(t.status);
-  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
+  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+esc(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+esc(t.hour)+'</span>');if(t.repeat)meta.push("↻");
   if (opts.time && t.closedAt) meta.push('<span>' + F_TIME.format(new Date(t.closedAt)) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
@@ -789,9 +804,9 @@ function examplesNote(){
   return all().some(t => t.example) ? '<div class="note"><span>هذه أمثلة للتوضيح.</span><button type="button" data-act="clear-examples">حذف الأمثلة</button></div>' : '';
 }
 function tasksHTML(){
-  const items = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status));
+  const items = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)&&(kindFilter==='all'||(kindFilter==='meet')===t.meeting));
   const count = s => items.filter(t => t.status === s).length;
-  let h = examplesNote() + '<div class="viewbar">' + viewbar('task-view', state.taskView) + '</div>';
+  let h=examplesNote();
   if (state.taskView === 'board') return h + taskBoardHTML();
   h += '<div class="filters" role="group" aria-label="تصفية حسب الحالة">' + [['all', 'الكل', items.length]].concat(ACTIVE.map(s => [s, ST[s].label, count(s)])).map(([id, l, n]) => '<button type="button" class="chip" data-act="filter" data-f="' + id + '" aria-pressed="' + (state.filter === id) + '">' + l + '<span class="n">' + n + '</span></button>').join('') + '</div>';
   if (!items.length) return h + emptyHTML('لا توجد مهام نشطة', 'اكتب المهمة أعلاه واضغط إدخال. تجد المهام المكتملة في الأرشيف.');
@@ -859,7 +874,7 @@ function runImport(){
 function cardHTML(t, mode){
   const closed = CLOSED.includes(t.status), cancel = t.status === 'cancel';
   const pr = t.kind === 'project' ? t : (t.projectId && state.tasks.get(t.projectId));
-  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
+  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+esc(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+esc(t.hour)+'</span>');if(t.repeat)meta.push("↻");
   if (closed && t.closedAt) meta.push('<span>' + (mode === 'arch' || dayKeyISO(t.closedAt) === todayKey() ? F_TIME.format(new Date(t.closedAt)) : F_SHORT.format(new Date(t.closedAt))) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
@@ -874,10 +889,12 @@ function cardHTML(t, mode){
     + '<button type="button" class="kbody" data-act="open" data-id="' + t.id + '"><span class="ktitle">' + (esc(t.title) || 'بدون عنوان') + '</span>'
     + (meta.length || chip ? '<span class="meta">' + chip + meta.join('') + '</span>' : '') + '</button></div>';
 }
-function taskBoardHTML(){
-  const tasks = all().filter(t => t.kind === 'task'); const tk = todayKey();
+function taskBoardHTML(tasks=all().filter(t=>t.kind==='task')){
+  const tk = todayKey();
   let h = '<div class="board tb">';
-  ['doing','new','wait','later','done','cancel'].forEach(s => {
+  const lanes=slice==='done'?['done']:['new','doing','wait','later','done','cancel'];
+  if(slice==='all'&&!tasks.some(t=>t.status==='new')&&tasks.some(t=>t.status==='doing'))lanes.splice(0,2,'doing','new');
+  lanes.forEach(s => {
     let g = tasks.filter(t => t.status === s); let more = 0;
     const isClosed = CLOSED.includes(s);
     if (isClosed){
@@ -885,7 +902,7 @@ function taskBoardHTML(){
       if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
     } else g.sort(cmpActive);
     h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>خلال ٧ أيام</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
-      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || '<p class="kempty">فارغ</p>') + '</div>'
+      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || (s==='new'&&slice==='all'?btn(kindFilter==='meet'?'newmeeting':'newtask',kindFilter==='meet'?L('+ Встреча','+ اجتماع'):L('+ Задача','+ مهمة')): '<p class="kempty">فارغ</p>')) + '</div>'
       + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">كل الأرشيف →</button>' : '') + '</section>';
   });
   return h + '</div><p class="hint khint">اسحب البطاقات بين الأعمدة أو اضغط على البطاقة واختر الحالة.</p>';
@@ -1101,7 +1118,7 @@ document.addEventListener('click', e => {
   }
   const act = b.dataset.act, id = b.dataset.id, cur = state.openId && state.tasks.get(state.openId);
   switch (act){
-    case 'tab': state.tab = b.dataset.tab; lsSet('tab', state.tab); renderMain(); renderNav(); break;
+    case 'tab': if(b.dataset.tab==='tasks'){slice='all';kindFilter='all'}moveTo(b.dataset.tab);break;
     case 'filter': state.filter = b.dataset.f; renderMain(); break;
     case 'src': state.src = state.src === b.dataset.src ? '' : b.dataset.src; lsSet('src', state.src); renderSrcRow(); break;
     case 'open': openSheet(id); break;
@@ -1139,7 +1156,7 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target.dataset.form;
   if (f === 'quick'){
-    slice='today';
+    slice='all';kindFilter='all';
     const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
     createTask({title, kind:'task', source: state.src});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
     if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
@@ -1169,7 +1186,8 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
-  if(el.id==='f-hour'||el.id==='f-repeat')patchTask(cur.id,{[el.id.slice(2)]:el.value},0);
+  if(el.id==='f-kind')patchTask(cur.id,{meeting:el.value==='meeting'},0);
+  else if(el.id==='f-hour'||el.id==='f-repeat')patchTask(cur.id,{[el.id.slice(2)]:el.value},0);
   else if (el.id === 'f-due') patchTask(cur.id, {due: el.value || '', history: hist(cur, {f: 'due', v: el.value || ''}, true)}, 0);
   else if (el.id === 'f-proj'){
     const pr = el.value && state.tasks.get(el.value);
@@ -1202,7 +1220,7 @@ const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stro
 const mic=()=>'<button id="mic" data-x="voice" aria-label="'+L('Начать запись','ابدأ التسجيل')+' · '+dialects[speechChoice()]+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'<span>'+(speechChoice()==='ar-SY'?'عربي':'RU')+'</span></button>';
 const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
 const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
-let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=lsGet('focus')!=='all',entries=[],secret=null,salt,recognizer,lockTimer;
+let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=false,entries=[],secret=null,salt,recognizer,lockTimer;
 const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b)=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
 const dateText=d=>d?F_DAY_Y.format(parseKey(d)):L('Без даты','بدون تاريخ');
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('');
@@ -1210,7 +1228,7 @@ const field=(label,id,v='',type='text',extra='')=>'<label>'+label+'<input class=
 const select=(label,id,o,v)=>'<label>'+label+'<select class="inp" id="'+id+'">'+options(o,v)+'</select></label>';
 const grid=(a,b)=>'<div class="grid">'+a+b+'</div>',value=id=>$('#'+id).value.trim();
 const freq={'':L('Один раз','مرة واحدة'),day:L('Ежедневно','يومياً'),week:L('Еженедельно','أسبوعياً'),month:L('Ежемесячно','شهرياً')};
-const schedule=t=>grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
+const schedule=t=>select(L('Тип записи','نوع السجل'),'f-kind',{task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع')},t.meeting?'meeting':'task')+grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
 function advance(k,r,n=1){let d=parseKey(k),day=d.getDate();if(r==='month'){d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(day+n*(r==='week'?7:1));return keyOf(d)}
 function localMode(){
  try{if(typeof initialVault!=='undefined'&&!hasVault())localStorage.setItem(vaultKey(),JSON.stringify(initialVault));localStorage.setItem('journal.check','1')}catch{state.gate='storage';$('#main').textContent=L('Разрешите локальное хранилище и откройте журнал в браузере.','اسمح بالتخزين المحلي وافتح الدفتر في المتصفح.');return}
@@ -1229,44 +1247,41 @@ function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
 pop.onclose=()=>{if(pop.open)return;finishVoice();pop.innerHTML=''};
 const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
 const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
-let slice='today';
+let kindFilter='all',slice='all';
 function daySummary(){
- const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.kind==='task'&&t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||(a.hour||'99').localeCompare(b.hour||'99')),late=a.filter(t=>t.due&&t.due<d);
+ const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.kind==='task'&&t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d),late=a.filter(t=>t.due&&t.due<d);
  return {a,done,due,late,d}
 }
 function overviewDay(){
- const {done,due,late}=daySummary();
- const metric=(k,n,label,icon)=>'<button data-x="slice" data-v="'+k+'" class="metric '+k+'" aria-pressed="'+(focusView&&slice===k)+'"><span>'+glyph(icon)+'<b>'+n+'</b></span>'+label+'</button>';
- return '<div class="scene">'+scenery+'<div>'+cap(F_HEAD.format(new Date()))+'</div><strong>'+L('Мой день','يومي')+'</strong></div><div class="metrics">'+
- metric('due',due.length,L('На сегодня','لليوم'),'M4 5h16v16H4zM8 3v4m8-4v4M4 11h16')+
- metric('late',late.length,L('Просрочено','متأخرة'),'M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+
- metric('done',done.length,L('Готово сегодня','أُنجزت اليوم'),'M12 3a9 9 0 100 18 9 9 0 100-18M8 12l3 3 5-6')+'</div>'
+ const {a,done,due,late,d}=daySummary(),time=Fclock();
+ const next=a.filter(t=>t.meeting&&t.due&&(t.due>d||t.due===d&&(!t.hour||t.hour>=time))).sort((x,y)=>(x.due+(x.hour||'99')).localeCompare(y.due+(y.hour||'99')))[0];
+ const metric=(k,n,label)=>'<button data-x="slice" data-v="'+k+'" aria-pressed="'+(slice===k)+'"><b>'+n+'</b>'+label+'</button>';
+ return '<div class="daily"><div class="dailyHead"><div><small>'+cap(F_HEAD.format(new Date()))+'</small><h2>'+L('Мой день','يومي')+'</h2></div>'+btn('newmeeting',glyph('M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15h6m-3-3v6')+L('Встреча','اجتماع'))+'</div>'+
+ '<div class="figures">'+metric('due',due.length,L('На сегодня','لليوم'))+metric('late',late.length,L('Просрочено','متأخرة'))+metric('done',done.length,L('Выполнено','مكتملة'))+'</div></div>'+
+ (next?'<button class="nextMeeting" data-act="open" data-id="'+esc(next.id)+'">'+glyph('M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+'<span><small>'+L('Ближайшая встреча','الاجتماع القادم')+' · '+(next.due===d?L('Сегодня','اليوم'):F_SHORT.format(parseKey(next.due)))+' '+esc(next.hour)+'</small><b dir="auto">'+esc(next.title)+'</b></span></button>':'')
 }
+function Fclock(){const t=new Date();return pad(t.getHours())+':'+pad(t.getMinutes())}
 function home(){
- const {d,a,done,due,late}=daySummary();
- let h='<div class="dayTabs">'+btn('today',L('Сегодня','اليوم'),focusView&&slice==='today'?'on':'')+btn('all',L('Все задачи','كل المهام')+' · '+a.length,!focusView?'on':'')+btn('report',glyph('M4 20V10m7 10V4m7 16v-7')+L('7 дней','٧ أيام'))+'</div>';
- if(!focusView)return h+tasksHTML();
- const section=(title,list,cls='')=>list.length?'<section class="taskGroup '+cls+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="list">'+rows(list)+'</div></section>':'';
- const empty=(title,body)=>'<div class="quiet">'+glyph('M5 4h14v16H5zM9 10l2 2 4-5M9 16h6')+'<h3>'+title+'</h3><p>'+body+'</p>'+btn('newtask',L('+ Задача на сегодня','+ مهمة لليوم'),'hot')+'</div>';
- if(slice!=='today'){
-  const [title,list,msg]={late:[L('Просрочено','متأخرة'),late,L('Просроченных задач нет','لا توجد مهام متأخرة')],due:[L('План на сегодня','خطة اليوم'),due,L('На сегодня задач нет','لا توجد مهام لليوم')],done:[L('Выполнено сегодня','أُنجزت اليوم'),done,L('Пока нет завершённых задач','لا توجد مهام مكتملة بعد')]}[slice];
-  return h+btn('today',L('Показать весь день','عرض اليوم كاملاً'),'reset')+(section(title,list,slice)||empty(msg,L('Здесь будут задачи выбранной группы.','ستظهر هنا مهام هذه المجموعة.')))
- }
- const other=a.filter(t=>!t.due||t.due>d),urgent=other.filter(t=>t.urgent),wait=other.filter(t=>!t.urgent&&t.status==='wait'),free=other.filter(t=>!t.urgent&&!t.due&&t.status!=='wait'),future=other.filter(t=>!t.urgent&&t.due&&t.status!=='wait');
- const plan=section(L('Просрочено','متأخرة'),late,'late')+section(L('План на сегодня','خطة اليوم'),due,'due')+section(L('Срочно','عاجلة'),urgent);
- h+=plan||(a.length?'<div class="line"><b>'+L('На сегодня задач нет','لا توجد مهام لليوم')+'</b>'+btn('newtask',L('+ На сегодня','+ لليوم'))+'</div>':empty(done.length?L('План на сегодня закрыт','اكتملت مهام اليوم'):L('День свободен','يومك خالٍ من المواعيد'),L('Добавьте задачу выше или нажмите микрофон и скажите, что нужно сделать.','أضف مهمة أعلاه أو اضغط الميكروفون وقل ما تريد إنجازه.')));
- return h+section(L('Жду ответа','بانتظار الرد'),wait)+section(L('Без срока','بلا موعد'),free.slice(0,3))+section(L('Ближайшие задачи','المهام القادمة'),future.slice(0,3))+section(L('Выполнено сегодня','أُنجزت اليوم'),done,'done')+((future.length>3||free.length>3)?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
+ const {a,done,due,late}=daySummary();
+ const kindMatch=t=>kindFilter==='all'||(kindFilter==='meet')===t.meeting;
+ const group={due,done,late}[slice];
+ const tasks=(group||all().filter(t=>t.kind==='task')).filter(kindMatch);
+ const pick=(k,label)=>btn('kindFilter',label,kindFilter===k?'on':'',k);
+ let h='<div class="boardTools"><div>'+pick('all',L('Все','الكل'))+pick('task',L('Задачи','المهام'))+pick('meet',L('Встречи','اجتماعات'))+'</div>'+btn('switchView','<span class="sr">'+(state.taskView==='board'?L('Список','قائمة'):L('Канбан','لوحة'))+'</span>'+(state.taskView==='board'?ICON.tasks:glyph('M3 4h7v16H3zM14 4h7v16h-7z')))+'</div>';
+ if(group)h+=btn('slice',({due:L('На сегодня','لليوم'),done:L('Выполнено сегодня','أُنجزت اليوم'),late:L('Просрочено','متأخرة')})[slice]+' ×','on','all');
+ if(state.taskView==='list')return h+(group?(tasks.length?'<div class="list">'+rows(tasks)+'</div>':box(L('Нет записей','لا توجد سجلات'))):tasksHTML());
+ return h+taskBoardHTML(tasks)
 }
 function monthHeader(k,act){return line(btn(act,'−','',-1),'<b>'+cap(F({month:'long',year:'numeric'}).format(parseKey(k+'-01')))+'</b>'+btn(act,'+','',1))}
 function calendar(){
  let start=selected.slice(0,7)+'-01',d=parseKey(start),h='<div class="week">';
  for(let i=0;i<7;i++)h+='<small>'+F({weekday:'short'}).format(new Date(2026,0,5+i))+'</small>';
  h+='<span></span>'.repeat((d.getDay()+6)%7);
- const a=activeTasks(),p=entries.filter(x=>x.kind==='plan');
- while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k).length,m=p.filter(x=>x.date===k).length;
+ const a=activeTasks();
+ while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k&&!x.meeting).length,m=a.filter(x=>x.due===k&&x.meeting).length;
  h+=btn('day',(k===todayKey()?'<b class="green">'+d.getDate()+'</b>':d.getDate())+'<small>'+(n||'')+(m?' <em>◆'+m+'</em>':'')+'</small>',selected===k?'on':'',k);d.setDate(d.getDate()+1)}
- const list=a.filter(t=>t.due===selected),b=p.filter(t=>t.date===selected);
- return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ платежи','مهام · ◆ مدفوعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+items(b)+(!list.length&&!b.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('plan',L('+ Платёж','+ دفعة')))+(!secret?btn('unlock',L('Открыть платежи','فتح المدفوعات')):''))
+ const list=a.filter(t=>t.due===selected);
+ return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ встречи','مهام · ◆ اجتماعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+(!list.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('newmeeting',L('+ Встреча','+ اجتماع'))))
 }
 const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
 const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
@@ -1596,8 +1611,12 @@ async function translate(){
 function editor(x){
  recognizer?.abort();
  const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
+ if(finance&&state.tab!=='money'){
+  modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
+  $('[data-x="acceptFinance"]').onclick=()=>{state.tab='money';renderAll();editor(x)};return
+ }
  modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
- '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:kinds,x.kind)+
+ '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
  grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
  '<div id="sumfields">'+grid(field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"'),select(L('Валюта','العملة'),'currency',{'':'—',...currencies},x.currency))+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
@@ -1613,7 +1632,7 @@ function editor(x){
  e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
  if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
  if(['meeting','task'].includes(kind)){
- createTask({title,due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
  }
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:value('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
@@ -1622,11 +1641,11 @@ function editor(x){
 }
 function report(){
  const now=todayKey(),start=advance(now,'day',-6),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)>=start&&dayKeyISO(t.closedAt)<=now);
- modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join(''))+(secret?overview(entries.filter(x=>x.date>=start&&x.date<=now),true):btn('unlockReport',L('Включить финансы','إضافة المالية'))))
+ modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join('')))
 }
 function settings(){
  modal(L('Настройки','الإعدادات'),speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
- '<p class="dim">'+L('Напоминания работают при открытом журнале. Финансы блокируются после 5 минут бездействия.','التذكيرات تعمل عند فتح الدفتر. تقفل المالية بعد ٥ دقائق من الخمول.')+'</p>'+
+ '<p class="dim">'+L('Напоминания работают при открытом приложении.','التذكيرات تعمل عند فتح التطبيق.')+'</p>'+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
  bindSpeech()
@@ -1634,7 +1653,7 @@ function settings(){
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
  const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
- for(const t of [...activeTasks(),...entries.filter(x=>x.kind==='plan')]){
+ for(const t of [...activeTasks(),...(state.tab==='money'?entries.filter(x=>x.kind==='plan'):[])]){
  const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
  const msg=t.kind==='plan'?kinds.plan:t.title;
  toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
@@ -1663,10 +1682,14 @@ document.addEventListener('click',async e=>{
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
- case 'slice':slice=slice===v&&focusView?'today':v;focusView=true;lsSet('focus','today');break;
- case 'today':case 'all':slice='today';focusView=act==='today';lsSet('focus',act);break;
+ case 'more':return moreMenu();
+ case 'goto':return moveTo(v);
+ case 'kindFilter':kindFilter=v;state.filter='all';if($('.board.tb'))$('.board.tb').scrollLeft=0;break;
+ case 'switchView':state.taskView=state.taskView==='board'?'list':'board';break;
+ case 'slice':slice=slice===v?'all':v;kindFilter='all';if($('.board.tb'))$('.board.tb').scrollLeft=0;break;
+ case 'newmeeting':return editor({kind:'meeting',date:state.tab==='calendar'?selected:todayKey()});
  case 'report':return report();
- case 'unlockReport':return unlock(report);
+ 
  case 'day':selected=v;break;
  case 'now':selected=todayKey();break;
  case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
@@ -1803,7 +1826,7 @@ function norm(t){
     source: String(t.source || ''),
     notes: String(t.notes || ''),
     due: typeof t.due === 'string' ? t.due : '',
-    hour:String(t.hour||""),repeat:String(t.repeat||""),origin:String(t.origin||""),
+    meeting:t.meeting===true,hour:String(t.hour||""),repeat:String(t.repeat||""),origin:String(t.origin||""),
     urgent: !!t.urgent,
     projectId: String(t.projectId || ''),
     checklist: Array.isArray(t.checklist) ? t.checklist.filter(x => x && typeof x === 'object').map((x, i) => ({id: String(x.id || ('i' + i)), text: String(x.text || ''), done: !!x.done})) : [],
@@ -1820,7 +1843,7 @@ function norm(t){
 const state = {
   tasks: new Map(),
   loaded: false,
-  tab: ['tasks','projects','archive','calendar','money'].includes(lsGet('tab')) ? lsGet('tab') : 'tasks',
+  tab:'tasks',
   filter: 'all',
   src: lsGet('src') || '',
   openId: null,
@@ -1828,7 +1851,7 @@ const state = {
   query: '',
   archiveDays: 21,
   archView: lsGet('archView') === 'list' ? 'list' : 'board',
-  taskView: lsGet('taskView') === 'board' ? 'board' : 'list',
+  taskView:'board',
   scale: [0.8, 0.875, 1].includes(parseFloat(lsGet('scale'))) ? parseFloat(lsGet('scale')) : 0.875,
   deleted: new Set(),
   unsynced: new Set(),
@@ -2055,12 +2078,18 @@ function renderHeader(){
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
 function intro(err){
- return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в журнал','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
+ return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в bananasist','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
-  const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
-  const tabs = [['tasks', 'Задачи', ICON.tasks, active], ['projects', 'Проекты', ICON.proj, 0], ['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16'),0],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6'),0],['archive', 'Архив', ICON.archive, 0]];
-  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
+ const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
+ $('#tabs').innerHTML=tabs.map(([id,label,ic])=>(id==='money'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="'+id+'" aria-selected="'+(state.tab===id)+'">'+ic+'<span>'+label+'</span></button>').join('')+'<button data-x="more" role="tab" aria-selected="'+['projects','archive'].includes(state.tab)+'">'+glyph('M4 6h16M4 12h16M4 18h16')+'<span>'+L('Ещё','المزيد')+'</span></button>'
+}
+function moreMenu(){
+ const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
+ modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
+}
+function moveTo(k){
+ if(pop.open)pop.close();state.tab=k;renderAll()
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
@@ -2083,8 +2112,10 @@ function renderMain(){
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
   if (state.tab === 'tasks'){ renderSrcRow(); $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
+  const oldBoard=$('.board.tb');const scrollX=oldBoard?.scrollLeft||0;
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>Загружаю задачи…</p></div>'
     : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
+  const nextBoard=$('.board.tb');if(nextBoard&&scrollX)nextBoard.scrollLeft=scrollX;
 }
 function renderSrcRow(){
   const el = $('#src-row'); if (!el) return;
@@ -2095,7 +2126,7 @@ function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + 
 function rowHTML(t, opts){
   opts = opts || {};
   const closed = CLOSED.includes(t.status);
-  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
+  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+esc(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+esc(t.hour)+'</span>');if(t.repeat)meta.push("↻");
   if (opts.time && t.closedAt) meta.push('<span>' + F_TIME.format(new Date(t.closedAt)) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
@@ -2117,9 +2148,9 @@ function examplesNote(){
   return all().some(t => t.example) ? '<div class="note"><span>Здесь лежат примеры, чтобы было видно, как всё устроено.</span><button type="button" data-act="clear-examples">Удалить примеры</button></div>' : '';
 }
 function tasksHTML(){
-  const items = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status));
+  const items = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)&&(kindFilter==='all'||(kindFilter==='meet')===t.meeting));
   const count = s => items.filter(t => t.status === s).length;
-  let h = examplesNote() + '<div class="viewbar">' + viewbar('task-view', state.taskView) + '</div>';
+  let h=examplesNote();
   if (state.taskView === 'board') return h + taskBoardHTML();
   h += '<div class="filters" role="group" aria-label="Фильтр по статусу">' + [['all', 'Все', items.length]].concat(ACTIVE.map(s => [s, ST[s].label, count(s)])).map(([id, l, n]) => '<button type="button" class="chip" data-act="filter" data-f="' + id + '" aria-pressed="' + (state.filter === id) + '">' + l + '<span class="n">' + n + '</span></button>').join('') + '</div>';
   if (!items.length) return h + emptyHTML('Активных задач нет', 'Запиши поручение в поле сверху и нажми Enter. Выполненные задачи лежат в архиве по дням.');
@@ -2187,7 +2218,7 @@ function runImport(){
 function cardHTML(t, mode){
   const closed = CLOSED.includes(t.status), cancel = t.status === 'cancel';
   const pr = t.kind === 'project' ? t : (t.projectId && state.tasks.get(t.projectId));
-  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
+  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+esc(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+esc(t.hour)+'</span>');if(t.repeat)meta.push("↻");
   if (closed && t.closedAt) meta.push('<span>' + (mode === 'arch' || dayKeyISO(t.closedAt) === todayKey() ? F_TIME.format(new Date(t.closedAt)) : F_SHORT.format(new Date(t.closedAt))) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
@@ -2202,10 +2233,12 @@ function cardHTML(t, mode){
     + '<button type="button" class="kbody" data-act="open" data-id="' + t.id + '"><span class="ktitle">' + (esc(t.title) || 'Без названия') + '</span>'
     + (meta.length || chip ? '<span class="meta">' + chip + meta.join('') + '</span>' : '') + '</button></div>';
 }
-function taskBoardHTML(){
-  const tasks = all().filter(t => t.kind === 'task'); const tk = todayKey();
+function taskBoardHTML(tasks=all().filter(t=>t.kind==='task')){
+  const tk = todayKey();
   let h = '<div class="board tb">';
-  ['doing','new','wait','later','done','cancel'].forEach(s => {
+  const lanes=slice==='done'?['done']:['new','doing','wait','later','done','cancel'];
+  if(slice==='all'&&!tasks.some(t=>t.status==='new')&&tasks.some(t=>t.status==='doing'))lanes.splice(0,2,'doing','new');
+  lanes.forEach(s => {
     let g = tasks.filter(t => t.status === s); let more = 0;
     const isClosed = CLOSED.includes(s);
     if (isClosed){
@@ -2213,7 +2246,7 @@ function taskBoardHTML(){
       if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
     } else g.sort(cmpActive);
     h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>за 7 дней</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
-      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || '<p class="kempty">Пусто</p>') + '</div>'
+      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || (s==='new'&&slice==='all'?btn(kindFilter==='meet'?'newmeeting':'newtask',kindFilter==='meet'?L('+ Встреча','+ اجتماع'):L('+ Задача','+ مهمة')): '<p class="kempty">Пусто</p>')) + '</div>'
       + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">Весь архив →</button>' : '') + '</section>';
   });
   return h + '</div><p class="hint khint">На компьютере карточки можно перетаскивать между колонками. На телефоне нажми на карточку и выбери статус.</p>';
@@ -2429,7 +2462,7 @@ document.addEventListener('click', e => {
   }
   const act = b.dataset.act, id = b.dataset.id, cur = state.openId && state.tasks.get(state.openId);
   switch (act){
-    case 'tab': state.tab = b.dataset.tab; lsSet('tab', state.tab); renderMain(); renderNav(); break;
+    case 'tab': if(b.dataset.tab==='tasks'){slice='all';kindFilter='all'}moveTo(b.dataset.tab);break;
     case 'filter': state.filter = b.dataset.f; renderMain(); break;
     case 'src': state.src = state.src === b.dataset.src ? '' : b.dataset.src; lsSet('src', state.src); renderSrcRow(); break;
     case 'open': openSheet(id); break;
@@ -2467,7 +2500,7 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target.dataset.form;
   if (f === 'quick'){
-    slice='today';
+    slice='all';kindFilter='all';
     const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
     createTask({title, kind:'task', source: state.src});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
     if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
@@ -2497,7 +2530,8 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
-  if(el.id==='f-hour'||el.id==='f-repeat')patchTask(cur.id,{[el.id.slice(2)]:el.value},0);
+  if(el.id==='f-kind')patchTask(cur.id,{meeting:el.value==='meeting'},0);
+  else if(el.id==='f-hour'||el.id==='f-repeat')patchTask(cur.id,{[el.id.slice(2)]:el.value},0);
   else if (el.id === 'f-due') patchTask(cur.id, {due: el.value || '', history: hist(cur, {f: 'due', v: el.value || ''}, true)}, 0);
   else if (el.id === 'f-proj'){
     const pr = el.value && state.tasks.get(el.value);
@@ -2530,7 +2564,7 @@ const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stro
 const mic=()=>'<button id="mic" data-x="voice" aria-label="'+L('Начать запись','ابدأ التسجيل')+' · '+dialects[speechChoice()]+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'<span>'+(speechChoice()==='ar-SY'?'عربي':'RU')+'</span></button>';
 const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
 const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
-let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=lsGet('focus')!=='all',entries=[],secret=null,salt,recognizer,lockTimer;
+let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=false,entries=[],secret=null,salt,recognizer,lockTimer;
 const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b)=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
 const dateText=d=>d?F_DAY_Y.format(parseKey(d)):L('Без даты','بدون تاريخ');
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('');
@@ -2538,7 +2572,7 @@ const field=(label,id,v='',type='text',extra='')=>'<label>'+label+'<input class=
 const select=(label,id,o,v)=>'<label>'+label+'<select class="inp" id="'+id+'">'+options(o,v)+'</select></label>';
 const grid=(a,b)=>'<div class="grid">'+a+b+'</div>',value=id=>$('#'+id).value.trim();
 const freq={'':L('Один раз','مرة واحدة'),day:L('Ежедневно','يومياً'),week:L('Еженедельно','أسبوعياً'),month:L('Ежемесячно','شهرياً')};
-const schedule=t=>grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
+const schedule=t=>select(L('Тип записи','نوع السجل'),'f-kind',{task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع')},t.meeting?'meeting':'task')+grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
 function advance(k,r,n=1){let d=parseKey(k),day=d.getDate();if(r==='month'){d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(day+n*(r==='week'?7:1));return keyOf(d)}
 function localMode(){
  try{if(typeof initialVault!=='undefined'&&!hasVault())localStorage.setItem(vaultKey(),JSON.stringify(initialVault));localStorage.setItem('journal.check','1')}catch{state.gate='storage';$('#main').textContent=L('Разрешите локальное хранилище и откройте журнал в браузере.','اسمح بالتخزين المحلي وافتح الدفتر في المتصفح.');return}
@@ -2557,44 +2591,41 @@ function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
 pop.onclose=()=>{if(pop.open)return;finishVoice();pop.innerHTML=''};
 const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
 const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
-let slice='today';
+let kindFilter='all',slice='all';
 function daySummary(){
- const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.kind==='task'&&t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||(a.hour||'99').localeCompare(b.hour||'99')),late=a.filter(t=>t.due&&t.due<d);
+ const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.kind==='task'&&t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d),late=a.filter(t=>t.due&&t.due<d);
  return {a,done,due,late,d}
 }
 function overviewDay(){
- const {done,due,late}=daySummary();
- const metric=(k,n,label,icon)=>'<button data-x="slice" data-v="'+k+'" class="metric '+k+'" aria-pressed="'+(focusView&&slice===k)+'"><span>'+glyph(icon)+'<b>'+n+'</b></span>'+label+'</button>';
- return '<div class="scene">'+scenery+'<div>'+cap(F_HEAD.format(new Date()))+'</div><strong>'+L('Мой день','يومي')+'</strong></div><div class="metrics">'+
- metric('due',due.length,L('На сегодня','لليوم'),'M4 5h16v16H4zM8 3v4m8-4v4M4 11h16')+
- metric('late',late.length,L('Просрочено','متأخرة'),'M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+
- metric('done',done.length,L('Готово сегодня','أُنجزت اليوم'),'M12 3a9 9 0 100 18 9 9 0 100-18M8 12l3 3 5-6')+'</div>'
+ const {a,done,due,late,d}=daySummary(),time=Fclock();
+ const next=a.filter(t=>t.meeting&&t.due&&(t.due>d||t.due===d&&(!t.hour||t.hour>=time))).sort((x,y)=>(x.due+(x.hour||'99')).localeCompare(y.due+(y.hour||'99')))[0];
+ const metric=(k,n,label)=>'<button data-x="slice" data-v="'+k+'" aria-pressed="'+(slice===k)+'"><b>'+n+'</b>'+label+'</button>';
+ return '<div class="daily"><div class="dailyHead"><div><small>'+cap(F_HEAD.format(new Date()))+'</small><h2>'+L('Мой день','يومي')+'</h2></div>'+btn('newmeeting',glyph('M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15h6m-3-3v6')+L('Встреча','اجتماع'))+'</div>'+
+ '<div class="figures">'+metric('due',due.length,L('На сегодня','لليوم'))+metric('late',late.length,L('Просрочено','متأخرة'))+metric('done',done.length,L('Выполнено','مكتملة'))+'</div></div>'+
+ (next?'<button class="nextMeeting" data-act="open" data-id="'+esc(next.id)+'">'+glyph('M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+'<span><small>'+L('Ближайшая встреча','الاجتماع القادم')+' · '+(next.due===d?L('Сегодня','اليوم'):F_SHORT.format(parseKey(next.due)))+' '+esc(next.hour)+'</small><b dir="auto">'+esc(next.title)+'</b></span></button>':'')
 }
+function Fclock(){const t=new Date();return pad(t.getHours())+':'+pad(t.getMinutes())}
 function home(){
- const {d,a,done,due,late}=daySummary();
- let h='<div class="dayTabs">'+btn('today',L('Сегодня','اليوم'),focusView&&slice==='today'?'on':'')+btn('all',L('Все задачи','كل المهام')+' · '+a.length,!focusView?'on':'')+btn('report',glyph('M4 20V10m7 10V4m7 16v-7')+L('7 дней','٧ أيام'))+'</div>';
- if(!focusView)return h+tasksHTML();
- const section=(title,list,cls='')=>list.length?'<section class="taskGroup '+cls+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="list">'+rows(list)+'</div></section>':'';
- const empty=(title,body)=>'<div class="quiet">'+glyph('M5 4h14v16H5zM9 10l2 2 4-5M9 16h6')+'<h3>'+title+'</h3><p>'+body+'</p>'+btn('newtask',L('+ Задача на сегодня','+ مهمة لليوم'),'hot')+'</div>';
- if(slice!=='today'){
-  const [title,list,msg]={late:[L('Просрочено','متأخرة'),late,L('Просроченных задач нет','لا توجد مهام متأخرة')],due:[L('План на сегодня','خطة اليوم'),due,L('На сегодня задач нет','لا توجد مهام لليوم')],done:[L('Выполнено сегодня','أُنجزت اليوم'),done,L('Пока нет завершённых задач','لا توجد مهام مكتملة بعد')]}[slice];
-  return h+btn('today',L('Показать весь день','عرض اليوم كاملاً'),'reset')+(section(title,list,slice)||empty(msg,L('Здесь будут задачи выбранной группы.','ستظهر هنا مهام هذه المجموعة.')))
- }
- const other=a.filter(t=>!t.due||t.due>d),urgent=other.filter(t=>t.urgent),wait=other.filter(t=>!t.urgent&&t.status==='wait'),free=other.filter(t=>!t.urgent&&!t.due&&t.status!=='wait'),future=other.filter(t=>!t.urgent&&t.due&&t.status!=='wait');
- const plan=section(L('Просрочено','متأخرة'),late,'late')+section(L('План на сегодня','خطة اليوم'),due,'due')+section(L('Срочно','عاجلة'),urgent);
- h+=plan||(a.length?'<div class="line"><b>'+L('На сегодня задач нет','لا توجد مهام لليوم')+'</b>'+btn('newtask',L('+ На сегодня','+ لليوم'))+'</div>':empty(done.length?L('План на сегодня закрыт','اكتملت مهام اليوم'):L('День свободен','يومك خالٍ من المواعيد'),L('Добавьте задачу выше или нажмите микрофон и скажите, что нужно сделать.','أضف مهمة أعلاه أو اضغط الميكروفون وقل ما تريد إنجازه.')));
- return h+section(L('Жду ответа','بانتظار الرد'),wait)+section(L('Без срока','بلا موعد'),free.slice(0,3))+section(L('Ближайшие задачи','المهام القادمة'),future.slice(0,3))+section(L('Выполнено сегодня','أُنجزت اليوم'),done,'done')+((future.length>3||free.length>3)?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
+ const {a,done,due,late}=daySummary();
+ const kindMatch=t=>kindFilter==='all'||(kindFilter==='meet')===t.meeting;
+ const group={due,done,late}[slice];
+ const tasks=(group||all().filter(t=>t.kind==='task')).filter(kindMatch);
+ const pick=(k,label)=>btn('kindFilter',label,kindFilter===k?'on':'',k);
+ let h='<div class="boardTools"><div>'+pick('all',L('Все','الكل'))+pick('task',L('Задачи','المهام'))+pick('meet',L('Встречи','اجتماعات'))+'</div>'+btn('switchView','<span class="sr">'+(state.taskView==='board'?L('Список','قائمة'):L('Канбан','لوحة'))+'</span>'+(state.taskView==='board'?ICON.tasks:glyph('M3 4h7v16H3zM14 4h7v16h-7z')))+'</div>';
+ if(group)h+=btn('slice',({due:L('На сегодня','لليوم'),done:L('Выполнено сегодня','أُنجزت اليوم'),late:L('Просрочено','متأخرة')})[slice]+' ×','on','all');
+ if(state.taskView==='list')return h+(group?(tasks.length?'<div class="list">'+rows(tasks)+'</div>':box(L('Нет записей','لا توجد سجلات'))):tasksHTML());
+ return h+taskBoardHTML(tasks)
 }
 function monthHeader(k,act){return line(btn(act,'−','',-1),'<b>'+cap(F({month:'long',year:'numeric'}).format(parseKey(k+'-01')))+'</b>'+btn(act,'+','',1))}
 function calendar(){
  let start=selected.slice(0,7)+'-01',d=parseKey(start),h='<div class="week">';
  for(let i=0;i<7;i++)h+='<small>'+F({weekday:'short'}).format(new Date(2026,0,5+i))+'</small>';
  h+='<span></span>'.repeat((d.getDay()+6)%7);
- const a=activeTasks(),p=entries.filter(x=>x.kind==='plan');
- while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k).length,m=p.filter(x=>x.date===k).length;
+ const a=activeTasks();
+ while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k&&!x.meeting).length,m=a.filter(x=>x.due===k&&x.meeting).length;
  h+=btn('day',(k===todayKey()?'<b class="green">'+d.getDate()+'</b>':d.getDate())+'<small>'+(n||'')+(m?' <em>◆'+m+'</em>':'')+'</small>',selected===k?'on':'',k);d.setDate(d.getDate()+1)}
- const list=a.filter(t=>t.due===selected),b=p.filter(t=>t.date===selected);
- return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ платежи','مهام · ◆ مدفوعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+items(b)+(!list.length&&!b.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('plan',L('+ Платёж','+ دفعة')))+(!secret?btn('unlock',L('Открыть платежи','فتح المدفوعات')):''))
+ const list=a.filter(t=>t.due===selected);
+ return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ встречи','مهام · ◆ اجتماعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+(!list.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('newmeeting',L('+ Встреча','+ اجتماع'))))
 }
 const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
 const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
@@ -2924,8 +2955,12 @@ async function translate(){
 function editor(x){
  recognizer?.abort();
  const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
+ if(finance&&state.tab!=='money'){
+  modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
+  $('[data-x="acceptFinance"]').onclick=()=>{state.tab='money';renderAll();editor(x)};return
+ }
  modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
- '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:kinds,x.kind)+
+ '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
  grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
  '<div id="sumfields">'+grid(field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"'),select(L('Валюта','العملة'),'currency',{'':'—',...currencies},x.currency))+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
@@ -2941,7 +2976,7 @@ function editor(x){
  e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
  if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
  if(['meeting','task'].includes(kind)){
- createTask({title,due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
  }
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:value('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
@@ -2950,11 +2985,11 @@ function editor(x){
 }
 function report(){
  const now=todayKey(),start=advance(now,'day',-6),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)>=start&&dayKeyISO(t.closedAt)<=now);
- modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join(''))+(secret?overview(entries.filter(x=>x.date>=start&&x.date<=now),true):btn('unlockReport',L('Включить финансы','إضافة المالية'))))
+ modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join('')))
 }
 function settings(){
  modal(L('Настройки','الإعدادات'),speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
- '<p class="dim">'+L('Напоминания работают при открытом журнале. Финансы блокируются после 5 минут бездействия.','التذكيرات تعمل عند فتح الدفتر. تقفل المالية بعد ٥ دقائق من الخمول.')+'</p>'+
+ '<p class="dim">'+L('Напоминания работают при открытом приложении.','التذكيرات تعمل عند فتح التطبيق.')+'</p>'+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
  bindSpeech()
@@ -2962,7 +2997,7 @@ function settings(){
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
  const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
- for(const t of [...activeTasks(),...entries.filter(x=>x.kind==='plan')]){
+ for(const t of [...activeTasks(),...(state.tab==='money'?entries.filter(x=>x.kind==='plan'):[])]){
  const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
  const msg=t.kind==='plan'?kinds.plan:t.title;
  toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
@@ -2991,10 +3026,14 @@ document.addEventListener('click',async e=>{
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
- case 'slice':slice=slice===v&&focusView?'today':v;focusView=true;lsSet('focus','today');break;
- case 'today':case 'all':slice='today';focusView=act==='today';lsSet('focus',act);break;
+ case 'more':return moreMenu();
+ case 'goto':return moveTo(v);
+ case 'kindFilter':kindFilter=v;state.filter='all';if($('.board.tb'))$('.board.tb').scrollLeft=0;break;
+ case 'switchView':state.taskView=state.taskView==='board'?'list':'board';break;
+ case 'slice':slice=slice===v?'all':v;kindFilter='all';if($('.board.tb'))$('.board.tb').scrollLeft=0;break;
+ case 'newmeeting':return editor({kind:'meeting',date:state.tab==='calendar'?selected:todayKey()});
  case 'report':return report();
- case 'unlockReport':return unlock(report);
+ 
  case 'day':selected=v;break;
  case 'now':selected=todayKey();break;
  case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
