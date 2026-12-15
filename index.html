@@ -710,7 +710,7 @@ function flush(id){
 function flushAll(){ for (const id of pend.keys()) flush(id); }
 function createTask(fields){
   const id = rid(); const at = nowISO();
-  const t = norm(Object.assign({status:'new', kind:'task'}, fields, {id, createdAt: at, updatedAt: at}));
+  const t = norm(Object.assign({status:'new', kind:'task', due:fields.kind==='project'||fields.meeting?'':todayKey()}, fields, {id, createdAt: at, updatedAt: at}));
   if (t.kind === 'project' && !t.color) t.color = nextColor();
   t.history = [{s:'created', at}];
   if (t.status !== 'new') t.history.push({s: t.status, at});
@@ -2063,7 +2063,7 @@ function flush(id){
 function flushAll(){ for (const id of pend.keys()) flush(id); }
 function createTask(fields){
   const id = rid(); const at = nowISO();
-  const t = norm(Object.assign({status:'new', kind:'task'}, fields, {id, createdAt: at, updatedAt: at}));
+  const t = norm(Object.assign({status:'new', kind:'task', due:fields.kind==='project'||fields.meeting?'':todayKey()}, fields, {id, createdAt: at, updatedAt: at}));
   if (t.kind === 'project' && !t.color) t.color = nextColor();
   t.history = [{s:'created', at}];
   if (t.status !== 'new') t.history.push({s: t.status, at});
