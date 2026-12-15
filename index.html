@@ -539,7 +539,7 @@ const ar=true,L=(ru,arab)=>ar?arab:ru;
 document.documentElement.dir=ar?'rtl':'ltr'; document.documentElement.lang=ar?'ar':'ru';
 document.documentElement.dataset.theme=lsGet('theme')==='light'?'light':'dark';
 const STATUSES = [
-  {id:'new',    label:'لم تبدأ', group:'لم تبدأ'},
+  {id:'new',    label:'ضمن الخطة', group:'ضمن الخطة · لم يبدأ العمل بعد'},
   {id:'doing',  label:'قيد التنفيذ',  group:'قيد التنفيذ'},
   {id:'wait',   label:'قيد الانتظار',       group:'بانتظار رد أو مواد'},
   {id:'later',  label:'مؤجلة',  group:'مؤجلة'},
@@ -547,7 +547,7 @@ const STATUSES = [
   {id:'cancel', label:'ملغاة',  group:'ملغاة'}
 ];
 const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
-const statusName=(t,id=t.status)=>(t.meeting||t.kind==='project')?({new:'لم يبدأ',later:'مؤجل',done:'مكتمل',cancel:'ملغى'}[id]||ST[id].label):ST[id].label;
+const statusName=(t,id=t.status)=>(t.meeting||t.kind==='project')?({new:'ضمن الخطة',later:'مؤجل',done:'مكتمل',cancel:'ملغى'}[id]||ST[id].label):ST[id].label;
 const ACTIVE = ['doing','new','wait','later'];
 const CLOSED = ['done','cancel'];
 const COLORS = [
@@ -1037,7 +1037,7 @@ function taskBoardHTML(tasks=all().filter(t=>t.kind==='task')){
       g = g.filter(t => t.closedAt && daysBetween(dayKeyISO(t.closedAt), tk) < 7).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
       if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
     } else g.sort(cmpActive);
-    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>خلال آخر ٧ أيام</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + num(g.length + more) + '</span></header>'
+    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (s==='new' ? '<span>أنوي تنفيذها ولم أبدأ بعد</span>' : isClosed ? '<span>خلال آخر ٧ أيام</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + num(g.length + more) + '</span></header>'
       + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || (s==='new'&&slice==='all'?btn(kindFilter==='meet'?'newmeeting':'newtask',kindFilter==='meet'?L('+ Встреча','+ اجتماع'):L('+ Задача','+ مهمة')): '<p class="kempty">لا توجد عناصر</p>')) + '</div>'
       + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">عرض الأرشيف بالكامل ←</button>' : '') + '</section>';
   });
@@ -1450,7 +1450,7 @@ function pickBook(id){
  if(busy)return toast(L('Дождитесь сохранения','انتظر حتى يكتمل الحفظ'));
  const draft=bookDraft;
  if(id!==book){lockVault();book=id}
- choosingBook=false;bookDraft=null;section='overview';period=todayKey().slice(0,7);
+ choosingBook=false;bookDraft=null;section='overview';period=book==='work'?'':todayKey().slice(0,7);
  $('#main').scrollTop=0;renderMain();
  if(draft)return unlock(()=>editor(draft));
  if(!secret)return unlock()
@@ -1461,17 +1461,63 @@ function cashBar(full){
  const lock=L('Закрыть доступ','قفل');
  return '<div class="cashBar"><div class="cashSwitch">'+toggle(false,L('Простой','مبسّط'))+toggle(true,L('Подробный','مفصّل'))+'</div><button type="button" class="x" data-x="lock" title="'+lock+'" aria-label="'+lock+'">'+glyph('M5 10h14v11H5z M8 10V7a4 4 0 018 0v3 M12 14v3')+'</button></div>'
 }
+const separate=x=>book==='work'&&x.kind==='plan'&&(x.separate===true||['total-plan-5','total-plan-6'].includes(x.id));
+const allLabel=L('За весь период','طوال الفترة');
+function workSummary(rows,chart=false){
+ const used=reportUnits(rows).filter(c=>rows.some(x=>x.currency===c&&x.kind!=='plan'));
+ if(!used.length)used.push(localUnit);
+ return used.map(c=>{
+ const inc=total(rows,c,'income'),out=total(rows,c,'expense'),net=inc-out;
+ const amount=n=>'<bdi>'+cash(n,c)+'</bdi>';
+ let h=line(L('Получено','المبالغ المستلمة'),'<b class="green">'+amount(inc)+'</b>')+line(L('Потрачено','المصروفات'),'<b class="red">'+amount(out)+'</b>')+
+ line('<strong>'+(net<0?L('Перерасход','تجاوز المصروفات للمبالغ المستلمة'):L('Остаток к отчёту','الرصيد المتبقي من العهدة'))+'</strong>','<b class="big">'+amount(net)+'</b>');
+ const undated=rows.filter(x=>!x.date);
+ for(const k of ['income','expense']){
+  const n=total(undated,c,k);
+  if(n)h+='<small>'+ (k==='income'?L('В доходах без даты','إيرادات بلا تاريخ ضمن الإجمالي'):L('В расходах без даты','مصروفات بلا تاريخ ضمن الإجمالي'))+' · '+amount(n)+'</small><br>'
+ }
+ if(chart)for(const cat in cats){const n=total(rows.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],amount(n))+'<progress max="'+out+'" value="'+n+'"></progress>'}
+ return box(h)
+ }).join('')
+}
+const sideName=L('Долги и штрафы','الديون والغرامات'),sideHint=L('Не влияют на остаток. Закрытие не создаёт расход.','لا تؤثر في الرصيد. إغلاق السجل لا يضيف مصروفًا.');
+function sideList(rows,preview=false){
+ const row=x=>btn('side','<span dir="auto">'+esc(x.title)+'</span><bdi>'+cash(Math.round(x.amount*100),x.currency)+'</bdi>','item',x.id);
+ const closed=rows.filter(x=>x.settled);
+ return box(line('<strong>'+sideName+'</strong>',preview?'':btn('side',L('+ Добавить','+ إضافة')))+'<small>'+sideHint+'</small>'+rows.filter(x=>!x.settled).map(row).join('')+(closed.length?'<details><summary>'+L('Закрытые','السجلات المغلقة')+' · '+closed.length+'</summary>'+closed.map(row).join('')+'</details>':''))
+}
+function sideEdit(id){
+ if(!secret||book!=='work'||choosingBook)return;
+ const x=id?entries.find(y=>y.id===id&&separate(y)):{};
+ if(!x)return;
+ const session=secret;
+ modal(sideName,'<form id="sideForm"><p>'+sideHint+'</p>'+field(L('Описание','الوصف'),'description',x.title||'','text','dir="auto" required')+
+ field(L('Сумма','المبلغ'),'amount',x.amount||'','number','min="0.01" max="1000000000000" step="0.01" required')+
+ cashUnit('currency',x.currency,x.currency==='SYP'||(ar&&x.currency!=='RUB'))+
+ select(L('Статус','الحالة'),'settlement',{open:L('Открыто','مفتوح'),closed:L('Закрыто','مغلق')},x.settled?'closed':'open')+
+ line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(id?btn('delete',L('Удалить','حذف'),'red',id):'')+'</form>');
+ $('#sideForm').onsubmit=async e=>{
+ e.preventDefault();if(session!==secret||book!=='work')return;
+ const title=value('description').trim(),amount=Number(value('amount')),currency=readUnit('currency');
+ if(!title||!(amount>0&&amount<=1e12)||!Object.hasOwn(currencies,currency))return error(L('Проверьте поля','تحقق من الحقول'));
+ const row={...x,id:id||rid(),kind:'plan',separate:true,settled:value('settlement')==='closed',date:x.date||'',repeat:'',title,amount,currency,cat:category(title)};
+ try{await persist([...entries.filter(y=>y!==x),row]);pop.close()}catch{error(fail)}
+ }
+}
 function simpleCash(){
  const add=(k,s,cls)=>btn('fastCash','<strong dir="ltr">'+s+'</strong>'+kinds[k],cls,k);
- const month=todayKey().slice(0,7);
+ const month=book==='work'?'':todayKey().slice(0,7);
  const rows=entries.filter(x=>x.kind!=='plan'&&x.date.startsWith(month)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
  let h='<div class="grid cashActions">'+add('income','+','green')+add('expense','−','red')+'</div>';
+ if(book==='work')h+=heading(allLabel)+workSummary(rows)+sideList(entries.filter(separate));
+ else{
  const used=reportUnits(rows).filter(c=>rows.some(x=>x.currency===c));
  if(!used.length)used.push(localUnit);
  const monthName=cap(F({month:'long',year:'numeric'}).format(parseKey(month+'-01')));
  for(const c of used){
   const plus=total(rows,c,'income'),minus=total(rows,c,'expense');
   h+=box('<div class="cashPair"><small>'+monthName+'</small><bdi><b>'+cash(plus-minus,c)+'</b></bdi></div><div class="cashPair"><bdi class="green" dir="ltr">+ '+cash(plus,c)+'</bdi><bdi class="red" dir="ltr">− '+cash(minus,c)+'</bdi></div>','cashSummary')
+ }
  }
  if(rows.length)h+='<div class="simpleRows">'+heading(L('Последние операции','آخر العمليات'))+rows.slice(0,5).map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+'<br><small>'+dateText(x.date)+'</small></span><b dir="ltr" class="'+(x.kind==='income'?'green">+ ':'red">− ')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')+'</div>';
  return h
@@ -1511,12 +1557,19 @@ function bookMoney(){
  if(!full)return cashBar(false)+simpleCash();
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','العمليات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
  let h=cashBar(true)+line(btn('add',L('+ Операция','+ عملية'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير رمز PIN'):L('Настроить PIN','إعداد رمز PIN'),'on'))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
- const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
- if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
- if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
+ const sorted=entries.filter(x=>!separate(x)).sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
+ if(section==='overview'||section==='chart'){
+ if(book==='work'){
+ h+=line(btn('workPeriod',allLabel,!period?'hot':'','all'),btn('workPeriod',L('По месяцам','حسب الشهر'),period?'hot':'','month'))+(period?monthHeader(period,'period'):'')+workSummary(a,section==='chart');
+ if(section==='overview')h+=sideList(entries.filter(separate))
+ }else h+=monthHeader(period,'period')+overview(a,section==='chart')
+ }
+ if(section==='overview'&&period&&sorted.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(sorted.filter(x=>!x.date)));
  if(section==='chart'){
+ if(period){
  let prev=advance(period+'-01','month',-1).slice(0,7);
  h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+reportUnits(entries.filter(x=>x.date.startsWith(prev))).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
+ }
  }else{
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
@@ -1788,7 +1841,7 @@ function fileOpen(restore){
  if(!/^[a-zA-Z0-9_-]+$/.test(x.id)||!['income','expense','plan'].includes(x.kind)||!Object.hasOwn(currencies,x.currency)||!Number.isFinite(x.amount)||x.amount<=0||x.amount>1e12||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date))throw Error();
  if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
  }
- modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','عمليات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة العمليات')+'</button>');
+ modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','عمليات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows.filter(x=>!separate(x)))+(newRows.some(separate)?'<p>'+sideName+' · '+newRows.filter(separate).length+'<br>'+sideHint+'</p>':'')+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة العمليات')+'</button>');
  $('#commitImport').onclick=async()=>{if(target!==vaultKey()||session!==secret)return;try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
  }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
  };f.click()
@@ -2077,7 +2130,7 @@ function settings(){
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
  const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
- for(const t of [...activeTasks(),...(state.tab==='money'&&!choosingBook?entries.filter(x=>x.kind==='plan'):[])]){
+ for(const t of [...activeTasks(),...(state.tab==='money'&&!choosingBook?entries.filter(x=>x.kind==='plan'&&!separate(x)):[])]){
  const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
  const msg=t.kind==='plan'?kinds.plan:t.title;
  toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
@@ -2124,10 +2177,12 @@ document.addEventListener('click',async e=>{
  case 'day':selected=v;break;
  case 'now':selected=todayKey();break;
  case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
+ case 'side':return sideEdit(v);
+ case 'workPeriod':if(book==='work')period=v==='all'?'':period||todayKey().slice(0,7);break;
  case 'period':period=advance(period+'-01','month',+v).slice(0,7);break;
  case 'books':return moveTo('money');
  case 'pickBook':return pickBook(v);
- case 'cashView':lsSet(cashViewKey(),v==='full'?'full':'simple');section='overview';period=todayKey().slice(0,7);$('#main').scrollTop=0;break;
+ case 'cashView':lsSet(cashViewKey(),v==='full'?'full':'simple');section='overview';period=book==='work'?'':todayKey().slice(0,7);$('#main').scrollTop=0;break;
  case 'fastCash':return fastCash(v);
  case 'section':section=v;break;
  case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
@@ -2141,7 +2196,7 @@ document.addEventListener('click',async e=>{
  case 'lock':return lockVault();
  case 'edit':return editor(entries.find(x=>x.id===v));
  case 'delete':case 'paid':{
- const x=entries.find(x=>x.id===v);if(!x||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','هل تريد تسجيل الدفعة كمصروف بتاريخ اليوم؟')))return;
+ const x=entries.find(x=>x.id===v);if(!x||(act==='paid'&&separate(x))||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','هل تريد تسجيل الدفعة كمصروف بتاريخ اليوم؟')))return;
  const next=entries.filter(y=>y!==x);if(act==='paid'){next.push({...x,kind:'expense',date:todayKey(),repeat:''});if(x.date&&x.repeat)next.push({...x,id:rid(),date:advance(x.date,x.repeat)})}
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
@@ -2190,7 +2245,7 @@ const ar=false,L=(ru,arab)=>ar?arab:ru;
 document.documentElement.dir=ar?'rtl':'ltr'; document.documentElement.lang=ar?'ar':'ru';
 document.documentElement.dataset.theme=lsGet('theme')==='light'?'light':'dark';
 const STATUSES = [
-  {id:'new',    label:'Не начато', group:'Не начато'},
+  {id:'new',    label:'В планах', group:'В планах · ещё не начато'},
   {id:'doing',  label:'В работе',  group:'В работе'},
   {id:'wait',   label:'Жду',       group:'Жду ответа или материалов'},
   {id:'later',  label:'Отложено',  group:'Отложено'},
@@ -2681,7 +2736,7 @@ function taskBoardHTML(tasks=all().filter(t=>t.kind==='task')){
       g = g.filter(t => t.closedAt && daysBetween(dayKeyISO(t.closedAt), tk) < 7).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
       if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
     } else g.sort(cmpActive);
-    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>за 7 дней</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
+    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (s==='new' ? '<span>Планирую выполнить, ещё не начал</span>' : isClosed ? '<span>за 7 дней</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
       + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || (s==='new'&&slice==='all'?btn(kindFilter==='meet'?'newmeeting':'newtask',kindFilter==='meet'?L('+ Встреча','+ اجتماع'):L('+ Задача','+ مهمة')): '<p class="kempty">Пусто</p>')) + '</div>'
       + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">Весь архив →</button>' : '') + '</section>';
   });
@@ -3094,7 +3149,7 @@ function pickBook(id){
  if(busy)return toast(L('Дождитесь сохранения','انتظر حتى يكتمل الحفظ'));
  const draft=bookDraft;
  if(id!==book){lockVault();book=id}
- choosingBook=false;bookDraft=null;section='overview';period=todayKey().slice(0,7);
+ choosingBook=false;bookDraft=null;section='overview';period=book==='work'?'':todayKey().slice(0,7);
  $('#main').scrollTop=0;renderMain();
  if(draft)return unlock(()=>editor(draft));
  if(!secret)return unlock()
@@ -3105,17 +3160,63 @@ function cashBar(full){
  const lock=L('Закрыть доступ','قفل');
  return '<div class="cashBar"><div class="cashSwitch">'+toggle(false,L('Простой','مبسّط'))+toggle(true,L('Подробный','مفصّل'))+'</div><button type="button" class="x" data-x="lock" title="'+lock+'" aria-label="'+lock+'">'+glyph('M5 10h14v11H5z M8 10V7a4 4 0 018 0v3 M12 14v3')+'</button></div>'
 }
+const separate=x=>book==='work'&&x.kind==='plan'&&(x.separate===true||['total-plan-5','total-plan-6'].includes(x.id));
+const allLabel=L('За весь период','طوال الفترة');
+function workSummary(rows,chart=false){
+ const used=reportUnits(rows).filter(c=>rows.some(x=>x.currency===c&&x.kind!=='plan'));
+ if(!used.length)used.push(localUnit);
+ return used.map(c=>{
+ const inc=total(rows,c,'income'),out=total(rows,c,'expense'),net=inc-out;
+ const amount=n=>'<bdi>'+cash(n,c)+'</bdi>';
+ let h=line(L('Получено','المبالغ المستلمة'),'<b class="green">'+amount(inc)+'</b>')+line(L('Потрачено','المصروفات'),'<b class="red">'+amount(out)+'</b>')+
+ line('<strong>'+(net<0?L('Перерасход','تجاوز المصروفات للمبالغ المستلمة'):L('Остаток к отчёту','الرصيد المتبقي من العهدة'))+'</strong>','<b class="big">'+amount(net)+'</b>');
+ const undated=rows.filter(x=>!x.date);
+ for(const k of ['income','expense']){
+  const n=total(undated,c,k);
+  if(n)h+='<small>'+ (k==='income'?L('В доходах без даты','إيرادات بلا تاريخ ضمن الإجمالي'):L('В расходах без даты','مصروفات بلا تاريخ ضمن الإجمالي'))+' · '+amount(n)+'</small><br>'
+ }
+ if(chart)for(const cat in cats){const n=total(rows.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],amount(n))+'<progress max="'+out+'" value="'+n+'"></progress>'}
+ return box(h)
+ }).join('')
+}
+const sideName=L('Долги и штрафы','الديون والغرامات'),sideHint=L('Не влияют на остаток. Закрытие не создаёт расход.','لا تؤثر في الرصيد. إغلاق السجل لا يضيف مصروفًا.');
+function sideList(rows,preview=false){
+ const row=x=>btn('side','<span dir="auto">'+esc(x.title)+'</span><bdi>'+cash(Math.round(x.amount*100),x.currency)+'</bdi>','item',x.id);
+ const closed=rows.filter(x=>x.settled);
+ return box(line('<strong>'+sideName+'</strong>',preview?'':btn('side',L('+ Добавить','+ إضافة')))+'<small>'+sideHint+'</small>'+rows.filter(x=>!x.settled).map(row).join('')+(closed.length?'<details><summary>'+L('Закрытые','السجلات المغلقة')+' · '+closed.length+'</summary>'+closed.map(row).join('')+'</details>':''))
+}
+function sideEdit(id){
+ if(!secret||book!=='work'||choosingBook)return;
+ const x=id?entries.find(y=>y.id===id&&separate(y)):{};
+ if(!x)return;
+ const session=secret;
+ modal(sideName,'<form id="sideForm"><p>'+sideHint+'</p>'+field(L('Описание','الوصف'),'description',x.title||'','text','dir="auto" required')+
+ field(L('Сумма','المبلغ'),'amount',x.amount||'','number','min="0.01" max="1000000000000" step="0.01" required')+
+ cashUnit('currency',x.currency,x.currency==='SYP'||(ar&&x.currency!=='RUB'))+
+ select(L('Статус','الحالة'),'settlement',{open:L('Открыто','مفتوح'),closed:L('Закрыто','مغلق')},x.settled?'closed':'open')+
+ line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(id?btn('delete',L('Удалить','حذف'),'red',id):'')+'</form>');
+ $('#sideForm').onsubmit=async e=>{
+ e.preventDefault();if(session!==secret||book!=='work')return;
+ const title=value('description').trim(),amount=Number(value('amount')),currency=readUnit('currency');
+ if(!title||!(amount>0&&amount<=1e12)||!Object.hasOwn(currencies,currency))return error(L('Проверьте поля','تحقق من الحقول'));
+ const row={...x,id:id||rid(),kind:'plan',separate:true,settled:value('settlement')==='closed',date:x.date||'',repeat:'',title,amount,currency,cat:category(title)};
+ try{await persist([...entries.filter(y=>y!==x),row]);pop.close()}catch{error(fail)}
+ }
+}
 function simpleCash(){
  const add=(k,s,cls)=>btn('fastCash','<strong dir="ltr">'+s+'</strong>'+kinds[k],cls,k);
- const month=todayKey().slice(0,7);
+ const month=book==='work'?'':todayKey().slice(0,7);
  const rows=entries.filter(x=>x.kind!=='plan'&&x.date.startsWith(month)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
  let h='<div class="grid cashActions">'+add('income','+','green')+add('expense','−','red')+'</div>';
+ if(book==='work')h+=heading(allLabel)+workSummary(rows)+sideList(entries.filter(separate));
+ else{
  const used=reportUnits(rows).filter(c=>rows.some(x=>x.currency===c));
  if(!used.length)used.push(localUnit);
  const monthName=cap(F({month:'long',year:'numeric'}).format(parseKey(month+'-01')));
  for(const c of used){
   const plus=total(rows,c,'income'),minus=total(rows,c,'expense');
   h+=box('<div class="cashPair"><small>'+monthName+'</small><bdi><b>'+cash(plus-minus,c)+'</b></bdi></div><div class="cashPair"><bdi class="green" dir="ltr">+ '+cash(plus,c)+'</bdi><bdi class="red" dir="ltr">− '+cash(minus,c)+'</bdi></div>','cashSummary')
+ }
  }
  if(rows.length)h+='<div class="simpleRows">'+heading(L('Последние операции','آخر الحركات'))+rows.slice(0,5).map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+'<br><small>'+dateText(x.date)+'</small></span><b dir="ltr" class="'+(x.kind==='income'?'green">+ ':'red">− ')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')+'</div>';
  return h
@@ -3155,12 +3256,19 @@ function bookMoney(){
  if(!full)return cashBar(false)+simpleCash();
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
  let h=cashBar(true)+line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
- const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
- if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
- if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
+ const sorted=entries.filter(x=>!separate(x)).sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
+ if(section==='overview'||section==='chart'){
+ if(book==='work'){
+ h+=line(btn('workPeriod',allLabel,!period?'hot':'','all'),btn('workPeriod',L('По месяцам','حسب الشهر'),period?'hot':'','month'))+(period?monthHeader(period,'period'):'')+workSummary(a,section==='chart');
+ if(section==='overview')h+=sideList(entries.filter(separate))
+ }else h+=monthHeader(period,'period')+overview(a,section==='chart')
+ }
+ if(section==='overview'&&period&&sorted.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(sorted.filter(x=>!x.date)));
  if(section==='chart'){
+ if(period){
  let prev=advance(period+'-01','month',-1).slice(0,7);
  h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+reportUnits(entries.filter(x=>x.date.startsWith(prev))).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
+ }
  }else{
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
@@ -3432,7 +3540,7 @@ function fileOpen(restore){
  if(!/^[a-zA-Z0-9_-]+$/.test(x.id)||!['income','expense','plan'].includes(x.kind)||!Object.hasOwn(currencies,x.currency)||!Number.isFinite(x.amount)||x.amount<=0||x.amount>1e12||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date))throw Error();
  if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
  }
- modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
+ modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows.filter(x=>!separate(x)))+(newRows.some(separate)?'<p>'+sideName+' · '+newRows.filter(separate).length+'<br>'+sideHint+'</p>':'')+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
  $('#commitImport').onclick=async()=>{if(target!==vaultKey()||session!==secret)return;try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
  }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
  };f.click()
@@ -3721,7 +3829,7 @@ function settings(){
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
  const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
- for(const t of [...activeTasks(),...(state.tab==='money'&&!choosingBook?entries.filter(x=>x.kind==='plan'):[])]){
+ for(const t of [...activeTasks(),...(state.tab==='money'&&!choosingBook?entries.filter(x=>x.kind==='plan'&&!separate(x)):[])]){
  const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
  const msg=t.kind==='plan'?kinds.plan:t.title;
  toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
@@ -3768,10 +3876,12 @@ document.addEventListener('click',async e=>{
  case 'day':selected=v;break;
  case 'now':selected=todayKey();break;
  case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
+ case 'side':return sideEdit(v);
+ case 'workPeriod':if(book==='work')period=v==='all'?'':period||todayKey().slice(0,7);break;
  case 'period':period=advance(period+'-01','month',+v).slice(0,7);break;
  case 'books':return moveTo('money');
  case 'pickBook':return pickBook(v);
- case 'cashView':lsSet(cashViewKey(),v==='full'?'full':'simple');section='overview';period=todayKey().slice(0,7);$('#main').scrollTop=0;break;
+ case 'cashView':lsSet(cashViewKey(),v==='full'?'full':'simple');section='overview';period=book==='work'?'':todayKey().slice(0,7);$('#main').scrollTop=0;break;
  case 'fastCash':return fastCash(v);
  case 'section':section=v;break;
  case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
@@ -3785,7 +3895,7 @@ document.addEventListener('click',async e=>{
  case 'lock':return lockVault();
  case 'edit':return editor(entries.find(x=>x.id===v));
  case 'delete':case 'paid':{
- const x=entries.find(x=>x.id===v);if(!x||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','تسجيل المصروف اليوم؟')))return;
+ const x=entries.find(x=>x.id===v);if(!x||(act==='paid'&&separate(x))||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','تسجيل المصروف اليوم؟')))return;
  const next=entries.filter(y=>y!==x);if(act==='paid'){next.push({...x,kind:'expense',date:todayKey(),repeat:''});if(x.date&&x.repeat)next.push({...x,id:rid(),date:advance(x.date,x.repeat)})}
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
