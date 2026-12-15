@@ -1390,12 +1390,14 @@ function calendar(){
 }
 const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
 const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
-const currencies={RUB:'₽ RUB',USD:'$ USD'};
-const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c}).format(n/100);
+const currencies={RUB:'₽ RUB',USD:'$ USD',SYP:'ل.س SYP'};
+const localUnit=ar?'SYP':'RUB';
+const reportUnits=rows=>[localUnit,'USD',ar?'RUB':'SYP'].filter((c,i)=>i<2||rows.some(x=>x.currency===c));
+const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c,maximumFractionDigits:2}).format(n/100);
 const total=(a,c,k)=>a.filter(x=>x.kind===k&&x.currency===c).reduce((s,x)=>s+Math.round(x.amount*100),0);
 function items(a){return a.map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+(x.repeat?' ↻':'')+'<br><small>'+dateText(x.date)+' · '+cats[x.cat]+'</small></span><b class="'+(x.kind==='income'?'green':x.kind==='plan'?'':'red')+'">'+(x.kind==='expense'?'−':'')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')}
 function overview(a,chart=false){
- return Object.keys(currencies).map(c=>{
+ return reportUnits(a).map(c=>{
  const inc=total(a,c,'income'),out=total(a,c,'expense'),p=total(a,c,'plan');
  let h=line('<small>'+L('За период','صافي الفترة')+' · '+c+'</small>','<b class="big">'+cash(inc-out,c)+'</b>');
  for(const [k,n] of [['income',inc],['expense',out],['plan',p]])h+=line(kinds[k],'<b>'+cash(n,c)+'</b>');
@@ -1413,8 +1415,8 @@ function simpleCash(){
  const month=todayKey().slice(0,7);
  const rows=entries.filter(x=>x.kind!=='plan'&&x.date.startsWith(month)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
  let h='<div class="grid cashActions">'+add('income','+','green')+add('expense','−','red')+'</div>';
- const used=Object.keys(currencies).filter(c=>rows.some(x=>x.currency===c));
- if(!used.length)used.push('RUB');
+ const used=reportUnits(rows).filter(c=>rows.some(x=>x.currency===c));
+ if(!used.length)used.push(localUnit);
  const monthName=cap(F({month:'long',year:'numeric'}).format(parseKey(month+'-01')));
  for(const c of used){
   const plus=total(rows,c,'income'),minus=total(rows,c,'expense');
@@ -1423,10 +1425,11 @@ function simpleCash(){
  if(rows.length)h+='<div class="simpleRows">'+heading(L('Последние операции','آخر الحركات'))+rows.slice(0,5).map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+'<br><small>'+dateText(x.date)+'</small></span><b dir="ltr" class="'+(x.kind==='income'?'green">+ ':'red">− ')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')+'</div>';
  return h
 }
-const unitQuestion=()=>L('В рублях или долларах?','بالروبل أم بالدولار؟');
-function cashUnit(id,current=''){
+const unitQuestion=(arabic=ar)=>arabic?'بالليرة السورية أم بالدولار؟':'В рублях или долларах?';
+function cashUnit(id,current='',arabic=ar){
  const radio=(code,label)=>'<label><input type="radio" name="'+id+'" value="'+code+'" required '+(current===code?'checked':'')+'><span>'+label+'</span></label>';
- return '<fieldset class="cashUnit" id="'+id+'"><legend>'+unitQuestion()+'</legend>'+grid(radio('RUB',L('₽ Рубли','₽ روبل')),radio('USD',L('$ Доллары','$ دولار')))+'</fieldset>'
+ const first=arabic?radio('SYP','ليرة سورية'):radio('RUB','₽ Рубли');
+ return '<fieldset class="cashUnit" id="'+id+'" dir="'+(arabic?'rtl':'ltr')+'" lang="'+(arabic?'ar':'ru')+'"><legend>'+unitQuestion(arabic)+'</legend>'+grid(first,radio('USD',arabic?'دولار أمريكي':'$ Доллары'))+'</fieldset>'
 }
 const readUnit=id=>$('#'+id+' input:checked')?.value||'';
 function fastCash(kind){
@@ -1458,7 +1461,7 @@ function money(){
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
  if(section==='chart'){
  let prev=advance(period+'-01','month',-1).slice(0,7);
- h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+Object.keys(currencies).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
+ h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+reportUnits(entries.filter(x=>x.date.startsWith(prev))).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
  }else{
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
@@ -1737,7 +1740,7 @@ function interpret(raw){
  let s=raw.toLowerCase().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16).replace(/[ً-ْ]/g,'').replace(/٫/g,'.').replace(/٬/g,'').replace(/(\d)\s+(?=\d{3}(?!\d))/g,'$1');
  const kind=/предстоит|заплатить|оплатить|плат[её]ж|надо платить|لازم|سأدفع|فاتورة|علي دفع/.test(s)?'plan':/получ|доход|заработ|استلم|دخل|قبض|وصلني/.test(s)?'income':/потрат|расход|купил|заплатил|оплатил|صرف|دفعت|اشتريت/.test(s)?'expense':/встреч|اجتماع|موعد/.test(s)?'meeting':'task';
  const financial=['plan','income','expense'].includes(kind);
- let date=todayKey(),hour='',amount='',currency=/доллар|usd|\$|دولار/.test(s)?'USD':/руб|₽|rub|روبل/.test(s)?'RUB':'';
+ let date=todayKey(),hour='',amount='',currency=/доллар|usd|\$|دولار/.test(s)?'USD':/لير[ةها]|ليرات|ل\.\s*س|syp|сирийск[а-я]*\s+лир/.test(s)?'SYP':/руб|₽|rub|روبل/.test(s)?'RUB':'';
  const day=s.match(/(?:يوم|числа|на|к)\s*(\d{1,2})(?!\d)|(?:^|\s)(\d{1,2})\s*числа/);
  if(/послезавтра|بعد غد|بعد بكرا/.test(s))date=advance(date,'day',2);
  else if(/завтра|غد|بكر[هةا]/.test(s))date=advance(date,'day');
@@ -1961,6 +1964,7 @@ async function translate(){
 function editor(x){
  recognizer?.abort();
  const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
+ const arabicUnit=x.currency==='SYP'||(x.currency!=='RUB'&&(old||!x.raw?ar:/[ء-ي]/.test(x.raw)||(!/[а-яё]/i.test(x.raw)&&speechChoice()==='ar-SY')));
  if(finance&&state.tab!=='money'){
   modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
   $('[data-x="acceptFinance"]').onclick=()=>{state.tab='money';renderAll();editor(x)};return
@@ -1969,7 +1973,7 @@ function editor(x){
  '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
  grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
- '<div id="sumfields">'+field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"')+cashUnit('currency',x.currency)+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
+ '<div id="sumfields">'+field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"')+cashUnit('currency',x.currency,arabicUnit)+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
  select(L('Повтор','التكرار'),'repeat',freq,x.repeat||'')+
  line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(old?line(btn('delete',L('Удалить','حذف'),'red',x.id),x.kind==='plan'?btn('paid',L('Отметить оплаченным','تسجيل الدفع'),'on',x.id):''):'')+'</form>');
  function adjust(){const kind=value('kind'),fin=['income','expense','plan'].includes(kind);
@@ -1984,7 +1988,7 @@ function editor(x){
  if(['meeting','task'].includes(kind)){
  slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
  }
- if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion());
+ if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion(arabicUnit));
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:readUnit('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
  if(!secret)return unlock(()=>editor({...row,id:undefined}));await save()
@@ -2992,12 +2996,14 @@ function calendar(){
 }
 const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
 const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
-const currencies={RUB:'₽ RUB',USD:'$ USD'};
-const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c}).format(n/100);
+const currencies={RUB:'₽ RUB',USD:'$ USD',SYP:'ل.س SYP'};
+const localUnit=ar?'SYP':'RUB';
+const reportUnits=rows=>[localUnit,'USD',ar?'RUB':'SYP'].filter((c,i)=>i<2||rows.some(x=>x.currency===c));
+const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c,maximumFractionDigits:2}).format(n/100);
 const total=(a,c,k)=>a.filter(x=>x.kind===k&&x.currency===c).reduce((s,x)=>s+Math.round(x.amount*100),0);
 function items(a){return a.map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+(x.repeat?' ↻':'')+'<br><small>'+dateText(x.date)+' · '+cats[x.cat]+'</small></span><b class="'+(x.kind==='income'?'green':x.kind==='plan'?'':'red')+'">'+(x.kind==='expense'?'−':'')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')}
 function overview(a,chart=false){
- return Object.keys(currencies).map(c=>{
+ return reportUnits(a).map(c=>{
  const inc=total(a,c,'income'),out=total(a,c,'expense'),p=total(a,c,'plan');
  let h=line('<small>'+L('За период','صافي الفترة')+' · '+c+'</small>','<b class="big">'+cash(inc-out,c)+'</b>');
  for(const [k,n] of [['income',inc],['expense',out],['plan',p]])h+=line(kinds[k],'<b>'+cash(n,c)+'</b>');
@@ -3015,8 +3021,8 @@ function simpleCash(){
  const month=todayKey().slice(0,7);
  const rows=entries.filter(x=>x.kind!=='plan'&&x.date.startsWith(month)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
  let h='<div class="grid cashActions">'+add('income','+','green')+add('expense','−','red')+'</div>';
- const used=Object.keys(currencies).filter(c=>rows.some(x=>x.currency===c));
- if(!used.length)used.push('RUB');
+ const used=reportUnits(rows).filter(c=>rows.some(x=>x.currency===c));
+ if(!used.length)used.push(localUnit);
  const monthName=cap(F({month:'long',year:'numeric'}).format(parseKey(month+'-01')));
  for(const c of used){
   const plus=total(rows,c,'income'),minus=total(rows,c,'expense');
@@ -3025,10 +3031,11 @@ function simpleCash(){
  if(rows.length)h+='<div class="simpleRows">'+heading(L('Последние операции','آخر الحركات'))+rows.slice(0,5).map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+'<br><small>'+dateText(x.date)+'</small></span><b dir="ltr" class="'+(x.kind==='income'?'green">+ ':'red">− ')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')+'</div>';
  return h
 }
-const unitQuestion=()=>L('В рублях или долларах?','بالروبل أم بالدولار؟');
-function cashUnit(id,current=''){
+const unitQuestion=(arabic=ar)=>arabic?'بالليرة السورية أم بالدولار؟':'В рублях или долларах?';
+function cashUnit(id,current='',arabic=ar){
  const radio=(code,label)=>'<label><input type="radio" name="'+id+'" value="'+code+'" required '+(current===code?'checked':'')+'><span>'+label+'</span></label>';
- return '<fieldset class="cashUnit" id="'+id+'"><legend>'+unitQuestion()+'</legend>'+grid(radio('RUB',L('₽ Рубли','₽ روبل')),radio('USD',L('$ Доллары','$ دولار')))+'</fieldset>'
+ const first=arabic?radio('SYP','ليرة سورية'):radio('RUB','₽ Рубли');
+ return '<fieldset class="cashUnit" id="'+id+'" dir="'+(arabic?'rtl':'ltr')+'" lang="'+(arabic?'ar':'ru')+'"><legend>'+unitQuestion(arabic)+'</legend>'+grid(first,radio('USD',arabic?'دولار أمريكي':'$ Доллары'))+'</fieldset>'
 }
 const readUnit=id=>$('#'+id+' input:checked')?.value||'';
 function fastCash(kind){
@@ -3060,7 +3067,7 @@ function money(){
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
  if(section==='chart'){
  let prev=advance(period+'-01','month',-1).slice(0,7);
- h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+Object.keys(currencies).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
+ h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+reportUnits(entries.filter(x=>x.date.startsWith(prev))).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
  }else{
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
@@ -3339,7 +3346,7 @@ function interpret(raw){
  let s=raw.toLowerCase().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16).replace(/[ً-ْ]/g,'').replace(/٫/g,'.').replace(/٬/g,'').replace(/(\d)\s+(?=\d{3}(?!\d))/g,'$1');
  const kind=/предстоит|заплатить|оплатить|плат[её]ж|надо платить|لازم|سأدفع|فاتورة|علي دفع/.test(s)?'plan':/получ|доход|заработ|استلم|دخل|قبض|وصلني/.test(s)?'income':/потрат|расход|купил|заплатил|оплатил|صرف|دفعت|اشتريت/.test(s)?'expense':/встреч|اجتماع|موعد/.test(s)?'meeting':'task';
  const financial=['plan','income','expense'].includes(kind);
- let date=todayKey(),hour='',amount='',currency=/доллар|usd|\$|دولار/.test(s)?'USD':/руб|₽|rub|روبل/.test(s)?'RUB':'';
+ let date=todayKey(),hour='',amount='',currency=/доллар|usd|\$|دولار/.test(s)?'USD':/لير[ةها]|ليرات|ل\.\s*س|syp|сирийск[а-я]*\s+лир/.test(s)?'SYP':/руб|₽|rub|روبل/.test(s)?'RUB':'';
  const day=s.match(/(?:يوم|числа|на|к)\s*(\d{1,2})(?!\d)|(?:^|\s)(\d{1,2})\s*числа/);
  if(/послезавтра|بعد غد|بعد بكرا/.test(s))date=advance(date,'day',2);
  else if(/завтра|غد|بكر[هةا]/.test(s))date=advance(date,'day');
@@ -3563,6 +3570,7 @@ async function translate(){
 function editor(x){
  recognizer?.abort();
  const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
+ const arabicUnit=x.currency==='SYP'||(x.currency!=='RUB'&&(old||!x.raw?ar:/[ء-ي]/.test(x.raw)||(!/[а-яё]/i.test(x.raw)&&speechChoice()==='ar-SY')));
  if(finance&&state.tab!=='money'){
   modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
   $('[data-x="acceptFinance"]').onclick=()=>{state.tab='money';renderAll();editor(x)};return
@@ -3571,7 +3579,7 @@ function editor(x){
  '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
  grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
- '<div id="sumfields">'+field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"')+cashUnit('currency',x.currency)+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
+ '<div id="sumfields">'+field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"')+cashUnit('currency',x.currency,arabicUnit)+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
  select(L('Повтор','التكرار'),'repeat',freq,x.repeat||'')+
  line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(old?line(btn('delete',L('Удалить','حذف'),'red',x.id),x.kind==='plan'?btn('paid',L('Отметить оплаченным','تسجيل الدفع'),'on',x.id):''):'')+'</form>');
  function adjust(){const kind=value('kind'),fin=['income','expense','plan'].includes(kind);
@@ -3586,7 +3594,7 @@ function editor(x){
  if(['meeting','task'].includes(kind)){
  slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
  }
- if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion());
+ if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion(arabicUnit));
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:readUnit('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
  if(!secret)return unlock(()=>editor({...row,id:undefined}));await save()
