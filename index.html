@@ -455,6 +455,20 @@ dialog .cashUnit label{position:relative;margin:6px 0;cursor:pointer}
 
 #fastAmount{font-size:21px;font-weight:650;direction:ltr}
 #fastCash .hot{width:100%;margin-top:10px;min-height:46px}
+.bookPicker{max-width:510px;margin:clamp(16px,5vh,56px) auto}
+.bookPicker h2{margin-bottom:4px;font-size:23px}
+.bookPicker p{color:var(--muted);margin:0 0 18px}
+.bookCard.x,.bookHeader.x{display:flex;align-items:center;width:100%;text-align:start;gap:12px}
+.bookCard.x{padding:18px 14px;border-radius:19px;margin-bottom:12px}
+.bookIcon{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.bookCard[data-v="work"] .bookIcon{color:var(--doing);background:var(--doing-soft)}
+.bookCard b{display:block;font-size:16px}
+.bookCard small{display:block;color:var(--muted);margin-top:4px;font-size:13px;font-weight:400}
+.bookCard>span:last-child,.bookHeader span{margin-inline-start:auto;color:var(--accent)}
+.bookCard>span:last-child{font-size:23px}
+.bookHeader.x{padding:9px 10px;gap:8px;margin:2px 0 8px}
+.bookHeader span{font-size:13px}
+.bookHeader svg{color:var(--accent)}
 </style></head>
 <body>
 <div class="app">
@@ -694,7 +708,7 @@ async function initStore(){
   getRedirectResult(fb.auth).catch(e => { state.gateError = authErrorText(e); renderMain(); });
   let unsub = null;
   onAuthStateChanged(fb.auth, user => {
-    lockVault(); if (unsub){ unsub(); unsub = null; }
+    choosingBook=true;bookDraft=null;lockVault();book='personal'; if (unsub){ unsub(); unsub = null; }
     if (!user){
       if (state.user){ storeReady = new Promise(r => resolveStore = r); }
       state.user = null; state.gate = 'login'; state.loaded = true;
@@ -857,8 +871,10 @@ function moreMenu(){
  const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
  modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
-function moveTo(k){
- if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&(pinConfig()||bioConfig()&&bioAvailable()))return unlock()
+function moveTo(k,draft=null){
+ if(pop.open)pop.close();
+ choosingBook=true;bookDraft=k==='money'?draft:null;
+ state.tab=k;renderAll();if(k==='money')$('#main').scrollTop=0
 }
 
 function topHTML(){
@@ -1406,7 +1422,29 @@ function overview(a,chart=false){
  if(chart)for(const cat in cats){const n=total(a.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],cash(n,c))+'<progress max="'+out+'" value="'+n+'"></progress>'}
  return box(h)}).join('')
 }
-const cashViewKey=()=>'moneyView.'+(state.user?.uid||'local');
+let book='personal',choosingBook=true,bookDraft=null;
+const bookName=(id=book)=>id==='work'?L('Рабочие финансы','مالية العمل'):L('Личные финансы','المالية الشخصية');
+const bookIcon=id=>glyph(id==='work'?'M4 7h16a1 1 0 011 1v11H3V8a1 1 0 011-1z M9 7V4h6v3 M3 11q9 5 18 0 M12 13v2':'M16 8a4 4 0 11-8 0 4 4 0 018 0z M4 21a8 7 0 0116 0');
+function bookPicker(){
+ const card=(id,desc)=>btn('pickBook','<span class="bookIcon">'+bookIcon(id)+'</span><span><b>'+bookName(id)+'</b><small>'+desc+'</small></span><span aria-hidden="true">'+(ar?'‹':'›')+'</span>','bookCard',id);
+ return '<div class="bookPicker"><h2>'+L('Финансы','المالية')+'</h2><p>'+ (bookDraft?L('Куда добавить запись?','أين تريد إضافة السجل؟'):L('Выберите раздел','اختر القسم'))+'</p>'+
+ card('personal',L('Личные доходы и расходы','الدخل والمصروفات الشخصية'))+
+ card('work',L('Доходы и расходы по работе','إيرادات العمل ومصروفاته'))+'</div>'
+}
+function bookHeader(){
+ return btn('books',bookIcon(book)+'<b>'+bookName()+'</b><span>'+L('Сменить','تبديل')+'</span>','bookHeader')
+}
+function pickBook(id){
+ if(!choosingBook||state.tab!=='money'||!['personal','work'].includes(id))return;
+ if(busy)return toast(L('Дождитесь сохранения','انتظر حتى يكتمل الحفظ'));
+ const draft=bookDraft;
+ if(id!==book){lockVault();book=id}
+ choosingBook=false;bookDraft=null;section='overview';period=todayKey().slice(0,7);
+ $('#main').scrollTop=0;renderMain();
+ if(draft)return unlock(()=>editor(draft));
+ if(!secret)return unlock()
+}
+const cashViewKey=()=>(book==='work'?'workMoneyView.':'moneyView.')+(state.user?.uid||'local');
 function cashBar(full){
  const toggle=(v,label)=>'<button type="button" class="x '+(v===full?'hot':'')+'" data-x="cashView" data-v="'+(v?'full':'simple')+'" aria-pressed="'+(v===full)+'">'+label+'</button>';
  const lock=L('Закрыть доступ','قفل');
@@ -1453,7 +1491,11 @@ function fastCash(kind){
  }
 }
 function money(){
- if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(choosingBook)return bookPicker();
+ return bookHeader()+bookMoney()
+}
+function bookMoney(){
+ if(!secret)return box('<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const full=lsGet(cashViewKey())==='full';
  if(!full)return cashBar(false)+simpleCash();
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
@@ -1470,7 +1512,7 @@ function money(){
  }
  return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
 }
-const vaultKey=()=>'journal.cash.'+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
+const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
 let revision=null,busy=false;
 async function derive(password,s,exportable=false,wrap=false){
@@ -1486,8 +1528,8 @@ async function persist(data){
  busy=true;
  try{
  const iv=random(12),key=vaultKey(),k=secret,ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));
- if(k!==secret||revision!==localStorage.getItem(key))throw Error('stale');
- const raw=JSON.stringify({salt,iv:[...iv],ct:[...new Uint8Array(ct)]});
+ if(k!==secret||key!==vaultKey()||revision!==localStorage.getItem(key))throw Error('stale');
+ const raw=JSON.stringify({book,salt,iv:[...iv],ct:[...new Uint8Array(ct)]});
  localStorage.setItem(key,raw);revision=raw;entries=data;resetLock();renderMain()
  }finally{busy=false}
 }
@@ -1575,7 +1617,7 @@ function bioSetup(){
     }
     if(!live())return;
     const cred=await navigator.credentials.create({publicKey:{challenge:random(32),rp:{name:'bananasist'},
-     user:{id:random(32),name:'bananasist · '+L('Финансы','المالية')+' '+c.seed.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join(''),displayName:'bananasist'},
+     user:{id:random(32),name:'bananasist · '+bookName()+' '+c.seed.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join(''),displayName:'bananasist'},
      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
      timeout:60000,attestation:'none',extensions:bioExt(c)}});
@@ -1596,7 +1638,7 @@ function bioSetup(){
 }
 function bioUnlock(next){
  const c=bioConfig(),id=bioKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw),saved=localStorage.getItem(id);
- modal(L('Открыть финансы','فتح المالية'),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
+ modal(bookName(),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
  const scan=$('#scanBio');
  let controller;
  const live=()=>pop.open&&scan===$('#scanBio')&&id===bioKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
@@ -1654,7 +1696,7 @@ function pinSetup(){
 function pinUnlock(next){
  const id=pinKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw);
  let saved=localStorage.getItem(id);
- modal(L('Открыть финансы','فتح المالية'),'<form id="pinLogin">'+pinInput('pinCode',pinLabel())+
+ modal(bookName(),'<form id="pinLogin">'+pinInput('pinCode',pinLabel())+
  '<button class="x hot">'+L('Открыть','فتح')+'</button></form><p><button class="x" id="usePassword" type="button">'+L('Войти по паролю','الدخول بكلمة المرور')+'</button></p>');
  const form=$('#pinLogin'),input=$('#pinCode');
  const live=()=>pop.open&&form===$('#pinLogin')&&id===pinKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
@@ -1692,19 +1734,19 @@ function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
  if(!secret&&!backup&&!passwordOnly&&pinConfig())return pinUnlock(next);
  if(secret&&!backup)return next();
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
- modal(fresh?L('Новый пароль','كلمة مرور جديدة'):L('Открыть финансы','فتح المالية'),'<p>'+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
+ modal(bookName(),'<p>'+(fresh?L('Создайте пароль для этого раздела. ','أنشئ كلمة مرور لهذا القسم. '):'')+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
  $('#authcash').onsubmit=async e=>{
  e.preventDefault();const password=$('#pass').value;if(fresh&&password!==$('#again').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
  try{
  const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
  const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
- if(!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
+ if(choosingBook||!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
  if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
  if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey());localStorage.removeItem(bioKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
- }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
+ }catch{if(key!==vaultKey()||!pop.open||e.target&&e.target!==$('#authcash'))return;secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
  }
 }
 function passwordChange(){
@@ -1720,9 +1762,15 @@ function passwordChange(){
  }
 }
 function fileOpen(restore){
+ const target=vaultKey(),session=secret;
  const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{
  try{
- const data=JSON.parse(await f.files[0].text());if(restore)return unlock(undefined,data);
+ const data=JSON.parse(await f.files[0].text());
+ if(choosingBook||target!==vaultKey()||session!==secret||state.tab!=='money')return;
+ if(restore){
+  if((data.book??'personal')!==book)return error(L('Копия другого раздела. Откройте нужный раздел.','النسخة تخص قسماً آخر. افتح القسم المناسب.'));
+  return unlock(undefined,data)
+ }
  if(!Array.isArray(data)||!secret)throw Error();
  const ids=new Set(entries.map(x=>x.id)),newRows=[];
  for(const x of data){
@@ -1730,7 +1778,7 @@ function fileOpen(restore){
  if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
  }
  modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
- $('#commitImport').onclick=async()=>{try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
+ $('#commitImport').onclick=async()=>{if(target!==vaultKey()||session!==secret)return;try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
  }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
  };f.click()
 }
@@ -1969,8 +2017,9 @@ function editor(x){
  const arabicUnit=x.currency==='SYP'||(x.currency!=='RUB'&&(old||!x.raw?ar:/[ء-ي]/.test(x.raw)||(!/[а-яё]/i.test(x.raw)&&speechChoice()==='ar-SY')));
  if(finance&&state.tab!=='money'){
   modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
-  $('[data-x="acceptFinance"]').onclick=()=>{state.tab='money';renderAll();editor(x)};return
+  $('[data-x="acceptFinance"]').onclick=()=>moveTo('money',x);return
  }
+ if(finance&&choosingBook)return moveTo('money',x);
  modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
  '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
@@ -1993,6 +2042,7 @@ function editor(x){
  if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion(arabicUnit));
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:readUnit('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
+ if(choosingBook)return moveTo('money',{...row,id:undefined});
  if(!secret)return unlock(()=>editor({...row,id:undefined}));await save()
  }
 }
@@ -2016,7 +2066,7 @@ function settings(){
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
  const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
- for(const t of [...activeTasks(),...(state.tab==='money'?entries.filter(x=>x.kind==='plan'):[])]){
+ for(const t of [...activeTasks(),...(state.tab==='money'&&!choosingBook?entries.filter(x=>x.kind==='plan'):[])]){
  const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
  const msg=t.kind==='plan'?kinds.plan:t.title;
  toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
@@ -2064,6 +2114,8 @@ document.addEventListener('click',async e=>{
  case 'now':selected=todayKey();break;
  case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
  case 'period':period=advance(period+'-01','month',+v).slice(0,7);break;
+ case 'books':return moveTo('money');
+ case 'pickBook':return pickBook(v);
  case 'cashView':lsSet(cashViewKey(),v==='full'?'full':'simple');section='overview';period=todayKey().slice(0,7);$('#main').scrollTop=0;break;
  case 'fastCash':return fastCash(v);
  case 'section':section=v;break;
@@ -2083,7 +2135,7 @@ document.addEventListener('click',async e=>{
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
  case 'password':return passwordChange();
- case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([revision],{type:'application/json'}));a.download='journal-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+ case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...JSON.parse(revision),book})],{type:'application/json'}));a.download='journal-'+book+'-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
  }
  renderMain()
 });
@@ -2300,7 +2352,7 @@ async function initStore(){
   getRedirectResult(fb.auth).catch(e => { state.gateError = authErrorText(e); renderMain(); });
   let unsub = null;
   onAuthStateChanged(fb.auth, user => {
-    lockVault(); if (unsub){ unsub(); unsub = null; }
+    choosingBook=true;bookDraft=null;lockVault();book='personal'; if (unsub){ unsub(); unsub = null; }
     if (!user){
       if (state.user){ storeReady = new Promise(r => resolveStore = r); }
       state.user = null; state.gate = 'login'; state.loaded = true;
@@ -2463,8 +2515,10 @@ function moreMenu(){
  const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
  modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
-function moveTo(k){
- if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&(pinConfig()||bioConfig()&&bioAvailable()))return unlock()
+function moveTo(k,draft=null){
+ if(pop.open)pop.close();
+ choosingBook=true;bookDraft=k==='money'?draft:null;
+ state.tab=k;renderAll();if(k==='money')$('#main').scrollTop=0
 }
 
 function topHTML(){
@@ -3012,7 +3066,29 @@ function overview(a,chart=false){
  if(chart)for(const cat in cats){const n=total(a.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],cash(n,c))+'<progress max="'+out+'" value="'+n+'"></progress>'}
  return box(h)}).join('')
 }
-const cashViewKey=()=>'moneyView.'+(state.user?.uid||'local');
+let book='personal',choosingBook=true,bookDraft=null;
+const bookName=(id=book)=>id==='work'?L('Рабочие финансы','مالية العمل'):L('Личные финансы','المالية الشخصية');
+const bookIcon=id=>glyph(id==='work'?'M4 7h16a1 1 0 011 1v11H3V8a1 1 0 011-1z M9 7V4h6v3 M3 11q9 5 18 0 M12 13v2':'M16 8a4 4 0 11-8 0 4 4 0 018 0z M4 21a8 7 0 0116 0');
+function bookPicker(){
+ const card=(id,desc)=>btn('pickBook','<span class="bookIcon">'+bookIcon(id)+'</span><span><b>'+bookName(id)+'</b><small>'+desc+'</small></span><span aria-hidden="true">'+(ar?'‹':'›')+'</span>','bookCard',id);
+ return '<div class="bookPicker"><h2>'+L('Финансы','المالية')+'</h2><p>'+ (bookDraft?L('Куда добавить запись?','أين تريد إضافة السجل؟'):L('Выберите раздел','اختر القسم'))+'</p>'+
+ card('personal',L('Личные доходы и расходы','الدخل والمصروفات الشخصية'))+
+ card('work',L('Доходы и расходы по работе','إيرادات العمل ومصروفاته'))+'</div>'
+}
+function bookHeader(){
+ return btn('books',bookIcon(book)+'<b>'+bookName()+'</b><span>'+L('Сменить','تبديل')+'</span>','bookHeader')
+}
+function pickBook(id){
+ if(!choosingBook||state.tab!=='money'||!['personal','work'].includes(id))return;
+ if(busy)return toast(L('Дождитесь сохранения','انتظر حتى يكتمل الحفظ'));
+ const draft=bookDraft;
+ if(id!==book){lockVault();book=id}
+ choosingBook=false;bookDraft=null;section='overview';period=todayKey().slice(0,7);
+ $('#main').scrollTop=0;renderMain();
+ if(draft)return unlock(()=>editor(draft));
+ if(!secret)return unlock()
+}
+const cashViewKey=()=>(book==='work'?'workMoneyView.':'moneyView.')+(state.user?.uid||'local');
 function cashBar(full){
  const toggle=(v,label)=>'<button type="button" class="x '+(v===full?'hot':'')+'" data-x="cashView" data-v="'+(v?'full':'simple')+'" aria-pressed="'+(v===full)+'">'+label+'</button>';
  const lock=L('Закрыть доступ','قفل');
@@ -3059,7 +3135,11 @@ function fastCash(kind){
  }
 }
 function money(){
- if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(choosingBook)return bookPicker();
+ return bookHeader()+bookMoney()
+}
+function bookMoney(){
+ if(!secret)return box('<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const full=lsGet(cashViewKey())==='full';
  if(!full)return cashBar(false)+simpleCash();
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
@@ -3076,7 +3156,7 @@ function money(){
  }
  return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
 }
-const vaultKey=()=>'journal.cash.'+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
+const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
 let revision=null,busy=false;
 async function derive(password,s,exportable=false,wrap=false){
@@ -3092,8 +3172,8 @@ async function persist(data){
  busy=true;
  try{
  const iv=random(12),key=vaultKey(),k=secret,ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));
- if(k!==secret||revision!==localStorage.getItem(key))throw Error('stale');
- const raw=JSON.stringify({salt,iv:[...iv],ct:[...new Uint8Array(ct)]});
+ if(k!==secret||key!==vaultKey()||revision!==localStorage.getItem(key))throw Error('stale');
+ const raw=JSON.stringify({book,salt,iv:[...iv],ct:[...new Uint8Array(ct)]});
  localStorage.setItem(key,raw);revision=raw;entries=data;resetLock();renderMain()
  }finally{busy=false}
 }
@@ -3181,7 +3261,7 @@ function bioSetup(){
     }
     if(!live())return;
     const cred=await navigator.credentials.create({publicKey:{challenge:random(32),rp:{name:'bananasist'},
-     user:{id:random(32),name:'bananasist · '+L('Финансы','المالية')+' '+c.seed.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join(''),displayName:'bananasist'},
+     user:{id:random(32),name:'bananasist · '+bookName()+' '+c.seed.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join(''),displayName:'bananasist'},
      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
      timeout:60000,attestation:'none',extensions:bioExt(c)}});
@@ -3202,7 +3282,7 @@ function bioSetup(){
 }
 function bioUnlock(next){
  const c=bioConfig(),id=bioKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw),saved=localStorage.getItem(id);
- modal(L('Открыть финансы','فتح المالية'),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
+ modal(bookName(),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
  const scan=$('#scanBio');
  let controller;
  const live=()=>pop.open&&scan===$('#scanBio')&&id===bioKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
@@ -3260,7 +3340,7 @@ function pinSetup(){
 function pinUnlock(next){
  const id=pinKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw);
  let saved=localStorage.getItem(id);
- modal(L('Открыть финансы','فتح المالية'),'<form id="pinLogin">'+pinInput('pinCode',pinLabel())+
+ modal(bookName(),'<form id="pinLogin">'+pinInput('pinCode',pinLabel())+
  '<button class="x hot">'+L('Открыть','فتح')+'</button></form><p><button class="x" id="usePassword" type="button">'+L('Войти по паролю','الدخول بكلمة المرور')+'</button></p>');
  const form=$('#pinLogin'),input=$('#pinCode');
  const live=()=>pop.open&&form===$('#pinLogin')&&id===pinKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
@@ -3298,19 +3378,19 @@ function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
  if(!secret&&!backup&&!passwordOnly&&pinConfig())return pinUnlock(next);
  if(secret&&!backup)return next();
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
- modal(fresh?L('Новый пароль','كلمة مرور جديدة'):L('Открыть финансы','فتح المالية'),'<p>'+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
+ modal(bookName(),'<p>'+(fresh?L('Создайте пароль для этого раздела. ','أنشئ كلمة مرور لهذا القسم. '):'')+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
  $('#authcash').onsubmit=async e=>{
  e.preventDefault();const password=$('#pass').value;if(fresh&&password!==$('#again').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
  try{
  const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
  const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
- if(!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
+ if(choosingBook||!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
  if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
  if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey());localStorage.removeItem(bioKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
- }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
+ }catch{if(key!==vaultKey()||!pop.open||e.target&&e.target!==$('#authcash'))return;secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
  }
 }
 function passwordChange(){
@@ -3326,9 +3406,15 @@ function passwordChange(){
  }
 }
 function fileOpen(restore){
+ const target=vaultKey(),session=secret;
  const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{
  try{
- const data=JSON.parse(await f.files[0].text());if(restore)return unlock(undefined,data);
+ const data=JSON.parse(await f.files[0].text());
+ if(choosingBook||target!==vaultKey()||session!==secret||state.tab!=='money')return;
+ if(restore){
+  if((data.book??'personal')!==book)return error(L('Копия другого раздела. Откройте нужный раздел.','النسخة تخص قسماً آخر. افتح القسم المناسب.'));
+  return unlock(undefined,data)
+ }
  if(!Array.isArray(data)||!secret)throw Error();
  const ids=new Set(entries.map(x=>x.id)),newRows=[];
  for(const x of data){
@@ -3336,7 +3422,7 @@ function fileOpen(restore){
  if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
  }
  modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
- $('#commitImport').onclick=async()=>{try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
+ $('#commitImport').onclick=async()=>{if(target!==vaultKey()||session!==secret)return;try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
  }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
  };f.click()
 }
@@ -3575,8 +3661,9 @@ function editor(x){
  const arabicUnit=x.currency==='SYP'||(x.currency!=='RUB'&&(old||!x.raw?ar:/[ء-ي]/.test(x.raw)||(!/[а-яё]/i.test(x.raw)&&speechChoice()==='ar-SY')));
  if(finance&&state.tab!=='money'){
   modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
-  $('[data-x="acceptFinance"]').onclick=()=>{state.tab='money';renderAll();editor(x)};return
+  $('[data-x="acceptFinance"]').onclick=()=>moveTo('money',x);return
  }
+ if(finance&&choosingBook)return moveTo('money',x);
  modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
  '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
@@ -3599,6 +3686,7 @@ function editor(x){
  if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion(arabicUnit));
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:readUnit('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
+ if(choosingBook)return moveTo('money',{...row,id:undefined});
  if(!secret)return unlock(()=>editor({...row,id:undefined}));await save()
  }
 }
@@ -3622,7 +3710,7 @@ function settings(){
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
  const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
- for(const t of [...activeTasks(),...(state.tab==='money'?entries.filter(x=>x.kind==='plan'):[])]){
+ for(const t of [...activeTasks(),...(state.tab==='money'&&!choosingBook?entries.filter(x=>x.kind==='plan'):[])]){
  const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
  const msg=t.kind==='plan'?kinds.plan:t.title;
  toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
@@ -3670,6 +3758,8 @@ document.addEventListener('click',async e=>{
  case 'now':selected=todayKey();break;
  case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
  case 'period':period=advance(period+'-01','month',+v).slice(0,7);break;
+ case 'books':return moveTo('money');
+ case 'pickBook':return pickBook(v);
  case 'cashView':lsSet(cashViewKey(),v==='full'?'full':'simple');section='overview';period=todayKey().slice(0,7);$('#main').scrollTop=0;break;
  case 'fastCash':return fastCash(v);
  case 'section':section=v;break;
@@ -3689,7 +3779,7 @@ document.addEventListener('click',async e=>{
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
  case 'password':return passwordChange();
- case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([revision],{type:'application/json'}));a.download='journal-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+ case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...JSON.parse(revision),book})],{type:'application/json'}));a.download='journal-'+book+'-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
  }
  renderMain()
 });
