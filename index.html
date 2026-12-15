@@ -114,9 +114,9 @@ main{flex:1;overflow-y:auto;padding:0 16px 28px;-webkit-overflow-scrolling:touch
 .field-big{flex:1;min-width:0;width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px}
 .field-big:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 .btn-add{flex:none;height:48px;width:52px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
-.src-row{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
-.src-row::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
-.src-row .lbl{font-size:13px;color:var(--muted);flex:none;margin-right:2px}
+
+.filters::-webkit-scrollbar{display:none}
+
 .chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap;line-height:1.3}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .n{color:var(--faint);margin-left:5px;font-variant-numeric:tabular-nums}
@@ -328,7 +328,7 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog .big{font-size:21px}dialog inp
 :root[data-theme=dark]{--accent:#98b6ff;--bg:#101622;--accent-soft:#213360}
 .app{max-width:790px}header.top{padding:16px 21px 14px;gap:7px}.brand{min-width:0;padding-inline-start:46px;position:relative}.brand:before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:12px;background:#3154c5;box-shadow:0 4px 10px #21459822}.brand:after{content:"";width:15px;height:8px;position:absolute;inset-inline-start:9px;top:50%;border:solid white;border-width:0 0 3px 3px;transform:translateY(-70%) rotate(-45deg)}.brand h1{font-size:20px;letter-spacing:-.4px}.brand .date{font-size:12px;margin:0}#prefs{gap:5px}#prefs button{display:grid;place-items:center;min-height:38px;font-size:14px;padding:6px 9px;border-radius:12px}#prefs svg{width:19px}#tally{display:none}main{padding:0 20px 24px}.scene{position:relative;overflow:hidden;background:linear-gradient(112deg,#183894,#426adb 70%,#769eef);border-radius:23px;color:white;padding:22px 24px 44px;isolation:isolate}.scene>div{color:#e2ebff;font-size:15px;font-weight:500}.scene strong{display:block;font-size:34px;letter-spacing:-1px;margin-top:3px;line-height:1.2}.sky{position:absolute;height:100%;width:auto;inset-inline-end:0;bottom:0;z-index:-1}[dir=rtl] .sky{transform:scaleX(-1)}[dir=rtl] :is(.brand h1,.scene strong){letter-spacing:0}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:-25px 14px 14px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 4px;box-shadow:0 7px 17px #192e630b}.metric{border:0;background:transparent;font-size:13px;font-weight:500;color:var(--muted);padding:3px;position:relative;border-radius:12px}.metric+.metric:before{content:"";position:absolute;inset-inline-start:0;inset-block:8px;width:1px;background:var(--line)}.metric span{display:flex;align-items:center;justify-content:center;gap:7px}.metric b{font-size:24px;color:var(--ink)}.metric svg{width:19px;color:var(--accent)}.late svg,.late h2{color:var(--danger)}.done svg,.done h2{color:var(--done)}.metric:hover,.metric[aria-pressed=true]{background:var(--accent-soft)}
-.quick{padding:5px 0 9px}.quick form{border-radius:17px;border:1px solid var(--line);background:var(--surface);padding:5px;align-items:center;box-shadow:0 3px 8px #11235505}.quick .field-big{height:43px;border:none;padding-inline:12px}.quick form:focus-within{border-color:var(--accent)}.quick .field-big:focus{box-shadow:none}.quick .btn-add{height:42px;width:44px}.src-row{padding-inline:3px}.src-row .chip{font-size:13px}.dayTabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);margin:5px 0 13px}.dayTabs .x{background:none;border:none;color:var(--muted);padding:10px 12px;border-radius:0;font-size:15px}.dayTabs button.on{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}.dayTabs button:last-child{margin-inline-start:auto;display:flex;align-items:center;gap:4px;font-size:13px}.dayTabs svg{width:17px}.taskGroup h2{display:flex;align-items:center;gap:8px;margin:17px 0 8px;font-size:17px}.taskGroup small{color:var(--muted);font-weight:500}.taskGroup .row{align-items:center;padding:15px}.row-body{text-align:start}.list{border-radius:17px}.check{border-color:var(--faint)}.quiet,.welcome{border-radius:21px;border:1px solid var(--line);background:var(--surface);text-align:center;overflow:hidden}.quiet{padding:25px 18px}.quiet>svg{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);padding:10px;color:var(--accent)}.quiet h3{margin:8px 0 4px;font-size:19px}.quiet p,.welcomeBody p,.welcomeBody small{max-width:38ch;color:var(--muted);margin:0 auto 15px;font-size:14px}.welcome{max-width:530px;margin:clamp(16px,7vh,80px) auto 15px;box-shadow:0 20px 60px #10266c0b}.welcome .scene{text-align:start;border-radius:0;padding-block:36px}.welcome .scene strong{font-size:25px;max-width:55%}.welcomeBody{padding:28px}.welcomeBody button{width:100%;justify-content:center;min-height:48px;margin:6px 0}.welcomeBody small{display:block;margin:6px auto;font-size:13px}
+.quick{padding:5px 0 9px}.quick form{border-radius:17px;border:1px solid var(--line);background:var(--surface);padding:5px;align-items:center;box-shadow:0 3px 8px #11235505}.quick .field-big{height:43px;border:none;padding-inline:12px}.quick form:focus-within{border-color:var(--accent)}.quick .field-big:focus{box-shadow:none}.quick .btn-add{height:42px;width:44px}.dayTabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);margin:5px 0 13px}.dayTabs .x{background:none;border:none;color:var(--muted);padding:10px 12px;border-radius:0;font-size:15px}.dayTabs button.on{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}.dayTabs button:last-child{margin-inline-start:auto;display:flex;align-items:center;gap:4px;font-size:13px}.dayTabs svg{width:17px}.taskGroup h2{display:flex;align-items:center;gap:8px;margin:17px 0 8px;font-size:17px}.taskGroup small{color:var(--muted);font-weight:500}.taskGroup .row{align-items:center;padding:15px}.row-body{text-align:start}.list{border-radius:17px}.check{border-color:var(--faint)}.quiet,.welcome{border-radius:21px;border:1px solid var(--line);background:var(--surface);text-align:center;overflow:hidden}.quiet{padding:25px 18px}.quiet>svg{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);padding:10px;color:var(--accent)}.quiet h3{margin:8px 0 4px;font-size:19px}.quiet p,.welcomeBody p,.welcomeBody small{max-width:38ch;color:var(--muted);margin:0 auto 15px;font-size:14px}.welcome{max-width:530px;margin:clamp(16px,7vh,80px) auto 15px;box-shadow:0 20px 60px #10266c0b}.welcome .scene{text-align:start;border-radius:0;padding-block:36px}.welcome .scene strong{font-size:25px;max-width:55%}.welcomeBody{padding:28px}.welcomeBody button{width:100%;justify-content:center;min-height:48px;margin:6px 0}.welcomeBody small{display:block;margin:6px auto;font-size:13px}
 nav.tabs{padding-top:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #223a7207}nav.tabs button[aria-selected=true] svg{background:var(--accent-soft);width:46px;height:30px;padding:4px;border-radius:20px}nav.tabs button:not(#mic) svg{height:30px}nav #mic{border-radius:18px;box-shadow:0 4px 12px #26439133}#mic span{font-size:10px;font-weight:650}nav.tabs button:not(#mic){align-items:center;min-height:62px}
 .langPick{display:flex;align-items:end;gap:10px;margin-bottom:12px}.langPick label{flex:1;min-width:0;margin:0}.langPick .x,.langPick .inp{height:44px;margin-bottom:0}.recordPanel{text-align:center;background:var(--surface-2);border-radius:20px;padding:14px 10px;display:grid;justify-items:center;gap:8px}.pulse{border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);height:44px;width:44px}.recordPanel[data-mode=speech] .pulse{background:#cb3a50;color:white;box-shadow:0 0 0 6px #cb3a501c}.recordPanel[data-mode=test] .pulse{color:var(--wait);background:var(--wait-soft)}#micInfo{white-space:pre-line;font-weight:550;font-size:15px}#listening:empty{display:none}.voiceButtons{display:flex;gap:10px;margin:14px 0}.voiceButtons button{flex:1;min-height:46px}.voiceButtons button:disabled{display:none}.voiceButtons [data-x=stop]{background:#bb2944;color:white}dialog button:disabled{opacity:.55}dialog #phrase{height:78px;min-height:60px}dialog:has(#phrase){padding:16px}dialog:has(#phrase)>.line:first-child{margin-top:0}
 @media(max-width:540px){main{padding-inline:12px}header.top{padding:12px 14px}.brand h1{font-size:18px}.scene{padding:17px 18px 39px}.sky{height:85%}.scene strong{font-size:29px}.scene>div{font-size:13px}.metric{font-size:12px}.metrics{margin-inline:8px;padding:6px 3px;margin-bottom:8px}.dayTabs .x{font-size:14px;padding:10px 8px}.welcomeBody{padding:22px}.welcome .sky{height:71%}.welcome .scene strong{font-size:22px}.row .pill{font-size:11px}}
@@ -339,7 +339,7 @@ nav.tabs{padding-top:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #223
 .brand{padding:0}.brand:before,.brand:after{display:none}.brand h1{font-size:26px;font-weight:800;letter-spacing:-1.3px;color:var(--accent);line-height:1.1}.brand .date{font-size:11px}.daily,.welcome .scene{background:radial-gradient(circle at 95% -35%,transparent 0 108px,#79e4bd18 109px 132px,transparent 133px 147px,#79e4bd22 148px 174px,transparent 175px),linear-gradient(112deg,#043d3d,#087561);color:#fff;border-radius:22px;padding:18px 22px}.welcome .scene{border-radius:0;padding:35px 20px}.welcome .scene strong{max-width:none}.welcome .scene>div{color:#cbefe3}.sky{display:none}.dailyHead,.boardTools,.boardTools>div,.nextMeeting{display:flex;align-items:center;gap:7px}.dailyHead,.boardTools{justify-content:space-between}.daily h2{margin:2px 0;font-size:26px;letter-spacing:-.4px}.daily small{color:#c6eee2;font-size:14px}.daily .x{display:flex;gap:6px;align-items:center;border:0;color:#053f37;background:#e2fff3}.figures{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}.figures button{border:0;background:none;color:#d4f4eb;font-size:13px;text-align:start;padding:0 6px}.figures button+button{border-inline-start:1px solid #ffffff44;padding-inline-start:16px}.figures button:first-child{padding-inline-start:0}.figures b{display:block;color:white;font-size:23px}.figures button[aria-pressed=true]{color:#ffe28d;text-decoration:underline;text-underline-offset:4px}.daily{margin-bottom:9px}.boardTools{margin:4px 0 8px}.boardTools>div{background:var(--surface);border-radius:14px;padding:3px;gap:0}.boardTools .x{border:none;padding:7px 14px;min-height:36px;border-radius:11px}.boardTools .x.on{background:var(--accent);color:var(--accent-ink)}.boardTools>.x{display:grid;place-items:center}.nextMeeting{border:0;border-radius:16px;background:var(--surface);padding:11px 15px;text-align:start;width:100%;margin-bottom:5px;gap:12px}.nextMeeting svg{color:var(--accent);flex:none}.nextMeeting span{min-width:0}.nextMeeting small{display:block;color:var(--muted)}.nextMeeting b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app.wide{max-width:1380px}.board.tb{display:flex;overflow-x:auto;margin-top:8px;align-items:stretch}.board.tb .kcol{flex:1 0 198px;border-radius:18px;padding:10px;background:var(--surface-2);min-height:156px}.kcard{border-radius:14px}.khead b{font-size:14px}.kempty{padding:10px 0}.kmark{border-color:var(--faint)}.meetingTag{display:inline-block;color:var(--accent);font-weight:650;font-size:12px;background:var(--accent-soft);padding:3px 8px;border-radius:7px;margin-bottom:5px}nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px max(5px,env(safe-area-inset-bottom))}nav.tabs[hidden]{display:none}nav #mic{width:60px;height:60px;border-radius:50%;justify-self:center;align-self:start;margin-top:-22px;box-shadow:0 0 0 6px var(--bg),0 8px 18px #06302b33;background:#007765;color:white}nav #mic svg{width:24px;height:24px}nav.tabs button{font-size:12px}nav.tabs button:not(#mic){gap:0}main{padding-bottom:44px}
 @media(max-width:759px){.board.tb .kcol{flex:0 0 79%}.daily{padding:14px 16px}.figures button{font-size:12px}.boardTools .x{padding:7px 11px}.figures button+button{padding-inline-start:10px}.daily h2{font-size:23px}.brand h1{font-size:23px}}
-@media(min-width:850px){.app.wide .daily{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.app.wide .figures{margin:0}.app.wide .quick{display:flex;gap:14px;align-items:center}.app.wide .quick form{flex:1}.app.wide .src-row{max-width:40%;margin:0}.app.wide nav.tabs{max-width:850px;width:100%;margin:auto auto 0}}
+@media(min-width:850px){.app.wide .daily{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.app.wide .figures{margin:0}.app.wide .quick{display:flex;gap:14px;align-items:center}.app.wide .quick form{flex:1}.app.wide nav.tabs{max-width:850px;width:100%;margin:auto auto 0}}
 </style><style>
 html[data-density="compact"] body{font-size:14px;line-height:1.35}
 html[data-density="compact"] header.top{padding-block:7px}
@@ -355,8 +355,8 @@ html[data-density="compact"] .nextMeeting{padding:6px 12px}
 html[data-density="compact"] .quick{padding:3px 0 5px}
 html[data-density="compact"] .quick form{padding:3px;border-radius:14px}
 html[data-density="compact"] .quick .field-big{font-size:15px;height:40px}
-html[data-density="compact"] .src-row{margin-top:4px}
-html[data-density="compact"] .src-row .chip,html[data-density="compact"] .chip{font-size:12px}
+
+html[data-density="compact"] .chip{font-size:12px}
 html[data-density="compact"] .boardTools{margin:2px 0 5px}
 html[data-density="compact"] .boardTools>div{padding:2px}
 html[data-density="compact"] .boardTools .x{font-size:13px;padding-block:5px}
@@ -450,11 +450,11 @@ nav #mic{box-shadow:0 0 0 5px var(--bg),0 6px 16px #020d2840}
   </div>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
-<datalist id="src-list"></datalist>
+
 
 <dialog id="pop"></dialog><script>
 let useAR=false;try{useAR=localStorage.getItem("journal.lang")==="ar"}catch{}
-if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>bananasist</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من الدفتر\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n<datalist id=\"src-list\"></datalist>\n\n<dialog id=\"pop\"></dialog>";
+if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>bananasist</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من الدفتر\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n\n\n<dialog id=\"pop\"></dialog>";
 
 
 
@@ -490,7 +490,6 @@ const STATUSES = [
 const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
 const ACTIVE = ['doing','new','wait','later'];
 const CLOSED = ['done','cancel'];
-const BASE_SOURCES = ['المدير','أنا'];
 const COLORS = [
   {id:'blue', name:'أزرق'}, {id:'orange', name:'برتقالي'}, {id:'green', name:'أخضر'}, {id:'violet', name:'بنفسجي'},
   {id:'red', name:'أحمر'}, {id:'teal', name:'فيروزي'}, {id:'amber', name:'أصفر'}, {id:'pink', name:'وردي'}
@@ -575,7 +574,6 @@ const state = {
   loaded: false,
   tab:'tasks',
   filter: 'all',
-  src: lsGet('src') || '',
   openId: null,
   confirmDel: false,
   query: '',
@@ -768,11 +766,6 @@ function toggleDone(id){
 
 /* ---------- derived ---------- */
 const all = () => Array.from(state.tasks.values());
-function sources(){
-  const seen = new Set(BASE_SOURCES); const out = BASE_SOURCES.slice();
-  all().sort((a, b) => (b.createdAt > a.createdAt ? 1 : -1)).forEach(t => { const s = t.source.trim(); if (s && !seen.has(s)){ seen.add(s); out.push(s); } });
-  return out;
-}
 function cmpActive(a, b){
   if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
   if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
@@ -802,7 +795,7 @@ function nextColor(){
 
 /* ---------- render ---------- */
 function renderAll(){
-  renderHeader(); renderMain(); renderNav(); renderSheet(false); renderDatalist();
+  renderHeader(); renderMain(); renderNav(); renderSheet(false);
 }
 function tile(n, label, cls){ return '<div class="tile ' + (cls || '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; }
 const scenery='<svg class="sky" aria-hidden="true" viewBox="0 0 310 140" fill="none"><circle cx="224" cy="68" r="52" fill="#ffffff" opacity=".09"/><circle cx="224" cy="68" r="34" fill="#ffda91"/><path d="M25 140L115 65Q121 60 128 66L155 84 186 52Q192 47 197 53L225 79 269 44 310 63V140" fill="#94bafa"/><path d="M131 108L207 66 242 87 310 55V140H55" fill="#6089dc"/><path d="M0 140Q105 80 165 106T310 75V140" fill="#324fb0"/><path d="M86 140Q156 111 185 116T310 94V140" fill="#243d90"/><path d="M99 35q6-2 11 4 3-7 11-7m8 16q4-1 7 3 2-4 7-5" stroke="#fff" opacity=".85" stroke-width="2" stroke-linecap="round"/><path d="M269 46V14" stroke="#fff" stroke-width="2"/><path d="M269 14h25l-6 7 6 7h-25" fill="#ffab87"/></svg>';
@@ -824,13 +817,12 @@ function moreMenu(){
  modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
 function moveTo(k){
- if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&pinConfig())unlock()
+ if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&(pinConfig()||bioConfig()&&bioAvailable()))return unlock()
 }
-function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
 function topHTML(){
  if(['calendar','money'].includes(state.tab))return '';
-  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">تكليف جديد</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="أضف مهمة…"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
+  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">تكليف جديد</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="أضف مهمة…"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form></div>';
   if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">مشروع جديد</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="مشروع جديد، مثل معرض"><button class="btn-add" type="submit" aria-label="إنشاء مشروع">' + ICON.plus + '</button></form></div>';
   return '<div class="quick"><label class="sr" for="arch-q">بحث في الأرشيف</label><input id="arch-q" type="search" class="field-big" placeholder="بحث في الأرشيف" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
@@ -847,15 +839,11 @@ function renderMain(){
   $('#tabs').hidden = false;
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
-  if (state.tab === 'tasks'){ renderSrcRow(); $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
+  if (state.tab === 'tasks'){ $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
   const oldBoard=$('.board.tb');const scrollX=oldBoard?.scrollLeft||0;
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>جارٍ تحميل المهام…</p></div>'
     : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
   const nextBoard=$('.board.tb');if(nextBoard&&scrollX)nextBoard.scrollLeft=scrollX;
-}
-function renderSrcRow(){
-  const el = $('#src-row'); if (!el) return;
-  el.innerHTML = '<span class="lbl">من:</span>' + sources().slice(0, 8).map(s => '<button type="button" class="chip" data-act="src" data-src="' + esc(s) + '" aria-pressed="' + (state.src === s) + '">' + esc(s) + '</button>').join('');
 }
 function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div>'; }
 
@@ -1113,8 +1101,7 @@ function renderSheet(force){
     + '<label class="sr" for="f-title">العنوان</label><textarea id="f-title" class="title-input" rows="1" placeholder="العنوان">' + esc(t.title) + '</textarea>'
     + (isProj ? '<div><span class="fl">لون المشروع</span><div class="swatches" role="group" aria-label="لون المشروع">' + COLORS.map(c => '<button type="button" class="swatch" data-act="pcolor" data-color="' + c.id + '" style="' + pcStyle(c.id) + '" aria-pressed="' + (pcol === c.id) + '" aria-label="' + c.name + '">' + ICON.check + '</button>').join('') + '</div></div>' : '')
     + '<div><span class="fl">الحالة</span><div class="status-picker" role="group" aria-label="الحالة">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
-    + '<div class="grid2"><div><label class="fl" for="f-src">من</label><input id="f-src" class="inp" list="src-list" autocomplete="off" value="' + esc(t.source) + '" placeholder="المدير"></div>'
-    + '<div><label class="fl" for="f-due">الموعد</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div></div>'
+    + '<div><label class="fl" for="f-due">الموعد</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div>'
     + (isProj?'':schedule(t))
     + '<div class="inline">'
     + (!isProj ? '<div><label class="fl" for="f-proj">مشروع</label><select id="f-proj" class="inp"><option value="">بدون مشروع</option>' + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + esc(p.title || 'بدون عنوان') + '</option>').join('') + '</select></div>' : '<div></div>')
@@ -1201,7 +1188,6 @@ document.addEventListener('click', e => {
   switch (act){
     case 'tab': if(b.dataset.tab==='tasks'){slice='all';kindFilter='all'}moveTo(b.dataset.tab);break;
     case 'filter': state.filter = b.dataset.f; renderMain(); break;
-    case 'src': state.src = state.src === b.dataset.src ? '' : b.dataset.src; lsSet('src', state.src); renderSrcRow(); break;
     case 'open': openSheet(id); break;
     case 'toggle': toggleDone(id); break;
     case 'close': closeSheet(); break;
@@ -1239,7 +1225,7 @@ document.addEventListener('submit', e => {
   if (f === 'quick'){
     slice='all';kindFilter='all';
     const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
-    createTask({title, kind:'task', source: state.src});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
+    createTask({title, kind:'task'});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
     if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
   } else if (f === 'proj'){
     const inp = $('#p-input'); const title = inp.value.trim(); if (!title) return;
@@ -1250,7 +1236,7 @@ document.addEventListener('submit', e => {
     renderSheet(true); const n = $('#f-cl-new'); if (n) n.focus();
   } else if (f === 'ptask'){
     const cur = state.tasks.get(state.openId); const inp = $('#f-ptask'); const title = inp.value.trim(); if (!cur || !title) return;
-    createTask({title, kind:'task', projectId: cur.id, source: cur.source});
+    createTask({title, kind:'task', projectId: cur.id});
     patchTask(cur.id, {history: hist(cur, {f: 'task-add', v: title})}, 0);
     renderSheet(true); const n = $('#f-ptask'); if (n) n.focus();
   }
@@ -1260,7 +1246,6 @@ document.addEventListener('input', e => {
   if (el.id === 'arch-q'){ state.query = el.value; $('#dyn').innerHTML = archiveHTML(); return; }
   const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
   if (el.id === 'f-title'){ autogrow(el); const v = el.value.replace(/\n/g, ' '); patchTask(cur.id, {title: v, history: hist(cur, {f: 'title', v: v}, true)}); }
-  else if (el.id === 'f-src') patchTask(cur.id, {source: el.value, history: hist(cur, {f: 'source', v: el.value.trim()}, true)});
   else if (el.id === 'f-notes'){ autogrow(el); patchTask(cur.id, {notes: el.value, history: hist(cur, {f: 'notes'}, true)}); }
   else if (el.dataset.clText){ const cid = el.dataset.clText; patchTask(cur.id, {checklist: cur.checklist.map(c => c.id === cid ? {id: c.id, text: el.value, done: c.done} : c), history: hist(cur, {f: 'cl-edit', k: cid, v: el.value}, true)}); }
 });
@@ -1379,9 +1364,9 @@ function overview(a,chart=false){
  return box(h)}).join('')
 }
 function money(){
- if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
- let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'),btn('lock',L('Закрыть доступ','قفل')))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
  if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
@@ -1404,7 +1389,7 @@ async function derive(password,s,exportable=false,wrap=false){
 function lockVault(){clearTimeout(lockTimer);entries=[];secret=null;revision=null;if(pop.open)pop.close();renderMain()}
 function resetLock(){clearTimeout(lockTimer);if(secret)lockTimer=setTimeout(lockVault,300000)}
 document.addEventListener('pointerdown',resetLock);document.addEventListener('keydown',resetLock);
-window.addEventListener('storage',e=>{if(e.key===vaultKey()||e.key===pinKey()||e.key===null)lockVault()});
+window.addEventListener('storage',e=>{if(e.key===vaultKey()||e.key===pinKey()||e.key===bioKey()||e.key===null)lockVault()});
 async function persist(data){
  if(busy||!secret)throw Error('locked');
  busy=true;
@@ -1446,6 +1431,102 @@ const digits=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
 const pinLabel=()=>L('PIN-код · 6 цифр','رمز PIN من ٦ أرقام');
 const pinError=()=>L('Введите 6 цифр','أدخل ٦ أرقام');
 const pinCipher=(iv,id)=>({name:'AES-GCM',iv:new Uint8Array(iv),additionalData:enc.encode(id)});
+const bioKey=()=>vaultKey()+'.passkey.v1';
+const bioAvailable=()=>!!(window.isSecureContext&&window.PublicKeyCredential&&navigator.credentials?.create&&navigator.credentials?.get);
+function bioConfig(){
+ try{
+  const c=JSON.parse(localStorage.getItem(bioKey())),v=JSON.parse(localStorage.getItem(vaultKey()));
+  return c&&v&&c.bind===JSON.stringify(v.salt)&&Array.isArray(c.id)&&c.id.length&&c.seed.length===32?c:null
+ }catch{return null}
+}
+function bioControls(){
+ return line(bioConfig()?btn('bioOff',L('Отключить биометрию','تعطيل البصمة')):btn('bioSetup',L('Настроить отпечаток','إعداد البصمة'),'on'))
+}
+const bioUnavailable=()=>L('Для отпечатка нужен системный ключ с поддержкой PRF. Используйте PIN или пароль.','تحتاج البصمة إلى مفتاح مرور يدعم PRF. استخدم الرمز أو كلمة المرور.');
+function bioMessage(e){
+ return e?.name==='NotAllowedError'||e?.name==='AbortError'?L('Подтверждение отменено или недоступно.','أُلغي التحقق أو أنه غير متاح.'):bioUnavailable()
+}
+const bioExt=c=>({prf:{eval:{first:new Uint8Array(c.seed)}}});
+async function bioRequest(c,signal){
+ const cred=await navigator.credentials.get({signal,publicKey:{challenge:random(32),userVerification:'required',timeout:60000,
+  allowCredentials:[{type:'public-key',id:new Uint8Array(c.id),transports:['internal']}],extensions:bioExt(c)}});
+ const result=cred?.getClientExtensionResults().prf?.results?.first;
+ if(!result||result.byteLength!==32||JSON.stringify([...new Uint8Array(cred.rawId)])!==JSON.stringify(c.id))throw Error('PRF unavailable');
+ return result
+}
+async function bioWrapKey(result){
+ const bytes=new Uint8Array(result);
+ try{return await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['wrapKey','unwrapKey'])}finally{bytes.fill(0)}
+}
+function bioSetup(){
+ if(!secret)return;
+ if(!bioAvailable())return toast(bioUnavailable());
+ const id=bioKey(),current=revision,key=secret,v=JSON.parse(current);
+ modal(L('Вход по отпечатку','الدخول بالبصمة'),'<p>'+L('Создайте ключ доступа для финансов. Телефон может предложить отпечаток, лицо или код экрана. Сохраните основной пароль для восстановления.','أنشئ مفتاح مرور للمالية. قد يطلب جهازك البصمة أو الوجه أو رمز الشاشة. احتفظ بكلمة المرور للاستعادة.')+'</p><form id="bioSetup">'+field(L('Текущий пароль','كلمة المرور الحالية'),'bioPass','','password','required autocomplete="current-password"')+'<button class="x hot" id="bioStart">'+L('Создать ключ доступа','إنشاء مفتاح مرور')+'</button></form>');
+ const form=$('#bioSetup'),button=$('#bioStart'),input=$('#bioPass');
+ const live=()=>pop.open&&form===$('#bioSetup')&&secret===key&&id===bioKey()&&current===localStorage.getItem(vaultKey());
+ const c={seed:[...random(32)],iv:[...random(12)],bind:JSON.stringify(v.salt)};
+ form.onsubmit=async e=>{
+  e.preventDefault();if(button.disabled||!live())return;
+  button.disabled=true;error('');
+  try{
+   let passKey;
+   try{
+    passKey=await derive(input.value,v.salt,true);
+    await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},passKey,new Uint8Array(v.ct))
+   }catch{if(live())error(L('Проверьте пароль','تحقق من كلمة المرور'));return}
+   if(!live())return;
+   let result;
+   if(!c.id){
+    if(PublicKeyCredential.getClientCapabilities){
+     const caps=await PublicKeyCredential.getClientCapabilities().catch(()=>({}));
+     if(caps['extension:prf']===false)throw Error('no PRF')
+    }
+    if(!live())return;
+    const cred=await navigator.credentials.create({publicKey:{challenge:random(32),rp:{name:'bananasist'},
+     user:{id:random(32),name:'bananasist · '+L('Финансы','المالية')+' '+c.seed.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join(''),displayName:'bananasist'},
+     pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+     authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+     timeout:60000,attestation:'none',extensions:bioExt(c)}});
+    if(!live())return;
+    const prf=cred.getClientExtensionResults().prf;
+    if(!prf?.enabled&&!prf?.results?.first)throw Error('no PRF');
+    c.id=[...new Uint8Array(cred.rawId)];
+    result=prf.results?.first;
+    if(!result){button.textContent=L('Подтвердить ключ','تأكيد المفتاح');return}
+   }else result=await bioRequest(c);
+   if(!live()||result.byteLength!==32)throw Error('invalid');
+   const wrapper=await bioWrapKey(result);
+   c.ct=[...new Uint8Array(await crypto.subtle.wrapKey('raw',passKey,wrapper,pinCipher(c.iv,id)))];
+   if(!live())return;
+   localStorage.setItem(id,JSON.stringify(c));input.value='';pop.close();renderMain();toast(L('Биометрия включена','تم تفعيل البصمة'))
+  }catch(e){if(live())error(bioMessage(e))}finally{button.disabled=false}
+ }
+}
+function bioUnlock(next){
+ const c=bioConfig(),id=bioKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw),saved=localStorage.getItem(id);
+ modal(L('Открыть финансы','فتح المالية'),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
+ const scan=$('#scanBio');
+ let controller;
+ const live=()=>pop.open&&scan===$('#scanBio')&&id===bioKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
+ const cancel=()=>controller?.abort();
+ pop.addEventListener('close',cancel,{once:true});
+ if(pinConfig())$('#usePin').onclick=()=>{cancel();pinUnlock(next)};
+ $('#bioPassword').onclick=()=>{cancel();unlock(next,null,true)};
+ scan.onclick=async()=>{
+  if(scan.disabled||!live())return;
+  scan.disabled=true;error('');controller=new AbortController();
+  try{
+   const wrapper=await bioWrapKey(await bioRequest(c,controller.signal));
+   const k=await crypto.subtle.unwrapKey('raw',new Uint8Array(c.ct),wrapper,pinCipher(c.iv,id),'AES-GCM',false,['encrypt','decrypt']);
+   const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},k,new Uint8Array(v.ct))));
+   if(!live()||controller.signal.aborted)return;
+   salt=v.salt;secret=k;entries=data;revision=raw;resetLock();pop.close();renderMain();next()
+  }catch(e){if(live()&&!controller.signal.aborted)error(bioMessage(e))}finally{scan.disabled=false}
+ };
+ return scan.onclick()
+}
+
 function pinSetup(){
  if(!secret)return;
  const id=pinKey(),key=secret,prev=localStorage.getItem(id);
@@ -1516,6 +1597,7 @@ function pinUnlock(next){
  }
 }
 function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
+ if(!secret&&!backup&&!passwordOnly&&bioConfig()&&bioAvailable())return bioUnlock(next);
  if(!secret&&!backup&&!passwordOnly&&pinConfig())return pinUnlock(next);
  if(secret&&!backup)return next();
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
@@ -1528,7 +1610,7 @@ function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
  if(!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
  if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
- if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey())}
+ if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey());localStorage.removeItem(bioKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
  }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
@@ -1543,7 +1625,7 @@ function passwordChange(){
  const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
  if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
  salt=s;secret=k;
- try{await persist(entries);localStorage.removeItem(pinKey());pop.close();renderMain();toast(L('Пароль изменён. Настройте PIN заново.','تم تغيير كلمة المرور. أعد إعداد الرمز.'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
+ try{await persist(entries);localStorage.removeItem(pinKey());localStorage.removeItem(bioKey());pop.close();renderMain();toast(L('Пароль изменён. Настройте быстрый вход заново.','تم تغيير كلمة المرور. أعد إعداد الدخول السريع.'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
  }
 }
 function fileOpen(restore){
@@ -1814,7 +1896,7 @@ function editor(x){
  e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
  if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
  if(['meeting','task'].includes(kind)){
- slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
  }
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:value('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
@@ -1893,6 +1975,9 @@ document.addEventListener('click',async e=>{
  case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
  case 'add':case 'plan':return unlock(()=>editor({kind:act==='add'?'expense':'plan',date:state.tab==='calendar'?selected:todayKey(),currency:'RUB',cat:'other'}));
  case 'unlock':return unlock();
+ case 'bioSetup':return bioSetup();
+ case 'bioOff':
+  if(secret&&confirm(L('Отключить биометрию в этом браузере? Ключ останется в менеджере паролей.','تعطيل البصمة في هذا المتصفح؟ سيبقى المفتاح في مدير كلمات المرور.'))){localStorage.removeItem(bioKey());renderMain()}return;
  case 'pinSetup':return pinSetup();
  case 'pinOff':if(secret&&confirm(L('Отключить PIN на этом устройстве? Для входа нужен будет пароль.','تعطيل الرمز على هذا الجهاز؟ ستحتاج إلى كلمة المرور.'))){localStorage.removeItem(pinKey());renderMain()}return;
  case 'lock':return lockVault();
@@ -1957,7 +2042,6 @@ const STATUSES = [
 const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
 const ACTIVE = ['doing','new','wait','later'];
 const CLOSED = ['done','cancel'];
-const BASE_SOURCES = ['Руководитель','Сам'];
 const COLORS = [
   {id:'blue', name:'Синий'}, {id:'orange', name:'Оранжевый'}, {id:'green', name:'Зелёный'}, {id:'violet', name:'Фиолетовый'},
   {id:'red', name:'Красный'}, {id:'teal', name:'Бирюзовый'}, {id:'amber', name:'Жёлтый'}, {id:'pink', name:'Розовый'}
@@ -2042,7 +2126,6 @@ const state = {
   loaded: false,
   tab:'tasks',
   filter: 'all',
-  src: lsGet('src') || '',
   openId: null,
   confirmDel: false,
   query: '',
@@ -2235,11 +2318,6 @@ function toggleDone(id){
 
 /* ---------- derived ---------- */
 const all = () => Array.from(state.tasks.values());
-function sources(){
-  const seen = new Set(BASE_SOURCES); const out = BASE_SOURCES.slice();
-  all().sort((a, b) => (b.createdAt > a.createdAt ? 1 : -1)).forEach(t => { const s = t.source.trim(); if (s && !seen.has(s)){ seen.add(s); out.push(s); } });
-  return out;
-}
 function cmpActive(a, b){
   if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
   if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
@@ -2269,7 +2347,7 @@ function nextColor(){
 
 /* ---------- render ---------- */
 function renderAll(){
-  renderHeader(); renderMain(); renderNav(); renderSheet(false); renderDatalist();
+  renderHeader(); renderMain(); renderNav(); renderSheet(false);
 }
 function tile(n, label, cls){ return '<div class="tile ' + (cls || '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; }
 const scenery='<svg class="sky" aria-hidden="true" viewBox="0 0 310 140" fill="none"><circle cx="224" cy="68" r="52" fill="#ffffff" opacity=".09"/><circle cx="224" cy="68" r="34" fill="#ffda91"/><path d="M25 140L115 65Q121 60 128 66L155 84 186 52Q192 47 197 53L225 79 269 44 310 63V140" fill="#94bafa"/><path d="M131 108L207 66 242 87 310 55V140H55" fill="#6089dc"/><path d="M0 140Q105 80 165 106T310 75V140" fill="#324fb0"/><path d="M86 140Q156 111 185 116T310 94V140" fill="#243d90"/><path d="M99 35q6-2 11 4 3-7 11-7m8 16q4-1 7 3 2-4 7-5" stroke="#fff" opacity=".85" stroke-width="2" stroke-linecap="round"/><path d="M269 46V14" stroke="#fff" stroke-width="2"/><path d="M269 14h25l-6 7 6 7h-25" fill="#ffab87"/></svg>';
@@ -2291,13 +2369,12 @@ function moreMenu(){
  modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
 function moveTo(k){
- if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&pinConfig())unlock()
+ if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&(pinConfig()||bioConfig()&&bioAvailable()))return unlock()
 }
-function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
 function topHTML(){
  if(['calendar','money'].includes(state.tab))return '';
-  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">Новое поручение</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="Добавить задачу…"><button class="btn-add" type="submit" aria-label="Записать задачу">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
+  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">Новое поручение</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="Добавить задачу…"><button class="btn-add" type="submit" aria-label="Записать задачу">' + ICON.plus + '</button></form></div>';
   if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">Новый проект</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="Новый проект, например «Выставка»"><button class="btn-add" type="submit" aria-label="Создать проект">' + ICON.plus + '</button></form></div>';
   return '<div class="quick"><label class="sr" for="arch-q">Поиск по архиву</label><input id="arch-q" type="search" class="field-big" placeholder="Поиск по архиву" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
@@ -2314,15 +2391,11 @@ function renderMain(){
   $('#tabs').hidden = false;
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
-  if (state.tab === 'tasks'){ renderSrcRow(); $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
+  if (state.tab === 'tasks'){ $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
   const oldBoard=$('.board.tb');const scrollX=oldBoard?.scrollLeft||0;
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>Загружаю задачи…</p></div>'
     : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
   const nextBoard=$('.board.tb');if(nextBoard&&scrollX)nextBoard.scrollLeft=scrollX;
-}
-function renderSrcRow(){
-  const el = $('#src-row'); if (!el) return;
-  el.innerHTML = '<span class="lbl">От кого:</span>' + sources().slice(0, 8).map(s => '<button type="button" class="chip" data-act="src" data-src="' + esc(s) + '" aria-pressed="' + (state.src === s) + '">' + esc(s) + '</button>').join('');
 }
 function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div>'; }
 
@@ -2580,8 +2653,7 @@ function renderSheet(force){
     + '<label class="sr" for="f-title">Название</label><textarea id="f-title" class="title-input" rows="1" placeholder="Название">' + esc(t.title) + '</textarea>'
     + (isProj ? '<div><span class="fl">Цвет проекта</span><div class="swatches" role="group" aria-label="Цвет проекта">' + COLORS.map(c => '<button type="button" class="swatch" data-act="pcolor" data-color="' + c.id + '" style="' + pcStyle(c.id) + '" aria-pressed="' + (pcol === c.id) + '" aria-label="' + c.name + '">' + ICON.check + '</button>').join('') + '</div></div>' : '')
     + '<div><span class="fl">Статус</span><div class="status-picker" role="group" aria-label="Статус">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
-    + '<div class="grid2"><div><label class="fl" for="f-src">От кого</label><input id="f-src" class="inp" list="src-list" autocomplete="off" value="' + esc(t.source) + '" placeholder="Руководитель"></div>'
-    + '<div><label class="fl" for="f-due">Срок</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div></div>'
+    + '<div><label class="fl" for="f-due">Срок</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div>'
     + (isProj?'':schedule(t))
     + '<div class="inline">'
     + (!isProj ? '<div><label class="fl" for="f-proj">Проект</label><select id="f-proj" class="inp"><option value="">Без проекта</option>' + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + esc(p.title || 'Без названия') + '</option>').join('') + '</select></div>' : '<div></div>')
@@ -2668,7 +2740,6 @@ document.addEventListener('click', e => {
   switch (act){
     case 'tab': if(b.dataset.tab==='tasks'){slice='all';kindFilter='all'}moveTo(b.dataset.tab);break;
     case 'filter': state.filter = b.dataset.f; renderMain(); break;
-    case 'src': state.src = state.src === b.dataset.src ? '' : b.dataset.src; lsSet('src', state.src); renderSrcRow(); break;
     case 'open': openSheet(id); break;
     case 'toggle': toggleDone(id); break;
     case 'close': closeSheet(); break;
@@ -2706,7 +2777,7 @@ document.addEventListener('submit', e => {
   if (f === 'quick'){
     slice='all';kindFilter='all';
     const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
-    createTask({title, kind:'task', source: state.src});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
+    createTask({title, kind:'task'});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
     if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
   } else if (f === 'proj'){
     const inp = $('#p-input'); const title = inp.value.trim(); if (!title) return;
@@ -2717,7 +2788,7 @@ document.addEventListener('submit', e => {
     renderSheet(true); const n = $('#f-cl-new'); if (n) n.focus();
   } else if (f === 'ptask'){
     const cur = state.tasks.get(state.openId); const inp = $('#f-ptask'); const title = inp.value.trim(); if (!cur || !title) return;
-    createTask({title, kind:'task', projectId: cur.id, source: cur.source});
+    createTask({title, kind:'task', projectId: cur.id});
     patchTask(cur.id, {history: hist(cur, {f: 'task-add', v: title})}, 0);
     renderSheet(true); const n = $('#f-ptask'); if (n) n.focus();
   }
@@ -2727,7 +2798,6 @@ document.addEventListener('input', e => {
   if (el.id === 'arch-q'){ state.query = el.value; $('#dyn').innerHTML = archiveHTML(); return; }
   const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
   if (el.id === 'f-title'){ autogrow(el); const v = el.value.replace(/\n/g, ' '); patchTask(cur.id, {title: v, history: hist(cur, {f: 'title', v: v}, true)}); }
-  else if (el.id === 'f-src') patchTask(cur.id, {source: el.value, history: hist(cur, {f: 'source', v: el.value.trim()}, true)});
   else if (el.id === 'f-notes'){ autogrow(el); patchTask(cur.id, {notes: el.value, history: hist(cur, {f: 'notes'}, true)}); }
   else if (el.dataset.clText){ const cid = el.dataset.clText; patchTask(cur.id, {checklist: cur.checklist.map(c => c.id === cid ? {id: c.id, text: el.value, done: c.done} : c), history: hist(cur, {f: 'cl-edit', k: cid, v: el.value}, true)}); }
 });
@@ -2846,9 +2916,9 @@ function overview(a,chart=false){
  return box(h)}).join('')
 }
 function money(){
- if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
- let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'),btn('lock',L('Закрыть доступ','قفل')))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
  if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
@@ -2871,7 +2941,7 @@ async function derive(password,s,exportable=false,wrap=false){
 function lockVault(){clearTimeout(lockTimer);entries=[];secret=null;revision=null;if(pop.open)pop.close();renderMain()}
 function resetLock(){clearTimeout(lockTimer);if(secret)lockTimer=setTimeout(lockVault,300000)}
 document.addEventListener('pointerdown',resetLock);document.addEventListener('keydown',resetLock);
-window.addEventListener('storage',e=>{if(e.key===vaultKey()||e.key===pinKey()||e.key===null)lockVault()});
+window.addEventListener('storage',e=>{if(e.key===vaultKey()||e.key===pinKey()||e.key===bioKey()||e.key===null)lockVault()});
 async function persist(data){
  if(busy||!secret)throw Error('locked');
  busy=true;
@@ -2913,6 +2983,102 @@ const digits=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
 const pinLabel=()=>L('PIN-код · 6 цифр','رمز PIN من ٦ أرقام');
 const pinError=()=>L('Введите 6 цифр','أدخل ٦ أرقام');
 const pinCipher=(iv,id)=>({name:'AES-GCM',iv:new Uint8Array(iv),additionalData:enc.encode(id)});
+const bioKey=()=>vaultKey()+'.passkey.v1';
+const bioAvailable=()=>!!(window.isSecureContext&&window.PublicKeyCredential&&navigator.credentials?.create&&navigator.credentials?.get);
+function bioConfig(){
+ try{
+  const c=JSON.parse(localStorage.getItem(bioKey())),v=JSON.parse(localStorage.getItem(vaultKey()));
+  return c&&v&&c.bind===JSON.stringify(v.salt)&&Array.isArray(c.id)&&c.id.length&&c.seed.length===32?c:null
+ }catch{return null}
+}
+function bioControls(){
+ return line(bioConfig()?btn('bioOff',L('Отключить биометрию','تعطيل البصمة')):btn('bioSetup',L('Настроить отпечаток','إعداد البصمة'),'on'))
+}
+const bioUnavailable=()=>L('Для отпечатка нужен системный ключ с поддержкой PRF. Используйте PIN или пароль.','تحتاج البصمة إلى مفتاح مرور يدعم PRF. استخدم الرمز أو كلمة المرور.');
+function bioMessage(e){
+ return e?.name==='NotAllowedError'||e?.name==='AbortError'?L('Подтверждение отменено или недоступно.','أُلغي التحقق أو أنه غير متاح.'):bioUnavailable()
+}
+const bioExt=c=>({prf:{eval:{first:new Uint8Array(c.seed)}}});
+async function bioRequest(c,signal){
+ const cred=await navigator.credentials.get({signal,publicKey:{challenge:random(32),userVerification:'required',timeout:60000,
+  allowCredentials:[{type:'public-key',id:new Uint8Array(c.id),transports:['internal']}],extensions:bioExt(c)}});
+ const result=cred?.getClientExtensionResults().prf?.results?.first;
+ if(!result||result.byteLength!==32||JSON.stringify([...new Uint8Array(cred.rawId)])!==JSON.stringify(c.id))throw Error('PRF unavailable');
+ return result
+}
+async function bioWrapKey(result){
+ const bytes=new Uint8Array(result);
+ try{return await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['wrapKey','unwrapKey'])}finally{bytes.fill(0)}
+}
+function bioSetup(){
+ if(!secret)return;
+ if(!bioAvailable())return toast(bioUnavailable());
+ const id=bioKey(),current=revision,key=secret,v=JSON.parse(current);
+ modal(L('Вход по отпечатку','الدخول بالبصمة'),'<p>'+L('Создайте ключ доступа для финансов. Телефон может предложить отпечаток, лицо или код экрана. Сохраните основной пароль для восстановления.','أنشئ مفتاح مرور للمالية. قد يطلب جهازك البصمة أو الوجه أو رمز الشاشة. احتفظ بكلمة المرور للاستعادة.')+'</p><form id="bioSetup">'+field(L('Текущий пароль','كلمة المرور الحالية'),'bioPass','','password','required autocomplete="current-password"')+'<button class="x hot" id="bioStart">'+L('Создать ключ доступа','إنشاء مفتاح مرور')+'</button></form>');
+ const form=$('#bioSetup'),button=$('#bioStart'),input=$('#bioPass');
+ const live=()=>pop.open&&form===$('#bioSetup')&&secret===key&&id===bioKey()&&current===localStorage.getItem(vaultKey());
+ const c={seed:[...random(32)],iv:[...random(12)],bind:JSON.stringify(v.salt)};
+ form.onsubmit=async e=>{
+  e.preventDefault();if(button.disabled||!live())return;
+  button.disabled=true;error('');
+  try{
+   let passKey;
+   try{
+    passKey=await derive(input.value,v.salt,true);
+    await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},passKey,new Uint8Array(v.ct))
+   }catch{if(live())error(L('Проверьте пароль','تحقق من كلمة المرور'));return}
+   if(!live())return;
+   let result;
+   if(!c.id){
+    if(PublicKeyCredential.getClientCapabilities){
+     const caps=await PublicKeyCredential.getClientCapabilities().catch(()=>({}));
+     if(caps['extension:prf']===false)throw Error('no PRF')
+    }
+    if(!live())return;
+    const cred=await navigator.credentials.create({publicKey:{challenge:random(32),rp:{name:'bananasist'},
+     user:{id:random(32),name:'bananasist · '+L('Финансы','المالية')+' '+c.seed.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join(''),displayName:'bananasist'},
+     pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+     authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+     timeout:60000,attestation:'none',extensions:bioExt(c)}});
+    if(!live())return;
+    const prf=cred.getClientExtensionResults().prf;
+    if(!prf?.enabled&&!prf?.results?.first)throw Error('no PRF');
+    c.id=[...new Uint8Array(cred.rawId)];
+    result=prf.results?.first;
+    if(!result){button.textContent=L('Подтвердить ключ','تأكيد المفتاح');return}
+   }else result=await bioRequest(c);
+   if(!live()||result.byteLength!==32)throw Error('invalid');
+   const wrapper=await bioWrapKey(result);
+   c.ct=[...new Uint8Array(await crypto.subtle.wrapKey('raw',passKey,wrapper,pinCipher(c.iv,id)))];
+   if(!live())return;
+   localStorage.setItem(id,JSON.stringify(c));input.value='';pop.close();renderMain();toast(L('Биометрия включена','تم تفعيل البصمة'))
+  }catch(e){if(live())error(bioMessage(e))}finally{button.disabled=false}
+ }
+}
+function bioUnlock(next){
+ const c=bioConfig(),id=bioKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw),saved=localStorage.getItem(id);
+ modal(L('Открыть финансы','فتح المالية'),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
+ const scan=$('#scanBio');
+ let controller;
+ const live=()=>pop.open&&scan===$('#scanBio')&&id===bioKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
+ const cancel=()=>controller?.abort();
+ pop.addEventListener('close',cancel,{once:true});
+ if(pinConfig())$('#usePin').onclick=()=>{cancel();pinUnlock(next)};
+ $('#bioPassword').onclick=()=>{cancel();unlock(next,null,true)};
+ scan.onclick=async()=>{
+  if(scan.disabled||!live())return;
+  scan.disabled=true;error('');controller=new AbortController();
+  try{
+   const wrapper=await bioWrapKey(await bioRequest(c,controller.signal));
+   const k=await crypto.subtle.unwrapKey('raw',new Uint8Array(c.ct),wrapper,pinCipher(c.iv,id),'AES-GCM',false,['encrypt','decrypt']);
+   const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},k,new Uint8Array(v.ct))));
+   if(!live()||controller.signal.aborted)return;
+   salt=v.salt;secret=k;entries=data;revision=raw;resetLock();pop.close();renderMain();next()
+  }catch(e){if(live()&&!controller.signal.aborted)error(bioMessage(e))}finally{scan.disabled=false}
+ };
+ return scan.onclick()
+}
+
 function pinSetup(){
  if(!secret)return;
  const id=pinKey(),key=secret,prev=localStorage.getItem(id);
@@ -2983,6 +3149,7 @@ function pinUnlock(next){
  }
 }
 function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
+ if(!secret&&!backup&&!passwordOnly&&bioConfig()&&bioAvailable())return bioUnlock(next);
  if(!secret&&!backup&&!passwordOnly&&pinConfig())return pinUnlock(next);
  if(secret&&!backup)return next();
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
@@ -2995,7 +3162,7 @@ function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
  if(!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
  if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
- if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey())}
+ if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey());localStorage.removeItem(bioKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
  }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
@@ -3010,7 +3177,7 @@ function passwordChange(){
  const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
  if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
  salt=s;secret=k;
- try{await persist(entries);localStorage.removeItem(pinKey());pop.close();renderMain();toast(L('Пароль изменён. Настройте PIN заново.','تم تغيير كلمة المرور. أعد إعداد الرمز.'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
+ try{await persist(entries);localStorage.removeItem(pinKey());localStorage.removeItem(bioKey());pop.close();renderMain();toast(L('Пароль изменён. Настройте быстрый вход заново.','تم تغيير كلمة المرور. أعد إعداد الدخول السريع.'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
  }
 }
 function fileOpen(restore){
@@ -3281,7 +3448,7 @@ function editor(x){
  e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
  if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
  if(['meeting','task'].includes(kind)){
- slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
  }
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:value('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
  const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
@@ -3360,6 +3527,9 @@ document.addEventListener('click',async e=>{
  case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
  case 'add':case 'plan':return unlock(()=>editor({kind:act==='add'?'expense':'plan',date:state.tab==='calendar'?selected:todayKey(),currency:'RUB',cat:'other'}));
  case 'unlock':return unlock();
+ case 'bioSetup':return bioSetup();
+ case 'bioOff':
+  if(secret&&confirm(L('Отключить биометрию в этом браузере? Ключ останется в менеджере паролей.','تعطيل البصمة في هذا المتصفح؟ سيبقى المفتاح في مدير كلمات المرور.'))){localStorage.removeItem(bioKey());renderMain()}return;
  case 'pinSetup':return pinSetup();
  case 'pinOff':if(secret&&confirm(L('Отключить PIN на этом устройстве? Для входа нужен будет пароль.','تعطيل الرمز على هذا الجهاز؟ ستحتاج إلى كلمة المرور.'))){localStorage.removeItem(pinKey());renderMain()}return;
  case 'lock':return lockVault();
