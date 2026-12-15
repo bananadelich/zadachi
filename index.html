@@ -1551,10 +1551,37 @@ function money(){
  if(choosingBook)return bookPicker();
  return bookHeader()+bookMoney()
 }
+const clearLabel=L('Очистить финансы','مسح البيانات المالية');
+const clearControl=()=>entries.length?'<p>'+btn('clearBook',clearLabel,'red')+'</p>':'';
+function clearBook(){
+ if(!secret||choosingBook||state.tab!=='money'||!entries.length||busy)return;
+ const key=vaultKey(),session=secret,version=revision,keep=entries.filter(separate);
+ const count=n=>n.toLocaleString(ar?'ar-SY-u-nu-arab':'ru-RU');
+ const check=(id,text)=>'<p><label><input style="width:auto" type="checkbox" id="'+id+'"> '+text+'</label></p>';
+ modal(clearLabel,heading(bookName())+'<p>'+L('Будут удалены операции и плановые платежи за всё время на этом устройстве. Другой раздел и настройки доступа сохранятся.','ستُحذف الحركات والدفعات المخططة لكل الفترات على هذا الجهاز. سيبقى القسم الآخر وإعدادات الدخول دون تغيير.')+'</p>'+
+ btn('backup',L('Сохранить зашифрованную копию','حفظ نسخة مشفّرة'))+
+ (keep.length?check('clearSide',L('Также удалить долги и штрафы, включая закрытые','حذف الديون والغرامات أيضًا، بما فيها السجلات المغلقة')+' · '+count(keep.length)):'')+
+ '<p id="clearCount" aria-live="polite"></p>'+check('clearConfirm',L('Понимаю, что отменить удаление нельзя','أفهم أنه لا يمكن التراجع عن الحذف'))+
+ line(btn('close',L('Отмена','إلغاء')),'<button type="button" class="x red" id="clearNow" disabled>'+L('Удалить записи','حذف السجلات')+'</button>'));
+ const extra=keep.length?$('#clearSide'):null,confirmBox=$('#clearConfirm'),submit=$('#clearNow');
+ const remaining=()=>extra?.checked?[]:keep;
+ function update(){
+ const n=entries.length-remaining().length;
+ $('#clearCount').textContent=L('Записей к удалению','عدد السجلات التي ستُحذف')+' · '+count(n);
+ submit.disabled=!n||!confirmBox.checked
+ }
+ if(extra)extra.onchange=()=>{confirmBox.checked=false;update()};
+ confirmBox.onchange=update;update();
+ submit.onclick=async()=>{
+ if(!pop.open||submit.disabled||!confirmBox.checked||busy||secret!==session||vaultKey()!==key||revision!==version||choosingBook||state.tab!=='money')return;
+ submit.disabled=true;
+ try{await persist(remaining());pop.close();toast(L('Записи удалены','تم حذف السجلات'))}catch{error(fail);update()}
+ }
+}
 function bookMoney(){
  if(!secret)return box('<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال رمز PIN'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const full=lsGet(cashViewKey())==='full';
- if(!full)return cashBar(false)+simpleCash();
+ if(!full)return cashBar(false)+simpleCash()+clearControl();
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','العمليات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
  let h=cashBar(true)+line(btn('add',L('+ Операция','+ عملية'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير رمز PIN'):L('Настроить PIN','إعداد رمز PIN'),'on'))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.filter(x=>!separate(x)).sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
@@ -1574,7 +1601,7 @@ function bookMoney(){
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
  }
- return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل رمز PIN')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل رمز PIN')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))+clearControl()
 }
 const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -2201,6 +2228,7 @@ document.addEventListener('click',async e=>{
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
  case 'password':return passwordChange();
+ case 'clearBook':return clearBook();
  case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...JSON.parse(revision),book})],{type:'application/json'}));a.download='journal-'+book+'-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
  }
  renderMain()
@@ -3250,10 +3278,37 @@ function money(){
  if(choosingBook)return bookPicker();
  return bookHeader()+bookMoney()
 }
+const clearLabel=L('Очистить финансы','مسح البيانات المالية');
+const clearControl=()=>entries.length?'<p>'+btn('clearBook',clearLabel,'red')+'</p>':'';
+function clearBook(){
+ if(!secret||choosingBook||state.tab!=='money'||!entries.length||busy)return;
+ const key=vaultKey(),session=secret,version=revision,keep=entries.filter(separate);
+ const count=n=>n.toLocaleString(ar?'ar-SY-u-nu-arab':'ru-RU');
+ const check=(id,text)=>'<p><label><input style="width:auto" type="checkbox" id="'+id+'"> '+text+'</label></p>';
+ modal(clearLabel,heading(bookName())+'<p>'+L('Будут удалены операции и плановые платежи за всё время на этом устройстве. Другой раздел и настройки доступа сохранятся.','ستُحذف الحركات والدفعات المخططة لكل الفترات على هذا الجهاز. سيبقى القسم الآخر وإعدادات الدخول دون تغيير.')+'</p>'+
+ btn('backup',L('Сохранить зашифрованную копию','حفظ نسخة مشفّرة'))+
+ (keep.length?check('clearSide',L('Также удалить долги и штрафы, включая закрытые','حذف الديون والغرامات أيضًا، بما فيها السجلات المغلقة')+' · '+count(keep.length)):'')+
+ '<p id="clearCount" aria-live="polite"></p>'+check('clearConfirm',L('Понимаю, что отменить удаление нельзя','أفهم أنه لا يمكن التراجع عن الحذف'))+
+ line(btn('close',L('Отмена','إلغاء')),'<button type="button" class="x red" id="clearNow" disabled>'+L('Удалить записи','حذف السجلات')+'</button>'));
+ const extra=keep.length?$('#clearSide'):null,confirmBox=$('#clearConfirm'),submit=$('#clearNow');
+ const remaining=()=>extra?.checked?[]:keep;
+ function update(){
+ const n=entries.length-remaining().length;
+ $('#clearCount').textContent=L('Записей к удалению','عدد السجلات التي ستُحذف')+' · '+count(n);
+ submit.disabled=!n||!confirmBox.checked
+ }
+ if(extra)extra.onchange=()=>{confirmBox.checked=false;update()};
+ confirmBox.onchange=update;update();
+ submit.onclick=async()=>{
+ if(!pop.open||submit.disabled||!confirmBox.checked||busy||secret!==session||vaultKey()!==key||revision!==version||choosingBook||state.tab!=='money')return;
+ submit.disabled=true;
+ try{await persist(remaining());pop.close();toast(L('Записи удалены','تم حذف السجلات'))}catch{error(fail);update()}
+ }
+}
 function bookMoney(){
  if(!secret)return box('<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const full=lsGet(cashViewKey())==='full';
- if(!full)return cashBar(false)+simpleCash();
+ if(!full)return cashBar(false)+simpleCash()+clearControl();
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
  let h=cashBar(true)+line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.filter(x=>!separate(x)).sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
@@ -3273,7 +3328,7 @@ function bookMoney(){
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
  }
- return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))+clearControl()
 }
 const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -3900,6 +3955,7 @@ document.addEventListener('click',async e=>{
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
  case 'password':return passwordChange();
+ case 'clearBook':return clearBook();
  case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...JSON.parse(revision),book})],{type:'application/json'}));a.download='journal-'+book+'-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
  }
  renderMain()
