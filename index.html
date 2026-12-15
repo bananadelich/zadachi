@@ -7,9 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Журнал задач</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+
+
+
 <style>
 :root{
   /* Layout: one-screen app. Header with today's tally, scrolling list with a sticky capture field, bottom tabs; any task opens in a bottom sheet. */
@@ -318,13 +318,18 @@ nav.tabs[hidden]{display:none}
 }
 @media (min-width:1100px){ .board.tb{grid-template-columns:repeat(6,minmax(0,1fr))} }
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><style>:root{--accent:#2456bf;--bg:#f4f6fb;--font-body:system-ui,sans-serif;--font-display:system-ui,sans-serif}
+header.top{align-items:center;padding-top:16px}.brand{flex:1}.brand h1{letter-spacing:-.6px;font-size:23px}.flex,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.line{justify-content:space-between;margin:10px 0}
+.x,.box,dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}.x{min-height:40px;padding:8px 13px;font-weight:550;font-size:14px}.x:hover,.x.on{background:var(--accent-soft);color:var(--accent)}.x.hot,nav #mic{background:var(--accent);color:var(--accent-ink)}.box{padding:16px;margin:12px 0;overflow-wrap:anywhere}.box h3,h2{margin:0 0 10px}.box small,dialog small,.dim{color:var(--muted);font-size:14px}.box b{font-variant-numeric:tabular-nums}.big{font-size:24px;letter-spacing:-.5px}.grid,.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.week{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px}.week .x{padding:4px;min-height:57px}.week .on{outline:2px solid var(--accent)}.week small{display:block;font-size:12px;color:var(--accent);height:18px}.week em{color:var(--done)}.red{color:var(--danger)}.green{color:var(--done)}
+dialog{width:min(94vw,480px);max-height:90dvh;padding:20px;box-shadow:var(--shadow)}dialog::backdrop{background:var(--scrim)}dialog label,.grid label{display:block;font-size:14px;color:var(--muted);margin:7px 0}dialog .inp{margin:4px 0;width:100%;min-width:0}dialog textarea{min-height:68px}dialog [hidden]{display:none!important}.x.item{display:flex;width:100%;justify-content:space-between;text-align:start;gap:12px;margin:6px 0;align-items:center}.item span{min-width:0;overflow-wrap:anywhere}.item b{flex-shrink:0}nav #mic{align-self:center;flex:0 0 48px;border-radius:22px;height:48px;justify-content:center}nav.tabs{align-items:center;padding-inline:5px}nav.tabs button{padding-inline:1px;font-size:clamp(10px,2.7vw,12px);min-width:0}#prefs button{padding:6px 10px;font-size:16px}.tally{flex-basis:100%}.tally .tile{flex:1}.row-body,.kbody,.kcard,.proj,[dir=rtl] button:not(.x){text-align:start}progress{width:100%;accent-color:var(--accent)}.feature{background:var(--accent-soft);border:none}.feature .row{border-radius:12px;margin:5px 0}.x:focus-visible{outline:2px solid var(--accent)}[dir=rtl] .badge{right:60%;left:auto}
+dialog::backdrop{backdrop-filter:blur(4px)}dialog .big{font-size:21px}dialog input,dialog textarea,dialog select{color:var(--ink)}dialog .inp:disabled{opacity:.6}dialog textarea.inp{min-height:84px;resize:vertical;padding:10px 12px}.x.item{line-height:1.55}.feature h3{margin:0}.box h3{font-size:17px}.week>small{font-size:12px}nav.tabs{flex-shrink:0}.row-body{text-align:start}#mic:focus-visible{outline:2px solid var(--ink)}@media(max-width:375px){.brand h1{font-size:18px}#prefs button{font-size:14px;padding:5px 8px}main{padding-inline:10px}.box{padding:10px}.x{font-size:13px}} 
+</style></head>
 <body>
 <div class="app">
   <header class="top">
     <div class="brand">
       <h1>Журнал задач</h1>
-      <div class="date" id="head-date"></div>
+      <div class="date" id="head-date"></div></div><div class="flex" id="prefs">
     </div>
     <div class="tally" id="tally" aria-live="polite"></div>
   </header>
@@ -356,12 +361,16 @@ nav.tabs[hidden]{display:none}
 <div class="toast" id="toast" hidden role="status"></div>
 <datalist id="src-list"></datalist>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<dialog id="pop"></dialog><script>
+let useAR=false;try{useAR=localStorage.getItem("journal.lang")==="ar"}catch{}
+if(useAR){document.title="دفتر المهام";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>دفتر المهام</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من الدفتر\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n<datalist id=\"src-list\"></datalist>\n\n<dialog id=\"pop\"></dialog>";
+
+
+
+
 
 /* ====== НАЧАЛО НАСТРОЕК: замени этот блок на тот, что скопировал из Firebase ====== */
+let initializeApp,getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot;
 const firebaseConfig = {
   apiKey: "AIzaSyDttp1ekFG0RbFzgkDYojB6HS0zwaTODjs",
   authDomain: "help-yourself-today.firebaseapp.com",
@@ -376,6 +385,1136 @@ const firebaseConfig = {
 "use strict";
 
 /* ---------- constants ---------- */
+const ar=true,L=(ru,arab)=>ar?arab:ru;
+document.documentElement.dir=ar?'rtl':'ltr'; document.documentElement.lang=ar?'ar':'ru';
+document.documentElement.dataset.theme=lsGet('theme')||'auto';
+const STATUSES = [
+  {id:'new',    label:'لم تبدأ', group:'لم تبدأ'},
+  {id:'doing',  label:'قيد التنفيذ',  group:'قيد التنفيذ'},
+  {id:'wait',   label:'بانتظار',       group:'بانتظار رد أو مواد'},
+  {id:'later',  label:'مؤجلة',  group:'مؤجلة'},
+  {id:'done',   label:'مكتملة',    group:'مكتملة'},
+  {id:'cancel', label:'ملغاة',  group:'ملغاة'}
+];
+const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
+const ACTIVE = ['doing','new','wait','later'];
+const CLOSED = ['done','cancel'];
+const BASE_SOURCES = ['المدير','أنا'];
+const COLORS = [
+  {id:'blue', name:'أزرق'}, {id:'orange', name:'برتقالي'}, {id:'green', name:'أخضر'}, {id:'violet', name:'بنفسجي'},
+  {id:'red', name:'أحمر'}, {id:'teal', name:'فيروزي'}, {id:'amber', name:'أصفر'}, {id:'pink', name:'وردي'}
+];
+
+const ICON = {
+  check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  close:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  tasks:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2 2.1-2.2M3.5 18l1.2 1.2 2.1-2.2"/></svg>',
+  proj:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>',
+  archive:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg>'
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const nowISO = () => new Date().toISOString();
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayKey = () => keyOf(new Date());
+const dayKeyISO = iso => keyOf(new Date(iso));
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const daysBetween = (a, b) => { const A = parseKey(a), B = parseKey(b); return Math.round((Date.UTC(B.getFullYear(), B.getMonth(), B.getDate()) - Date.UTC(A.getFullYear(), A.getMonth(), A.getDate())) / 864e5); };
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const F = o => new Intl.DateTimeFormat(L('ru-RU','ar-EG-u-ca-gregory'),o);
+const F_HEAD = F({weekday:'long', day:'numeric', month:'long'});
+const F_DAY = F({weekday:'short', day:'numeric', month:'long'});
+const F_DAY_Y = F({weekday:'short', day:'numeric', month:'long', year:'numeric'});
+const F_LONG = F({day:'numeric', month:'long', year:'numeric'});
+const F_SHORT = F({day:'numeric', month:'short'});
+const F_TIME = F({hour:'2-digit', minute:'2-digit'});
+const F_DT = F({day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+function plural(n, forms){ const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return forms[2]; if (b > 1 && b < 5) return forms[1]; if (b === 1) return forms[0]; return forms[2]; }
+function lsGet(k){ try { return localStorage.getItem('journal.' + k); } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem('journal.' + k, v); } catch(e){} }
+function dayTitle(k){
+  const diff = daysBetween(k, todayKey()); const d = parseKey(k);
+  const base = (d.getFullYear() === new Date().getFullYear() ? F_DAY : F_DAY_Y).format(d);
+  if (diff === 0) return 'اليوم, ' + base;
+  if (diff === 1) return 'أمس, ' + base;
+  return cap(base);
+}
+function dueLabel(due){
+  if (!due) return null;
+  const diff = daysBetween(todayKey(), due);
+  if (diff < 0) return {text:'متأخرة منذ ' + (-diff) + ' ' + plural(-diff, ['يوم','أيام','أيام']), cls:'over'};
+  if (diff === 0) return {text:'الموعد اليوم', cls:'soon'};
+  if (diff === 1) return {text:'الموعد غداً', cls:'soon'};
+  return {text:'حتى ' + F_SHORT.format(parseKey(due)), cls:''};
+}
+function autogrow(el){ if (!el) return; el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
+
+function norm(t){
+  const st = ST[t.status] ? t.status : 'new';
+  return {
+    id: t.id,
+    title: String(t.title || ''),
+    status: st,
+    kind: t.kind === 'project' ? 'project' : 'task',
+    source: String(t.source || ''),
+    notes: String(t.notes || ''),
+    due: typeof t.due === 'string' ? t.due : '',
+    hour:String(t.hour||""),repeat:String(t.repeat||""),origin:String(t.origin||""),
+    urgent: !!t.urgent,
+    projectId: String(t.projectId || ''),
+    checklist: Array.isArray(t.checklist) ? t.checklist.filter(x => x && typeof x === 'object').map((x, i) => ({id: String(x.id || ('i' + i)), text: String(x.text || ''), done: !!x.done})) : [],
+    history: Array.isArray(t.history) ? t.history.filter(h => h && h.at) : [],
+    createdAt: t.createdAt || nowISO(),
+    updatedAt: t.updatedAt || '',
+    closedAt: CLOSED.includes(st) ? (t.closedAt || t.updatedAt || t.createdAt || nowISO()) : null,
+    color: String(t.color || ''),
+    example: !!t.example
+  };
+}
+
+/* ---------- state ---------- */
+const state = {
+  tasks: new Map(),
+  loaded: false,
+  tab: ['tasks','projects','archive','calendar','money'].includes(lsGet('tab')) ? lsGet('tab') : 'tasks',
+  filter: 'all',
+  src: lsGet('src') || '',
+  openId: null,
+  confirmDel: false,
+  query: '',
+  archiveDays: 21,
+  archView: lsGet('archView') === 'list' ? 'list' : 'board',
+  taskView: lsGet('taskView') === 'board' ? 'board' : 'list',
+  scale: [0.8, 0.875, 1].includes(parseFloat(lsGet('scale'))) ? parseFloat(lsGet('scale')) : 0.875,
+  deleted: new Set(),
+  unsynced: new Set(),
+  gate: 'loading',
+  gateError: '',
+  user: null
+};
+
+/* ---------- storage: Firebase ---------- */
+let resolveStore; let storeReady = new Promise(r => resolveStore = r);
+const fb = {auth: null};
+
+function fbStore(db, uid){
+  const col = collection(db, 'users', uid, 'tasks');
+  const fire = pr => { pr.catch(writeError); return Promise.resolve(); };
+  return {
+    kind: 'firebase',
+    subscribe(next, onErr){
+      let confirmed = false;
+      const timer = setTimeout(() => { if (!confirmed) showBanner('conn', 'لا يوجد اتصال. ستتم المزامنة عند عودة الإنترنت.'); }, 10000);
+      return onSnapshot(col, {includeMetadataChanges: true}, snap => {
+        const map = new Map();
+        snap.docs.forEach(d => map.set(d.id, Object.assign({}, d.data(), {id: d.id})));
+        if (!snap.metadata.fromCache && !confirmed){ confirmed = true; clearTimeout(timer); hideBanner('conn'); }
+        next(map, confirmed || map.size > 0);
+      }, e => { clearTimeout(timer); onErr(e); });
+    },
+    set: (id, data) => fire(setDoc(doc(col, id), data)),
+    update: (id, patch) => fire(updateDoc(doc(col, id), patch)),
+    remove: id => fire(deleteDoc(doc(col, id)))
+  };
+}
+function authErrorText(e){
+  const c = (e && e.code) || '';
+  if (c === 'auth/unauthorized-domain') return 'Этот адрес не разрешён для входа. В Firebase открой Authentication → Settings → Authorized domains и добавь ' + location.hostname + '.';
+  if (c === 'auth/operation-not-allowed') return 'Вход через Google не включён. В Firebase открой Authentication → Sign-in method и включи Google.';
+  if (c === 'auth/network-request-failed') return 'تعذر الاتصال بخدمات Google.';
+  if (c === 'auth/invalid-api-key' || c === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') return 'Неверный apiKey в настройках. Скопируй блок firebaseConfig из Firebase заново.';
+  return 'تعذر الدخول (' + (c || 'خطأ غير معروف') + '). حاول مرة أخرى.';
+}
+async function login(){
+  if (!fb.auth) return toast(L('Подождите загрузки Google','انتظر تحميل Google'));
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({prompt: 'select_account'});
+  state.gateError = ''; renderMain();
+  try { await signInWithPopup(fb.auth, provider); }
+  catch(e){
+    const c = (e && e.code) || '';
+    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment'){
+      try { await signInWithRedirect(fb.auth, provider); } catch(e2){ state.gateError = authErrorText(e2); renderMain(); }
+    } else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request'){
+      state.gateError = authErrorText(e); renderMain();
+    }
+  }
+}
+async function initStore(){
+ if(location.protocol==="file:"||location.hash==="#local")return localMode();
+ state.gate="login";renderAll();
+ try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
+ 
+  if (!firebaseConfig.apiKey){ state.gate = 'config'; state.loaded = true; renderAll(); return; }
+  let db;
+  try {
+    const app = initializeApp(firebaseConfig);
+    fb.auth = getAuth(app);
+    try { db = initializeFirestore(app, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
+    catch(e){ db = initializeFirestore(app, {}); }
+  } catch(e){ state.gate = 'config'; state.gateError = 'Настройки Firebase не подходят: ' + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
+  getRedirectResult(fb.auth).catch(e => { state.gateError = authErrorText(e); renderMain(); });
+  let unsub = null;
+  onAuthStateChanged(fb.auth, user => {
+    lockVault(); if (unsub){ unsub(); unsub = null; }
+    if (!user){
+      if (state.user){ storeReady = new Promise(r => resolveStore = r); }
+      state.user = null; state.gate = 'login'; state.loaded = true;
+      state.tasks = new Map(); pend.clear(); state.unsynced.clear(); state.deleted.clear();
+      closeSheet(true); renderAll(); return;
+    }
+    state.user = {uid:user.uid,email: user.email || '', name: user.displayName || ''};
+    state.gate = ''; state.gateError = ''; state.loaded = false;
+    const store = fbStore(db, user.uid);
+    resolveStore(store);
+    renderAll();
+    unsub = store.subscribe(onData, e => {
+      state.loaded = true;
+      const c = e && e.code;
+      showBanner('conn', c === 'permission-denied' ? 'База не пускает. Проверь правила Firestore (шаг 4 инструкции) и обнови страницу.' : 'Связь с базой прервалась. Обнови страницу.');
+      renderAll();
+    });
+  });
+}
+
+/* writes: one at a time per task, edits coalesced */
+var pend = new Map();
+function pendOf(id){ let p = pend.get(id); if (!p){ p = {patch:{}, timer:null, chain:Promise.resolve()}; pend.set(id, p); } return p; }
+function writeError(e){
+  const code = e && e.code;
+  if (code === 'permission-denied') toast('База не пускает: проверь правила Firestore (шаг 4 инструкции).');
+  else if (code === 'resource-exhausted') toast('Бесплатный лимит Firebase на сегоأيام исчерпан. Завтра всё заработает снова.');
+  else if (code === 'quota_exceeded') toast('Хранилище заполнено. Удали старые задачи из архива, чтобы записывать новые.');
+  else if (code === 'revoked' || code === 'not_granted') toast('التخزين غير متاح. لم يتم حفظ التعديلات.');
+  else toast('تعذر الحفظ. تحقق من الاتصال وأعد المحاولة.');
+}
+function patchTask(id, patch, delay){
+  const t = state.tasks.get(id); if (!t) return;
+  const stamp = {updatedAt: nowISO()};
+  Object.assign(t, patch, stamp);
+  const p = pendOf(id);
+  Object.assign(p.patch, patch, stamp);
+  clearTimeout(p.timer);
+  p.timer = setTimeout(() => flush(id), delay == null ? 450 : delay);
+  renderAll();
+  if (state.openId === id){ const hb = $('#hist'); if (hb) hb.innerHTML = historyHTML(t); }
+}
+function flush(id){
+  const p = pend.get(id); if (!p) return;
+  clearTimeout(p.timer); p.timer = null;
+  if (!Object.keys(p.patch).length) return;
+  const patch = p.patch; p.patch = {};
+  p.chain = p.chain.then(() => storeReady).then(s => s.update(id, patch)).catch(e => {
+    if (state.deleted.has(id)) return;
+    if (e && e.code === 'unavailable') return new Promise(r => setTimeout(r, 600 + Math.random() * 600)).then(() => storeReady).then(s => s.update(id, patch)).catch(writeError);
+    writeError(e);
+  });
+}
+function flushAll(){ for (const id of pend.keys()) flush(id); }
+function createTask(fields){
+  const id = rid(); const at = nowISO();
+  const t = norm(Object.assign({status:'new', kind:'task'}, fields, {id, createdAt: at, updatedAt: at}));
+  if (t.kind === 'project' && !t.color) t.color = nextColor();
+  t.history = [{s:'created', at}];
+  if (t.status !== 'new') t.history.push({s: t.status, at});
+  state.tasks.set(id, t); state.unsynced.add(id);
+  const body = Object.assign({}, t); delete body.id;
+  const p = pendOf(id);
+  p.chain = p.chain.then(() => storeReady).then(s => s.set(id, body)).then(() => state.unsynced.delete(id)).catch(e => { state.unsynced.delete(id); writeError(e); });
+  renderAll();
+  return id;
+}
+function deleteTask(id){
+  const p = pend.get(id);
+  if (p){ clearTimeout(p.timer); p.patch = {}; }
+  state.deleted.add(id); state.unsynced.delete(id); state.tasks.delete(id);
+  const chain = p ? p.chain : Promise.resolve();
+  pend.delete(id);
+  chain.then(() => storeReady).then(s => s.remove(id)).catch(writeError);
+}
+function onData(map, ready){
+  const next = new Map();
+  for (const [id, raw] of map){
+    if (state.deleted.has(id)) continue;
+    const p = pend.get(id);
+    next.set(id, norm(p && Object.keys(p.patch).length ? Object.assign({}, raw, p.patch, {id}) : raw));
+  }
+  for (const id of Array.from(state.deleted)) if (!map.has(id)) state.deleted.delete(id);
+  for (const id of state.unsynced) if (!next.has(id) && state.tasks.has(id)) next.set(id, state.tasks.get(id));
+  state.tasks = next;
+  if (ready) state.loaded = true;
+  if (state.openId && !state.tasks.has(state.openId)) closeSheet(true);
+  renderAll();
+}
+
+/* ---------- status ---------- */
+function snapshotOf(t){ return {status:t.status, closedAt:t.closedAt, history:t.history.slice()}; }
+function changeStatus(id, st){
+  const t = state.tasks.get(id); if (!t || t.status === st) return;
+  if(st==='done'&&t.repeat&&t.due&&t.kind==='task'&&!all().some(x=>x.origin===id)){
+ createTask({...t,origin:id,due:advance(t.due,t.repeat),status:'new',closedAt:null,checklist:t.checklist.map(x=>({...x,done:false}))});
+ }
+ const at = nowISO();
+  patchTask(id, {status: st, closedAt: CLOSED.includes(st) ? at : null, history: t.history.concat([{s: st, at}]).slice(-250)}, 0);
+}
+function toggleDone(id){
+  const t = state.tasks.get(id); if (!t) return;
+  const prev = snapshotOf(t);
+  if (CLOSED.includes(t.status)){ changeStatus(id, 'doing'); toast('أعيدت للعمل', 'تراجع', () => patchTask(id, prev, 0)); }
+  else { changeStatus(id, 'done'); toast('اكتملت المهمة ونقلت إلى الأرشيف', 'تراجع', () => patchTask(id, prev, 0)); }
+}
+
+/* ---------- derived ---------- */
+const all = () => Array.from(state.tasks.values());
+function sources(){
+  const seen = new Set(BASE_SOURCES); const out = BASE_SOURCES.slice();
+  all().sort((a, b) => (b.createdAt > a.createdAt ? 1 : -1)).forEach(t => { const s = t.source.trim(); if (s && !seen.has(s)){ seen.add(s); out.push(s); } });
+  return out;
+}
+function cmpActive(a, b){
+  if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+  if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
+  if (!!a.due !== !!b.due) return a.due ? -1 : 1;
+  return a.createdAt > b.createdAt ? -1 : 1;
+}
+function projStats(p){
+  const linked = all().filter(t => t.kind === 'task' && t.projectId === p.id && t.status !== 'cancel');
+  const total = p.checklist.length + linked.length;
+  const done = p.checklist.filter(c => c.done).length + linked.filter(t => t.status === 'done').length;
+  return {total, done, linked};
+}
+
+function projColor(p){
+  if (p && COLORS.some(c => c.id === p.color)) return p.color;
+  let h = 0; const s = String((p && p.id) || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return COLORS[h % COLORS.length].id;
+}
+const pcStyle = id => '--pc:var(--c-' + id + ');--pcs:var(--c-' + id + '-soft)';
+function nextColor(){
+  const projs = all().filter(p => p.kind === 'project');
+  const used = projs.filter(p => !CLOSED.includes(p.status)).map(projColor);
+  const free = COLORS.find(c => !used.includes(c.id));
+  return (free || COLORS[projs.length % COLORS.length]).id;
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  renderHeader(); renderMain(); renderNav(); renderSheet(false); renderDatalist();
+}
+function tile(n, label, cls){ return '<div class="tile ' + (cls || '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; }
+function renderHeader(){
+  const tk = todayKey(); const list = all();
+  const doneToday = list.filter(t => t.status === 'done' && t.closedAt && dayKeyISO(t.closedAt) === tk).length;
+  const active = list.filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
+  const overdue = list.filter(t => ACTIVE.includes(t.status) && t.due && t.due < tk).length;
+  $('#prefs').innerHTML=btn('lang',L('العربية','Русский'))+btn('theme','◐')+btn('settings','⚙');
+  $('#head-date').textContent = cap(F_HEAD.format(new Date()));
+  $('#tally').innerHTML = tile(doneToday, 'أنجزت اليوم', 'done') + tile(active, 'نشطة') + (overdue ? tile(overdue, 'متأخرة', 'over') : '');
+}
+function renderNav(){
+  const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
+  const tabs = [['tasks', 'المهام', ICON.tasks, active], ['projects', 'المشاريع', ICON.proj, 0], ['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16'),0],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6'),0],['archive', 'الأرشيف', ICON.archive, 0]];
+  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic:'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
+}
+function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
+
+function topHTML(){
+ if(['calendar','money'].includes(state.tab))return '';
+  if (state.tab === 'tasks') return '<div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">تكليف جديد</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="ما المهمة الجديدة؟"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
+  if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">مشروع جديد</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="مشروع جديد، مثل معرض"><button class="btn-add" type="submit" aria-label="إنشاء مشروع">' + ICON.plus + '</button></form></div>';
+  return '<div class="quick"><label class="sr" for="arch-q">بحث في الأرشيف</label><input id="arch-q" type="search" class="field-big" placeholder="بحث في الأرشيف" autocomplete="off" value="' + esc(state.query) + '"></div>';
+}
+function gateHTML(){
+  const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
+  if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
+  if (state.gate === 'login') return '<div class="gate"><h2>الدخول إلى الدفتر</h2><p>سجّل الدخول بحساب Google لعرض مهامك.</p>' + err + '<button type="button" class="big-btn" data-act="login">الدخول عبر Google</button></div>';
+  return '<div class="gate"><p>جارٍ التحميل…</p>' + err + '</div>';
+}
+function renderMain(){
+  const main = $('#main');
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
+  $('#tabs').hidden = false;
+  $('.app').classList.toggle('wide', (state.tab === 'tasks' && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
+  if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
+  if (state.tab === 'tasks') renderSrcRow();
+  $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>جارٍ تحميل المهام…</p></div>'
+    : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
+}
+function renderSrcRow(){
+  const el = $('#src-row'); if (!el) return;
+  el.innerHTML = '<span class="lbl">من:</span>' + sources().slice(0, 8).map(s => '<button type="button" class="chip" data-act="src" data-src="' + esc(s) + '" aria-pressed="' + (state.src === s) + '">' + esc(s) + '</button>').join('');
+}
+function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div>'; }
+
+function rowHTML(t, opts){
+  opts = opts || {};
+  const closed = CLOSED.includes(t.status);
+  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
+  if (opts.time && t.closedAt) meta.push('<span>' + F_TIME.format(new Date(t.closedAt)) + '</span>');
+  if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
+  if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
+  if (t.checklist.length) meta.push('<span>بنود ' + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
+  const pr = t.projectId && state.tasks.get(t.projectId);
+  const chip = pr && !opts.noProject ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + esc(pr.title || 'مشروع') + '</em>' : '';
+  if (t.notes.trim()) meta.push('<span>توجد ملاحظات</span>');
+  const cls = ['row']; if (t.urgent && !closed) cls.push('urgent'); if (t.status === 'done') cls.push('is-done'); if (t.status === 'cancel') cls.push('is-cancel');
+  let pill = '';
+  if (opts.pill) pill = '<span class="pill st-' + t.status + '">' + ST[t.status].label + '</span>';
+  else if (t.kind === 'project') pill = '<span class="pill pc" style="' + pcStyle(projColor(t)) + '">مشروع</span>';
+  return '<div class="' + cls.join(' ') + '">'
+    + '<button type="button" class="check" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'إعادة للعمل' : 'تحديد كمكتملة') + '">' + (t.status === 'cancel' ? ICON.x : ICON.check) + '</button>'
+    + '<button type="button" class="row-body" data-act="open" data-id="' + t.id + '"><div class="row-title">' + (esc(t.title) || '<i>بدون عنوان</i>') + (t.example ? '<span class="ex">مثال</span>' : '') + '</div>'
+    + (meta.length || chip ? '<div class="meta">' + chip + meta.join('') + '</div>' : '') + '</button>' + pill + '</div>';
+}
+
+function examplesNote(){
+  return all().some(t => t.example) ? '<div class="note"><span>هذه أمثلة للتوضيح.</span><button type="button" data-act="clear-examples">حذف الأمثلة</button></div>' : '';
+}
+function tasksHTML(){
+  const items = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status));
+  const count = s => items.filter(t => t.status === s).length;
+  let h = examplesNote() + '<div class="viewbar">' + viewbar('task-view', state.taskView) + '</div>';
+  if (state.taskView === 'board') return h + taskBoardHTML();
+  h += '<div class="filters" role="group" aria-label="تصفية حسب الحالة">' + [['all', 'الكل', items.length]].concat(ACTIVE.map(s => [s, ST[s].label, count(s)])).map(([id, l, n]) => '<button type="button" class="chip" data-act="filter" data-f="' + id + '" aria-pressed="' + (state.filter === id) + '">' + l + '<span class="n">' + n + '</span></button>').join('') + '</div>';
+  if (!items.length) return h + emptyHTML('لا توجد مهام نشطة', 'اكتب المهمة أعلاه واضغط إدخال. تجد المهام المكتملة في الأرشيف.');
+  let any = false;
+  for (const s of ACTIVE){
+    if (state.filter !== 'all' && state.filter !== s) continue;
+    const g = items.filter(t => t.status === s).sort(cmpActive);
+    if (!g.length) continue; any = true;
+    h += '<section class="group"><h2><span class="dot" style="background:var(--' + s + ')"></span>' + ST[s].group + '<span class="gn">' + g.length + '</span></h2><div class="list">' + g.map(t => rowHTML(t)).join('') + '</div></section>';
+  }
+  if (!any) h += emptyHTML('لا توجد مهام', 'لا توجد مهام بهذه الحالة.');
+  return h;
+}
+function projCard(p){
+  const s = projStats(p); const pct = s.total ? Math.round(s.done / s.total * 100) : 0;
+  const closed = CLOSED.includes(p.status);
+  const meta = ['<span>' + (s.total ? s.done + ' из ' + s.total + ' مكتملة' : 'لا توجد بنود') + '</span>'];
+  if (p.source.trim()) meta.push('<span>' + esc(p.source.trim()) + '</span>');
+  if (!closed){ const d = dueLabel(p.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
+  const nextItems = closed ? [] : p.checklist.filter(c => !c.done && c.text.trim()).slice(0, 3);
+  return '<button type="button" class="proj' + (closed ? ' closed' : '') + '" style="' + pcStyle(projColor(p)) + '" data-act="open" data-id="' + p.id + '">'
+    + '<div class="proj-top"><span class="proj-title"><i class="pdot"></i>' + (esc(p.title) || 'بدون عنوان') + (p.example ? '<span class="ex">مثال</span>' : '') + '</span><span class="pill st-' + p.status + '">' + ST[p.status].label + '</span></div>'
+    + '<div class="meta">' + meta.join('') + '</div>'
+    + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>'
+    + (nextItems.length ? '<ul class="next">' + nextItems.map(c => '<li>' + esc(c.text) + '</li>').join('') + '</ul>' : '')
+    + '</button>';
+}
+function projectsHTML(){
+  const ps = all().filter(t => t.kind === 'project');
+  if (!ps.length) return examplesNote() + emptyHTML('لا توجد مشاريع', 'أنشئ مشروعاً في الحقل أعلاه ثم أضف مهامه.');
+  const act = ps.filter(p => !CLOSED.includes(p.status)).sort((a, b) => a.createdAt > b.createdAt ? -1 : 1);
+  const closed = ps.filter(p => CLOSED.includes(p.status)).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
+  let h = examplesNote();
+  if (act.length) h += '<section class="group"><h2>نشطة<span class="gn">' + act.length + '</span></h2><div class="proj-list">' + act.map(projCard).join('') + '</div></section>';
+  if (closed.length) h += '<section class="group"><h2>مكتملة<span class="gn">' + closed.length + '</span></h2><div class="proj-list">' + closed.map(projCard).join('') + '</div></section>';
+  return h;
+}
+function toolsHTML(){
+  return '<section class="group"><h2>النقل والنسخ الاحتياطي</h2><div class="tools-box"><p>انسخ المهام من الأرشيف ثم الصقها هنا.</p><div class="btns"><button type="button" class="more" data-act="import">لصق المهام</button><button type="button" class="more" data-act="export">نسخ كل المهام</button></div></div></section>'
+    + (state.user ? '<section class="group"><h2>الحساب</h2><div class="tools-box"><p>الحساب الحالي: ' + esc(state.user.email) + '</p><button type="button" class="more" data-act="logout">خروج</button></div></section>' : '');
+}
+function runImport(){
+  const msg = $('#imp-msg');
+  let obj;
+  try { obj = JSON.parse($('#imp-text').value.trim()); } catch(e){ msg.textContent = 'انسخ المهام مجدداً والصق النص كاملاً.'; return; }
+  const list = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.tasks) ? obj.tasks : null);
+  if (!list){ msg.textContent = 'لا توجد مهام في النص.'; return; }
+  let added = 0, skipped = 0;
+  list.forEach(raw => {
+    if (!raw || typeof raw !== 'object') return;
+    const id = String(raw.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60) || rid();
+    if (state.tasks.has(id)){ skipped++; return; }
+    const t = norm(Object.assign({}, raw, {id}));
+    const body = Object.assign({}, t); delete body.id;
+    state.tasks.set(id, t); state.unsynced.add(id);
+    const p = pendOf(id);
+    p.chain = p.chain.then(() => storeReady).then(st => st.set(id, body)).then(() => state.unsynced.delete(id)).catch(e => { state.unsynced.delete(id); writeError(e); });
+    added++;
+  });
+  const d = $('#imp'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true');
+  $('#imp-text').value = ''; msg.textContent = '';
+  renderAll();
+  toast('المهام المنقولة: ' + added + (skipped ? ', موجودة: ' + skipped : ''));
+}
+function cardHTML(t, mode){
+  const closed = CLOSED.includes(t.status), cancel = t.status === 'cancel';
+  const pr = t.kind === 'project' ? t : (t.projectId && state.tasks.get(t.projectId));
+  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
+  if (closed && t.closedAt) meta.push('<span>' + (mode === 'arch' || dayKeyISO(t.closedAt) === todayKey() ? F_TIME.format(new Date(t.closedAt)) : F_SHORT.format(new Date(t.closedAt))) + '</span>');
+  if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
+  if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
+  if (t.urgent && !closed) meta.push('<span class="over">عاجلة</span>');
+  if (t.checklist.length) meta.push('<span>بنود ' + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
+  if (mode === 'board' && !closed && t.notes.trim()) meta.push('<span>توجد ملاحظات</span>');
+  if (cancel) meta.push('<span>ملغاة</span>');
+  const chip = t.kind === 'project' ? '<em class="ptag" style="' + pcStyle(projColor(t)) + '"><i class="pdot"></i>مشروع</em>'
+    : (pr ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + esc(pr.title || 'مشروع') + '</em>' : '');
+  return '<div class="kcard' + (cancel ? ' is-cancel' : '') + (pr ? ' has-pc' : '') + '"' + (pr ? ' style="' + pcStyle(projColor(pr)) + '"' : '') + (mode === 'board' ? ' draggable="true"' : '') + ' data-id="' + t.id + '">'
+    + '<button type="button" class="kmark' + (closed ? ' on' : '') + '" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'إعادة للعمل' : 'تحديد كمكتملة') + '">' + (cancel ? ICON.x : ICON.check) + '</button>'
+    + '<button type="button" class="kbody" data-act="open" data-id="' + t.id + '"><span class="ktitle">' + (esc(t.title) || 'بدون عنوان') + '</span>'
+    + (meta.length || chip ? '<span class="meta">' + chip + meta.join('') + '</span>' : '') + '</button></div>';
+}
+function taskBoardHTML(){
+  const tasks = all().filter(t => t.kind === 'task'); const tk = todayKey();
+  let h = '<div class="board tb">';
+  ['doing','new','wait','later','done','cancel'].forEach(s => {
+    let g = tasks.filter(t => t.status === s); let more = 0;
+    const isClosed = CLOSED.includes(s);
+    if (isClosed){
+      g = g.filter(t => t.closedAt && daysBetween(dayKeyISO(t.closedAt), tk) < 7).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
+      if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
+    } else g.sort(cmpActive);
+    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>خلال ٧ أيام</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
+      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || '<p class="kempty">فارغ</p>') + '</div>'
+      + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">كل الأرشيف →</button>' : '') + '</section>';
+  });
+  return h + '</div><p class="hint khint">اسحب البطاقات بين الأعمدة أو اضغط على البطاقة واختر الحالة.</p>';
+}
+function viewbar(act, cur){
+  return '<div class="seg" role="group" aria-label="العرض"><button type="button" class="chip" data-act="' + act + '" data-v="list" aria-pressed="' + (cur === 'list') + '">قائمة</button><button type="button" class="chip" data-act="' + act + '" data-v="board" aria-pressed="' + (cur === 'board') + '">لوحة</button></div>';
+}
+function viewHTML(){
+  const opts = [[0.8, 'صغير'], [0.875, 'متوسط'], [1, 'كبير']];
+  return '<section class="group"><h2>حجم الواجهة</h2><div class="tools-box"><div class="seg">' + opts.map(([z, l]) => '<button type="button" class="chip" data-act="scale" data-z="' + z + '" aria-pressed="' + (state.scale === z) + '">' + l + '</button>').join('') + '</div></div></section>';
+}
+function applyScale(){
+  const r = document.documentElement.style;
+  r.setProperty('--z', String(state.scale));
+  r.setProperty('--apph', (window.innerHeight / state.scale) + 'px');
+}
+window.addEventListener('resize', applyScale);
+document.addEventListener('wheel', e => {
+  const b = e.target.closest && e.target.closest('.board');
+  if (!b || b.scrollWidth <= b.clientWidth + 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = b.scrollWidth - b.clientWidth;
+  if ((e.deltaY < 0 && b.scrollLeft <= 0) || (e.deltaY > 0 && b.scrollLeft >= max - 1)) return;
+  b.scrollLeft += e.deltaY; e.preventDefault();
+}, {passive: false});
+function boardHTML(keys, byDay){
+  let h = '<div class="board">';
+  keys.slice(0, state.archiveDays).forEach(k => {
+    const g = byDay.get(k).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
+    const nDone = g.filter(t => t.status === 'done').length;
+    const diff = daysBetween(k, todayKey()); const d = parseKey(k);
+    const big = diff === 0 ? 'اليوم' : diff === 1 ? 'أمس' : cap(F({weekday:'long'}).format(d));
+    h += '<section class="kcol' + (diff === 0 ? ' today' : '') + '"><header class="khead"><div><b>' + big + '</b><span>' + F_LONG.format(d) + '</span></div><span class="kbadges"><span class="kcount">' + nDone + '</span>' + (g.length - nDone ? '<span class="kcount kc-cancel" title="ملغاة">' + (g.length - nDone) + '</span>' : '') + '</span></header>'
+      + '<div class="kcards">' + g.map(t => cardHTML(t, 'arch')).join('') + '</div>'
+      + '<button type="button" class="copy kcopy" data-act="copy-day" data-day="' + k + '">نسخ التقرير</button>' + '</section>';
+  });
+  if (keys.length > state.archiveDays) h += '<section class="kcol kmore"><button type="button" class="more" data-act="more-archive">عرض الأيام السابقة</button></section>';
+  return h + '</div>';
+}
+function archiveHTML(){ return archiveListHTML() + viewHTML() + toolsHTML(); }
+function archiveListHTML(){
+  const q = state.query.trim().toLowerCase();
+  const closedAll = all().filter(t => CLOSED.includes(t.status) && t.closedAt);
+  let items = closedAll;
+  if (q) items = items.filter(t => (t.title + ' ' + t.notes + ' ' + t.source + ' ' + t.checklist.map(c => c.text).join(' ')).toLowerCase().includes(q));
+  const tk = todayKey();
+  const doneAll = closedAll.filter(t => t.status === 'done');
+  const w = doneAll.filter(t => daysBetween(dayKeyISO(t.closedAt), tk) < 7).length;
+  const m = doneAll.filter(t => daysBetween(dayKeyISO(t.closedAt), tk) < 30).length;
+  const cw = closedAll.filter(t => t.status === 'cancel' && daysBetween(dayKeyISO(t.closedAt), tk) < 7).length;
+  let h = '<div class="arch-top"><p class="summary">المنجز في ٧ أيام: <b>' + w + '</b>' + (cw ? ', ملغاة: <b>' + cw + '</b>' : '') + ' · خلال ٣٠ يوماً: <b>' + m + '</b></p>' + viewbar('arch-view', state.archView) + '</div>';
+  if (!items.length) return h + emptyHTML(q ? 'لا نتائج' : 'الأرشيف فارغ', q ? 'جرب كلمة أخرى.' : 'ستظهر المهام المكتملة هنا حسب اليوم.');
+  const byDay = new Map();
+  items.forEach(t => { const k = dayKeyISO(t.closedAt); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(t); });
+  const keys = Array.from(byDay.keys()).sort().reverse();
+  if (state.archView === 'board') return h + boardHTML(keys, byDay);
+  keys.slice(0, state.archiveDays).forEach(k => {
+    const g = byDay.get(k).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
+    const nDone = g.filter(t => t.status === 'done').length;
+    h += '<section class="group"><h2><span>' + dayTitle(k) + '</span><span class="gn">' + nDone + '</span><span class="grow"></span>' + (nDone ? '<button type="button" class="copy" data-act="copy-day" data-day="' + k + '">نسخ التقرير</button>' : '') + '</h2><div class="list">' + g.map(t => rowHTML(t, {time: true, pill: t.status === 'cancel'})).join('') + '</div></section>';
+  });
+  if (keys.length > state.archiveDays) h += '<button type="button" class="more" data-act="more-archive">عرض الأيام السابقة</button>';
+  return h;
+}
+
+/* ---------- sheet ---------- */
+function histText(h){
+  const v = h.v ? esc(h.v) : '';
+  if (h.s === 'created') return 'سُجلت';
+  if (h.s !== 'edit') return 'الحالة: <b>' + (ST[h.s] ? ST[h.s].label : esc(h.s)) + '</b>';
+  switch (h.f){
+    case 'title': return 'العنوان: «' + v + '»';
+    case 'source': return v ? 'من: ' + v : 'إزالة المرسل';
+    case 'due': return h.v ? 'الموعد: ' + F_SHORT.format(parseKey(h.v)) : 'إزالة الموعد';
+    case 'urgent': return h.v ? 'تحديد كعاجلة' : 'إزالة علامة عاجل';
+    case 'project': return v ? 'مشروع: ' + v : 'إزالة من المشروع';
+    case 'notes': return 'تعديل الملاحظات';
+    case 'cl-add': return 'إضافة بند: ' + v;
+    case 'cl-done': return 'إنجاز بند: ' + v;
+    case 'cl-undo': return 'إعادة فتح بند: ' + v;
+    case 'cl-del': return 'حذف بند: ' + v;
+    case 'cl-edit': return 'تعديل بند: ' + v;
+    case 'color': return 'تعديل لون المشروع';
+    case 'task-add': return 'إضافة مهمة للمشروع: ' + v;
+    default: return 'تعديل';
+  }
+}
+function historyHTML(t){
+  const items = t.history.slice().sort((a, b) => a.at < b.at ? 1 : -1);
+  if (!items.length) return '<p class="hint">سُجلت ' + F_DT.format(new Date(t.createdAt)) + '</p>';
+  const last = items[0].at;
+  let h = '<p class="hint">سُجلت ' + F_DT.format(new Date(t.createdAt)) + ' · آخر تعديل ' + F_DT.format(new Date(last)) + '</p>';
+  let day = '';
+  items.forEach(it => {
+    const k = dayKeyISO(it.at);
+    if (k !== day){ if (day) h += '</ul>'; day = k; h += '<div class="hday">' + dayTitle(k) + '</div><ul class="history">'; }
+    h += '<li><time>' + F_TIME.format(new Date(it.at)) + '</time><span>' + histText(it) + '</span></li>';
+  });
+  return h + '</ul>';
+}
+function hist(t, e, merge){
+  const at = nowISO(); const h = t.history.slice(); const last = h[h.length - 1];
+  if (e.v != null) e.v = String(e.v).slice(0, 90);
+  if (merge && last && last.s === 'edit' && last.f === e.f && (last.k || '') === (e.k || '') && Date.parse(at) - Date.parse(last.at) < 600000) h[h.length - 1] = Object.assign({}, last, e, {s: 'edit', at});
+  else h.push(Object.assign({s: 'edit', at}, e));
+  return h.slice(-250);
+}
+let lastSheetSig = '';
+function renderSheet(force){
+  if (!state.openId) return;
+  const sheet = $('#sheet');
+  if (!force && sheet.contains(document.activeElement) && document.activeElement !== sheet) return;
+  const t = state.tasks.get(state.openId); if (!t) return;
+  const body0 = $('.sheet-body', sheet); const scroll = body0 ? body0.scrollTop : 0;
+  const isProj = t.kind === 'project';
+  const parent = !isProj && t.projectId && state.tasks.get(t.projectId);
+  const projects = all().filter(p => p.kind === 'project' && (!CLOSED.includes(p.status) || p.id === t.projectId));
+  const clDone = t.checklist.filter(c => c.done).length;
+  const linkedSig = isProj ? all().filter(x => x.projectId === t.id).map(x => x.id + x.status + x.title).join('|') : '';
+  const sig = JSON.stringify([t, state.confirmDel, linkedSig, projects.map(p => p.id + p.title).join('|'), parent ? parent.title + projColor(parent) : '']);
+  if (!force && sig === lastSheetSig) return;
+  lastSheetSig = sig;
+  const pcol = isProj ? projColor(t) : parent ? projColor(parent) : '';
+  let h = '<div class="sheet-head">'
+    + (parent ? '<button type="button" class="back" data-act="open" data-id="' + parent.id + '">←<i class="pdot"></i>' + esc(parent.title || 'مشروع') + '</button><span class="grow"></span>' : '<span class="kind grow">' + (isProj ? '<i class="pdot"></i>مشروع' : 'مهمة') + ' · سُجلت ' + F_SHORT.format(new Date(t.createdAt)) + '</span>')
+    + '<button type="button" class="icon-btn" data-act="close" aria-label="إغلاق">' + ICON.close + '</button></div>'
+    + '<div class="sheet-body">'
+    + '<label class="sr" for="f-title">العنوان</label><textarea id="f-title" class="title-input" rows="1" placeholder="العنوان">' + esc(t.title) + '</textarea>'
+    + (isProj ? '<div><span class="fl">لون المشروع</span><div class="swatches" role="group" aria-label="لون المشروع">' + COLORS.map(c => '<button type="button" class="swatch" data-act="pcolor" data-color="' + c.id + '" style="' + pcStyle(c.id) + '" aria-pressed="' + (pcol === c.id) + '" aria-label="' + c.name + '">' + ICON.check + '</button>').join('') + '</div></div>' : '')
+    + '<div><span class="fl">الحالة</span><div class="status-picker" role="group" aria-label="الحالة">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
+    + '<div class="grid2"><div><label class="fl" for="f-src">من</label><input id="f-src" class="inp" list="src-list" autocomplete="off" value="' + esc(t.source) + '" placeholder="المدير"></div>'
+    + '<div><label class="fl" for="f-due">الموعد</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div></div>'
+    + (isProj?'':schedule(t))
+    + '<div class="inline">'
+    + (!isProj ? '<div><label class="fl" for="f-proj">مشروع</label><select id="f-proj" class="inp"><option value="">بدون مشروع</option>' + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + esc(p.title || 'بدون عنوان') + '</option>').join('') + '</select></div>' : '<div></div>')
+    + '<button type="button" class="urgent-btn" data-act="urgent" aria-pressed="' + t.urgent + '">عاجلة</button></div>'
+    + '<div><label class="fl" for="f-notes">ملاحظات</label><textarea id="f-notes" class="inp" placeholder="التفاصيل والاتفاقات وجهات الاتصال">' + esc(t.notes) + '</textarea></div>'
+    + '<div><span class="fl">' + (isProj ? 'مكونات المشروع' : 'بنود') + ' <span class="n">' + (t.checklist.length ? clDone + '/' + t.checklist.length : '') + '</span></span><div class="cl">'
+    + t.checklist.map(c => '<div class="cl-item' + (c.done ? ' done' : '') + '"><input type="checkbox" id="cl-' + esc(c.id) + '" data-cl-check="' + esc(c.id) + '"' + (c.done ? ' checked' : '') + ' aria-label="تم الإنجاز"><input type="text" data-cl-text="' + esc(c.id) + '" value="' + esc(c.text) + '" aria-label="نص البند"><button type="button" class="icon-btn" data-act="cl-del" data-cl="' + esc(c.id) + '" aria-label="حذف البند">' + ICON.x + '</button></div>').join('')
+    + '</div><form class="cl-add" data-form="cl-add" autocomplete="off"><label class="sr" for="f-cl-new">بند جديد</label><input id="f-cl-new" class="inp" enterkeyhint="done" placeholder="' + (isProj ? 'مثال: طلب كتيبات' : 'إضافة بند') + '"><button class="btn-small" type="submit">إضافة</button></form></div>';
+  if (isProj){
+    const s = projStats(t);
+    const linked = s.linked.slice().sort((a, b) => (CLOSED.includes(a.status) - CLOSED.includes(b.status)) || (a.createdAt > b.createdAt ? 1 : -1));
+    h += '<div><span class="fl">مهام المشروع <span class="n">' + (linked.length ? linked.filter(x => x.status === 'done').length + '/' + linked.length : '') + '</span></span>'
+      + (linked.length ? '<div class="mini">' + linked.map(x => '<button type="button" class="mini-row" data-act="open" data-id="' + x.id + '"><span class="pill st-' + x.status + '">' + ST[x.status].label + '</span><span>' + esc(x.title || 'بدون عنوان') + '</span></button>').join('') + '</div>' : '<p class="hint">أضف مهمة مستقلة لكل جزء له موعد وحالة.</p>')
+      + '<form class="cl-add" data-form="ptask" autocomplete="off"><label class="sr" for="f-ptask">مهمة مشروع جديدة</label><input id="f-ptask" class="inp" enterkeyhint="done" placeholder="مهمة مشروع جديدة"><button class="btn-small" type="submit">إضافة</button></form></div>';
+  }
+  h += '<div><span class="fl">سجل التعديلات</span><div id="hist">' + historyHTML(t) + '</div></div>'
+    + '<button type="button" class="danger-btn' + (state.confirmDel ? ' armed' : '') + '" data-act="delete">' + (state.confirmDel ? 'اضغط مرة أخرى للحذف' : 'حذف ' + (isProj ? 'مشروع' : 'المهمة')) + '</button>'
+    + '</div>';
+  sheet.innerHTML = h;
+  sheet.setAttribute('aria-label', isProj ? 'مشروع' : 'مهمة');
+  sheet.classList.toggle('has-pc', !!pcol);
+  sheet.style.cssText = pcol ? pcStyle(pcol) : '';
+  autogrow($('#f-title')); autogrow($('#f-notes'));
+  const body1 = $('.sheet-body', sheet); if (body1) body1.scrollTop = scroll;
+}
+function openSheet(id){
+  if (state.openId && state.openId !== id) flush(state.openId);
+  state.openId = id; state.confirmDel = false;
+  const ov = $('#overlay'); ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+  renderSheet(true);
+  const b = $('.sheet-body'); if (b) b.scrollTop = 0;
+}
+function closeSheet(silent){
+  if (state.openId) flush(state.openId);
+  state.openId = null; state.confirmDel = false;
+  const ov = $('#overlay'); ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+  $('#sheet').innerHTML = '';
+  if (!silent) renderAll();
+}
+
+/* ---------- banner / toast / dialog ---------- */
+const banners = {};
+function showBanner(key, text){ banners[key] = text; paintBanner(); }
+function hideBanner(key){ delete banners[key]; paintBanner(); }
+function paintBanner(){ const el = $('#banner'); const t = Object.values(banners); el.hidden = !t.length; el.textContent = t.join(' '); }
+let toastTimer;
+function toast(msg, actLabel, fn){
+  const el = $('#toast');
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (actLabel ? '<button type="button" id="toast-act">' + esc(actLabel) + '</button>' : '');
+  el.hidden = false;
+  if (actLabel) $('#toast-act').onclick = () => { el.hidden = true; fn(); };
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+function showText(text){
+  const d = $('#dlg'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false');
+  const ta = $('#dlg-text'); ta.value = text; ta.focus(); ta.select();
+}
+async function exportAll(){
+  const tasks = all().filter(t => !t.example);
+  const text = JSON.stringify({app: 'zhurnal-zadach', v: 1, exportedAt: nowISO(), tasks: tasks});
+  try { await navigator.clipboard.writeText(text); toast('المهام المنسوخة: ' + tasks.length); }
+  catch(e){ showText(text); }
+}
+async function copyDay(k){
+  const day = all().filter(t => CLOSED.includes(t.status) && t.closedAt && dayKeyISO(t.closedAt) === k).sort((a, b) => a.closedAt > b.closedAt ? 1 : -1);
+  const line = (t, i) => (i + 1) + '. ' + t.title.trim() + (t.source.trim() ? ' (' + t.source.trim() + ')' : '');
+  const done = day.filter(t => t.status === 'done'), canc = day.filter(t => t.status === 'cancel');
+  let text = F_LONG.format(parseKey(k)) + ', مكتملة ' + done.length + ':\n' + done.map(line).join('\n');
+  if (canc.length) text += '\n\nملغاة ' + canc.length + ':\n' + canc.map(line).join('\n');
+  try { await navigator.clipboard.writeText(text); toast('تم نسخ تقرير اليوم'); }
+  catch(e){ showText(text); }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b){
+    if (e.target.id === 'overlay') closeSheet();
+    if (e.target.id === 'imp'){ const d = $('#imp'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+    if (e.target.id === 'dlg'){ const d = $('#dlg'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+    return;
+  }
+  const act = b.dataset.act, id = b.dataset.id, cur = state.openId && state.tasks.get(state.openId);
+  switch (act){
+    case 'tab': state.tab = b.dataset.tab; lsSet('tab', state.tab); renderMain(); renderNav(); break;
+    case 'filter': state.filter = b.dataset.f; renderMain(); break;
+    case 'src': state.src = state.src === b.dataset.src ? '' : b.dataset.src; lsSet('src', state.src); renderSrcRow(); break;
+    case 'open': openSheet(id); break;
+    case 'toggle': toggleDone(id); break;
+    case 'close': closeSheet(); break;
+    case 'status': if (cur){ changeStatus(cur.id, b.dataset.st); renderSheet(true); } break;
+    case 'pcolor': if (cur && cur.kind === 'project'){ patchTask(cur.id, {color: b.dataset.color, history: hist(cur, {f: 'color'}, true)}, 0); renderSheet(true); } break;
+    case 'urgent': if (cur){ patchTask(cur.id, {urgent: !cur.urgent, history: hist(cur, {f: 'urgent', v: cur.urgent ? '' : '1'})}, 0); renderSheet(true); } break;
+    case 'cl-del': if (cur){ { const it = cur.checklist.find(c => c.id === b.dataset.cl); patchTask(cur.id, {checklist: cur.checklist.filter(c => c.id !== b.dataset.cl), history: hist(cur, {f: 'cl-del', v: it ? it.text : ''})}, 0); } renderSheet(true); } break;
+    case 'delete':
+      if (!cur) break;
+      if (!state.confirmDel){ state.confirmDel = true; renderSheet(true); setTimeout(() => { if (state.confirmDel){ state.confirmDel = false; const ae = document.activeElement; if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && $('#sheet').contains(ae))) renderSheet(true); } }, 4000); }
+      else {
+        const tid = cur.id, isProj = cur.kind === 'project';
+        if (isProj) all().filter(t => t.projectId === tid).forEach(t => patchTask(t.id, {projectId: ''}, 0));
+        closeSheet(true); deleteTask(tid); renderAll(); toast(isProj ? 'تم حذف المشروع' : 'تم حذف المهمة');
+      }
+      break;
+    case 'copy-day': copyDay(b.dataset.day); break;
+    case 'export': exportAll(); break;
+    case 'login': login(); break;
+    case 'logout': if (fb.auth) signOut(fb.auth); break;
+    case 'import': { const d = $('#imp'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); $('#imp-msg').textContent = ''; $('#imp-text').focus(); break; }
+    case 'imp-close': { const d = $('#imp'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); break; }
+    case 'imp-run': runImport(); break;
+    case 'task-view': state.taskView = b.dataset.v; lsSet('taskView', state.taskView); renderMain(); break;
+    case 'scale': state.scale = parseFloat(b.dataset.z); lsSet('scale', String(state.scale)); applyScale(); renderMain(); break;
+    case 'arch-view': state.archView = b.dataset.v; lsSet('archView', state.archView); renderMain(); break;
+    case 'more-archive': state.archiveDays += 30; renderMain(); break;
+    case 'clear-examples': all().filter(t => t.example).forEach(t => deleteTask(t.id)); renderAll(); toast('تم حذف الأمثلة'); break;
+    case 'dlg-close': { const d = $('#dlg'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); break; }
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target.dataset.form;
+  if (f === 'quick'){
+    const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
+    createTask({title, kind:'task', source: state.src}); inp.value = ''; inp.focus();
+    if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
+  } else if (f === 'proj'){
+    const inp = $('#p-input'); const title = inp.value.trim(); if (!title) return;
+    const id = createTask({title, kind:'project', status:'doing'}); inp.value = ''; inp.blur(); openSheet(id);
+  } else if (f === 'cl-add'){
+    const cur = state.tasks.get(state.openId); const inp = $('#f-cl-new'); const text = inp.value.trim(); if (!cur || !text) return;
+    patchTask(cur.id, {checklist: cur.checklist.concat([{id: rid(), text, done: false}]), history: hist(cur, {f: 'cl-add', v: text})}, 0);
+    renderSheet(true); const n = $('#f-cl-new'); if (n) n.focus();
+  } else if (f === 'ptask'){
+    const cur = state.tasks.get(state.openId); const inp = $('#f-ptask'); const title = inp.value.trim(); if (!cur || !title) return;
+    createTask({title, kind:'task', projectId: cur.id, source: cur.source});
+    patchTask(cur.id, {history: hist(cur, {f: 'task-add', v: title})}, 0);
+    renderSheet(true); const n = $('#f-ptask'); if (n) n.focus();
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'arch-q'){ state.query = el.value; $('#dyn').innerHTML = archiveHTML(); return; }
+  const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
+  if (el.id === 'f-title'){ autogrow(el); const v = el.value.replace(/\n/g, ' '); patchTask(cur.id, {title: v, history: hist(cur, {f: 'title', v: v}, true)}); }
+  else if (el.id === 'f-src') patchTask(cur.id, {source: el.value, history: hist(cur, {f: 'source', v: el.value.trim()}, true)});
+  else if (el.id === 'f-notes'){ autogrow(el); patchTask(cur.id, {notes: el.value, history: hist(cur, {f: 'notes'}, true)}); }
+  else if (el.dataset.clText){ const cid = el.dataset.clText; patchTask(cur.id, {checklist: cur.checklist.map(c => c.id === cid ? {id: c.id, text: el.value, done: c.done} : c), history: hist(cur, {f: 'cl-edit', k: cid, v: el.value}, true)}); }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
+  if(el.id==='f-hour'||el.id==='f-repeat')patchTask(cur.id,{[el.id.slice(2)]:el.value},0);
+  else if (el.id === 'f-due') patchTask(cur.id, {due: el.value || '', history: hist(cur, {f: 'due', v: el.value || ''}, true)}, 0);
+  else if (el.id === 'f-proj'){
+    const pr = el.value && state.tasks.get(el.value);
+    patchTask(cur.id, {projectId: el.value, history: hist(cur, {f: 'project', v: pr ? pr.title : ''})}, 0);
+    if (pr) patchTask(pr.id, {history: hist(pr, {f: 'task-add', v: cur.title})}, 0);
+  }
+  else if (el.dataset.clCheck){ const cid = el.dataset.clCheck; const it = cur.checklist.find(c => c.id === cid); patchTask(cur.id, {checklist: cur.checklist.map(c => c.id === cid ? {id: c.id, text: c.text, done: el.checked} : c), history: hist(cur, {f: el.checked ? 'cl-done' : 'cl-undo', v: it ? it.text : ''})}, 0); renderSheet(true); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if ($('#dlg').classList.contains('open')){ $('#dlg').classList.remove('open'); return; }
+    if (state.openId) closeSheet();
+  }
+  if (e.key === 'Enter' && e.target.id === 'f-title'){ e.preventDefault(); e.target.blur(); }
+});
+window.addEventListener('pagehide', flushAll);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll(); else renderAll(); });
+
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.kcard[draggable="true"]'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
+document.addEventListener('dragend', () => { document.querySelectorAll('.dragging, .kcol.drop').forEach(x => x.classList.remove('dragging', 'drop')); });
+document.addEventListener('dragover', e => { const col = e.target.closest && e.target.closest('.kcol[data-st]'); if (!col) return; e.preventDefault(); document.querySelectorAll('.kcol.drop').forEach(x => { if (x !== col) x.classList.remove('drop'); }); col.classList.add('drop'); });
+document.addEventListener('drop', e => {
+  const col = e.target.closest && e.target.closest('.kcol[data-st]'); if (!col) return; e.preventDefault(); col.classList.remove('drop');
+  const id = e.dataTransfer.getData('text/plain'); const t = state.tasks.get(id); const st = col.dataset.st;
+  if (!t || t.status === st) return;
+  const prev = snapshotOf(t); changeStatus(id, st); toast('الحالة: ' + ST[st].label, 'تراجع', () => patchTask(id, prev, 0));
+});
+
+const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+const mic='<button id="mic" data-x="voice" aria-label="'+L('Голосовой ввод','إدخال صوتي')+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</button>';
+const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
+const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
+let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=lsGet('focus')!=='all',entries=[],secret=null,salt,recognizer,lockTimer;
+const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b)=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
+const dateText=d=>d?F_DAY_Y.format(parseKey(d)):L('Без даты','بدون تاريخ');
+const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('');
+const field=(label,id,v='',type='text',extra='')=>'<label>'+label+'<input class="inp" id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>';
+const select=(label,id,o,v)=>'<label>'+label+'<select class="inp" id="'+id+'">'+options(o,v)+'</select></label>';
+const grid=(a,b)=>'<div class="grid">'+a+b+'</div>',value=id=>$('#'+id).value.trim();
+const freq={'':L('Один раз','مرة واحدة'),day:L('Ежедневно','يومياً'),week:L('Еженедельно','أسبوعياً'),month:L('Ежемесячно','شهرياً')};
+const schedule=t=>grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
+function advance(k,r,n=1){let d=parseKey(k),day=d.getDate();if(r==='month'){d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(day+n*(r==='week'?7:1));return keyOf(d)}
+function localMode(){
+ try{if(typeof initialVault!=='undefined'&&!hasVault())localStorage.setItem(vaultKey(),JSON.stringify(initialVault));localStorage.setItem('journal.check','1')}catch{state.gate='storage';$('#main').textContent=L('Разрешите локальное хранилище и откройте журнал в браузере.','اسمح بالتخزين المحلي وافتح الدفتر في المتصفح.');return}
+ const load=()=>new Map(JSON.parse(localStorage.getItem('j.tasks')||'[]'));
+ function save(id,x,patch){const map=load();if(!x)map.delete(id);else map.set(id,{...patch&&map.get(id),...x,id});localStorage.setItem('j.tasks',JSON.stringify([...map]))}
+ resolveStore({set:save,update:(i,x)=>save(i,x,true),remove:i=>save(i)});
+ state.gate='';onData(load(),true);showBanner('local',L('Локальный журнал · данные только в этом браузере','دفتر محلي · البيانات في هذا المتصفح فقط'));
+ window.addEventListener('storage',e=>{if(e.key==='j.tasks')onData(load(),true)});
+}
+function modal(title,html){
+ pop.innerHTML=line('<strong class="big">'+title+'</strong>',btn('close','×'))+html+'<p class="red" role="alert" id="err"></p>';
+ if(!pop.open)pop.showModal();pop.scrollTop=0
+}
+function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
+pop.onclose=()=>{if(pop.open)return;recognizer?.abort();recognizer=null;pop.innerHTML=''};
+const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
+const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
+function home(){
+ const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d),late=a.filter(t=>t.due&&t.due<d);
+ let h=line('<div class="flex">'+btn('today',L('Сегодня','اليوم'),focusView?'hot':'')+btn('all',L('Все задачи','كل المهام'),focusView?'':'hot')+'</div>',btn('report',L('За 7 дней','آخر ٧ أيام')));
+ if(!focusView)return h+tasksHTML();
+ const top=a.filter(t=>t.urgent||t.due&&t.due<=d).concat(a.filter(t=>!t.urgent&&(!t.due||t.due>d))).slice(0,3);
+ h+=box(line(heading(L('Главное на сегодня','أولويات اليوم')),btn('newtask',L('+ Задача','+ مهمة')))+(rows(top)||L('Здесь появятся три приоритетные задачи.','ستظهر هنا أهم ثلاث مهام.')),'feature');
+ for(const [label,list] of [[L('Просрочено','متأخرة'),late],[L('Срок сегодня','موعدها اليوم'),due],[L('Жду ответа','بانتظار الرد'),a.filter(t=>t.status==='wait')],[L('Выполнено','مكتملة'),done]])if(list.length)h+=box(heading(label+' · '+list.length)+rows(list));
+ return h+(a.length>3?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
+}
+function monthHeader(k,act){return line(btn(act,'−','',-1),'<b>'+cap(F({month:'long',year:'numeric'}).format(parseKey(k+'-01')))+'</b>'+btn(act,'+','',1))}
+function calendar(){
+ let start=selected.slice(0,7)+'-01',d=parseKey(start),h='<div class="week">';
+ for(let i=0;i<7;i++)h+='<small>'+F({weekday:'short'}).format(new Date(2026,0,5+i))+'</small>';
+ h+='<span></span>'.repeat((d.getDay()+6)%7);
+ const a=activeTasks(),p=entries.filter(x=>x.kind==='plan');
+ while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k).length,m=p.filter(x=>x.date===k).length;
+ h+=btn('day',(k===todayKey()?'<b class="green">'+d.getDate()+'</b>':d.getDate())+'<small>'+(n||'')+(m?' <em>◆'+m+'</em>':'')+'</small>',selected===k?'on':'',k);d.setDate(d.getDate()+1)}
+ const list=a.filter(t=>t.due===selected),b=p.filter(t=>t.date===selected);
+ return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ платежи','مهام · ◆ مدفوعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+items(b)+(!list.length&&!b.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('plan',L('+ Платёж','+ دفعة')))+(!secret?btn('unlock',L('Открыть платежи','فتح المدفوعات')):''))
+}
+const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
+const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
+const currencies={RUB:'₽ RUB',USD:'$ USD'};
+const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c}).format(n/100);
+const total=(a,c,k)=>a.filter(x=>x.kind===k&&x.currency===c).reduce((s,x)=>s+Math.round(x.amount*100),0);
+function items(a){return a.map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+(x.repeat?' ↻':'')+'<br><small>'+dateText(x.date)+' · '+cats[x.cat]+'</small></span><b class="'+(x.kind==='income'?'green':x.kind==='plan'?'':'red')+'">'+(x.kind==='expense'?'−':'')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')}
+function overview(a,chart=false){
+ return Object.keys(currencies).map(c=>{
+ const inc=total(a,c,'income'),out=total(a,c,'expense'),p=total(a,c,'plan');
+ let h=line('<small>'+L('За период','صافي الفترة')+' · '+c+'</small>','<b class="big">'+cash(inc-out,c)+'</b>');
+ for(const [k,n] of [['income',inc],['expense',out],['plan',p]])h+=line(kinds[k],'<b>'+cash(n,c)+'</b>');
+ if(chart)for(const cat in cats){const n=total(a.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],cash(n,c))+'<progress max="'+out+'" value="'+n+'"></progress>'}
+ return box(h)}).join('')
+}
+function money(){
+ if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
+ let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
+ if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
+ if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
+ if(section==='chart'){
+ let prev=advance(period+'-01','month',-1).slice(0,7);
+ h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+Object.keys(currencies).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
+ }else{
+ const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
+ h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
+ }
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+}
+const vaultKey=()=>'journal.cash.'+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
+const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
+let revision=null,busy=false;
+async function derive(password,s){
+ const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function lockVault(){clearTimeout(lockTimer);entries=[];secret=null;revision=null;if(pop.open)pop.close();renderMain()}
+function resetLock(){clearTimeout(lockTimer);if(secret)lockTimer=setTimeout(lockVault,300000)}
+document.addEventListener('pointerdown',resetLock);document.addEventListener('keydown',resetLock);
+window.addEventListener('storage',e=>{if(e.key===vaultKey())lockVault()});
+async function persist(data){
+ if(busy||!secret)throw Error('locked');
+ busy=true;
+ try{
+ const iv=random(12),key=vaultKey(),k=secret,ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));
+ if(k!==secret||revision!==localStorage.getItem(key))throw Error('stale');
+ const raw=JSON.stringify({salt,iv:[...iv],ct:[...new Uint8Array(ct)]});
+ localStorage.setItem(key,raw);revision=raw;entries=data;resetLock();renderMain()
+ }finally{busy=false}
+}
+function unlock(next=()=>renderMain(),backup=null){
+ if(secret&&!backup)return next();
+ const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
+ modal(fresh?L('Новый пароль','كلمة مرور جديدة'):L('Открыть финансы','فتح المالية'),'<p>'+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
+ $('#authcash').onsubmit=async e=>{
+ e.preventDefault();const password=$('#pass').value;if(fresh&&password!==$('#again').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
+ try{
+ const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
+ const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
+ if(!pop.open||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
+ if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
+ if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
+ if(backup)localStorage.setItem(key,JSON.stringify(obj));
+ salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
+ if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
+ }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
+ }
+}
+function passwordChange(){
+ if(!secret)return;
+ modal(L('Сменить пароль','تغيير كلمة المرور'),'<p>'+L('Новый пароль действует для этого браузера и новых копий. Исходный файл открывается старым паролем.','كلمة المرور الجديدة لهذا المتصفح والنسخ الجديدة. يظل الملف الأصلي بكلمة المرور القديمة.')+'</p><form id="pwchange">'+field(L('Новый пароль','كلمة مرور جديدة'),'newpw','','password','required minlength="8"')+field(L('Ещё раз','التأكيد'),'confirmnew','','password','required')+'<button class="x hot">'+L('Сохранить','حفظ')+'</button></form>');
+ $('#pwchange').onsubmit=async e=>{
+ e.preventDefault();const password=$('#newpw').value;
+ if(password!==$('#confirmnew').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
+ const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
+ if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
+ salt=s;secret=k;
+ try{await persist(entries);pop.close();toast(L('Пароль изменён','تم تغيير كلمة المرور'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
+ }
+}
+function fileOpen(restore){
+ const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{
+ try{
+ const data=JSON.parse(await f.files[0].text());if(restore)return unlock(undefined,data);
+ if(!Array.isArray(data)||!secret)throw Error();
+ const ids=new Set(entries.map(x=>x.id)),newRows=[];
+ for(const x of data){
+ if(!/^[a-zA-Z0-9_-]+$/.test(x.id)||!['income','expense','plan'].includes(x.kind)||!Object.hasOwn(currencies,x.currency)||!Number.isFinite(x.amount)||x.amount<=0||x.amount>1e12||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date))throw Error();
+ if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
+ }
+ modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
+ $('#commitImport').onclick=async()=>{try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
+ }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
+ };f.click()
+}
+const fail=L('Не удалось сохранить. Откройте раздел заново.','تعذر الحفظ. أعد فتح القسم.');
+function category(t){
+ return /бензин|такси|транспорт|بنزين|تاكسي|وقود/i.test(t)?'transport':/ед[ау]|кафе|ресторан|кофе|продукт|طعام|مطعم|قهوة/i.test(t)?'food':/аренд|квартир|إيجار|ايجار/i.test(t)?'rent':/зарплат|^зп$|راتب/i.test(t)?'salary':/аптек|врач|دواء/i.test(t)?'health':'other'
+}
+function interpret(raw){
+ let s=raw.toLowerCase().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16).replace(/[ً-ْ]/g,'').replace(/٫/g,'.').replace(/٬/g,'').replace(/(\d)\s+(?=\d{3}(?!\d))/g,'$1');
+ const kind=/предстоит|заплатить|оплатить|плат[её]ж|надо платить|لازم|سأدفع|فاتورة|علي دفع/.test(s)?'plan':/получ|доход|заработ|استلم|دخل|قبض|وصلني/.test(s)?'income':/потрат|расход|купил|заплатил|оплатил|صرف|دفعت|اشتريت/.test(s)?'expense':/встреч|اجتماع|موعد/.test(s)?'meeting':'task';
+ const financial=['plan','income','expense'].includes(kind);
+ let date=todayKey(),hour='',amount='',currency=/доллар|usd|\$|دولار/.test(s)?'USD':/руб|₽|rub|روبل/.test(s)?'RUB':'';
+ const day=s.match(/(?:يوم|числа|на|к)\s*(\d{1,2})(?!\d)|(?:^|\s)(\d{1,2})\s*числа/);
+ if(/послезавтра|بعد غد|بعد بكرا/.test(s))date=advance(date,'day',2);
+ else if(/завтра|غد|بكر[هةا]/.test(s))date=advance(date,'day');
+ else if(/вчера|أمس|امبارح/.test(s))date=advance(date,'day',-1);
+ else if(day){
+ const n=+(day[1]||day[2]);let k=date.slice(0,8)+pad(n);if(k<date&&kind==='plan')k=advance(date.slice(0,8)+'01','month').slice(0,8)+pad(n);
+ date=keyOf(parseKey(k))===k?k:'';s=s.replace(day[0],' ')
+ }else{
+ const weekday=[/воскресень|الأحد|الاحد/,/понедельник|الاثنين|الإثنين/,/вторник|الثلاثاء/,/сред[ау]|الأربعاء|الاربعاء/,/четверг|الخميس/,/пятниц|الجمعة/,/суббот|السبت/].findIndex(x=>x.test(s));
+ if(weekday>=0)date=advance(date,'day',(weekday-new Date().getDay()+7)%7||7)
+ }
+ const nums=['','الواحدة','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة'];
+ for(let i=12;i>0;i--)s=s.replace('الساعة '+nums[i],'الساعة '+i);
+ const time=s.match(/(?:الساعة|الساعه|(?:^|\s)в)\s*(\d{1,2})(?!\d)(?::(\d\d))?/);
+ if(time){let n=+time[1];if(n<12&&/вечер|مساء|بعد الظهر/.test(s))n+=12;if(n<24&&+(time[2]||0)<60&&(n>12||time[2]||/вечер|утра|صباح|مساء|بعد الظهر/.test(s)))hour=pad(n)+':'+(time[2]||'00');s=s.replace(time[0],' ')}
+ s=s.replace(/خمسة آلاف|خمسة الاف|пять тысяч/g,'5000').replace(/ألفين|الفين|две тысячи/g,'2000').replace(/(\d+)\s*(?:тыс[а-я]*|آلاف|الاف|ألف)/g,(_,n)=>String(+n*1000));
+ const m=s.match(/\d+(?:[.,]\d{1,2})?/g);if(financial&&m?.length===1&&!/\d[.,]\d{3}/.test(s))amount=m[0].replace(',','.');
+ const title=financial?raw.replace(/^.*?(?:على|\sна)\s+(?=[а-яёА-ЯЁء-ي])/u,'').trim():raw;
+ return {kind,title:title||raw,date,hour,amount,currency,cat:category(raw),raw}
+}
+const dialects={'ru-RU':'Русский','ar-SA':'العربية · السعودية','ar-EG':'العربية · مصر','ar-AE':'العربية · الإمارات','ar-SY':'العربية · سوريا','ar-LB':'العربية · لبنان','ar-IQ':'العربية · العراق','ar-JO':'العربية · الأردن','ar-MA':'العربية · المغرب'};
+function voice(){
+ modal(L('Голосовой ввод','إدخال صوتي'),select(L('Язык речи','لغة الكلام'),'speech',dialects,lsGet('speech')||L('ru-RU','ar-SA'))+
+ '<small>'+L('Распознавание может отправить аудио сервису браузера. Можно использовать диктовку клавиатуры или написать текст.','قد يرسل المتصفح الصوت إلى خدمة التعرف. يمكنك الإملاء بلوحة المفاتيح أو الكتابة.')+'</small>'+
+ line(btn('listen',L('Начать запись','ابدأ التسجيل'),'hot'),btn('stop',L('Стоп','توقف')))+
+ '<div id="listening" role="status"></div><textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
+ $('#speech').onchange=()=>{recognizer?.abort();lsSet('speech',value('speech'))}
+}
+function preview(){
+ const text=value('phrase'); if(!text)return;
+ const x=interpret(text);
+ x.translation=$('#translation')?.dataset.result||'';
+ editor(x)
+}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const manual=L('Используйте микрофон клавиатуры в поле текста.','استخدم ميكروفون لوحة المفاتيح في حقل النص.');
+ if(!SR){$('#phrase').focus();return error(manual)}
+ recognizer?.abort();const r=recognizer=new SR(),dest=$('#phrase'),status=$('#listening');r.lang=value('speech');r.interimResults=true;
+ r.onstart=()=>{status.textContent=L('Слушаю…','أستمع…');error('')};
+ r.onresult=e=>{dest.value=Array.from(e.results,x=>x[0].transcript).join(' ');if(e.results[e.results.length-1].isFinal&&pop.open&&dest.isConnected&&dest.value.trim())preview()};
+ r.onerror=e=>{if(e.error!=='aborted'&&dest.isConnected)error(e.error+' · '+manual)};
+ r.onend=()=>{status.textContent=''};try{r.start()}catch{error(manual)}
+}
+async function translate(){
+ const src=value('phrase'),dest=$('#translation'),arab=/[\u0621-\u064a]/.test(src);
+ if(!src)return;
+ dest.textContent=L('Перевожу…','جارٍ الترجمة…');
+ try{
+ const t=await Translator.create({sourceLanguage:arab?'ar':'ru',targetLanguage:arab?'ru':'ar'});
+ const output=await t.translate(src);if(dest.isConnected&&value('phrase')===src)dest.dataset.result=dest.textContent=output;t.destroy()
+ }catch{dest.textContent=L('В этом браузере нет встроенного перевода для этой пары.','الترجمة المدمجة غير متوفرة لهاتين اللغتين.')}
+}
+function editor(x){
+ recognizer?.abort();
+ const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
+ modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
+ '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:kinds,x.kind)+
+ field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
+ grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
+ '<div id="sumfields">'+grid(field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"'),select(L('Валюта','العملة'),'currency',{'':'—',...currencies},x.currency))+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
+ select(L('Повтор','التكرار'),'repeat',freq,x.repeat||'')+
+ line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(old?line(btn('delete',L('Удалить','حذف'),'red',x.id),x.kind==='plan'?btn('paid',L('Отметить оплаченным','تسجيل الدفع'),'on',x.id):''):'')+'</form>');
+ function adjust(){const kind=value('kind'),fin=['income','expense','plan'].includes(kind);
+ $('#sumfields').hidden=!fin;$('#amount').required=$('#currency').required=fin;$('#amount').disabled=!fin;
+ $('#repeat').parentElement.hidden=fin&&kind!=='plan';$('#when').required=fin||!!value('repeat')||kind==='meeting';$('#hour').required=kind==='meeting';if(kind==='meeting'&&!$('#hour').value)$('#hour').title=L('Уточните время','حدد الوقت');
+ $('#hour').parentElement.hidden=fin&&kind!=='plan'
+ }
+ $('#kind').onchange=$('#repeat').onchange=adjust;adjust();
+ $('#record').onsubmit=async e=>{
+ e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
+ if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
+ if(['meeting','task'].includes(kind)){
+ createTask({title,due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ }
+ const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:value('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
+ const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
+ if(!secret)return unlock(()=>editor({...row,id:undefined}));await save()
+ }
+}
+function report(){
+ const now=todayKey(),start=advance(now,'day',-6),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)>=start&&dayKeyISO(t.closedAt)<=now);
+ modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join(''))+(secret?overview(entries.filter(x=>x.date>=start&&x.date<=now),true):btn('unlockReport',L('Включить финансы','إضافة المالية'))))
+}
+function settings(){
+ modal(L('Настройки','الإعدادات'),'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
+ '<p class="dim">'+L('Напоминания работают при открытом журнале. Финансы блокируются после 5 минут бездействия.','التذكيرات تعمل عند فتح الدفتر. تقفل المالية بعد ٥ دقائق من الخمول.')+'</p>'+
+ (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
+ '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
+}
+function reminders(){
+ if(state.gate||lsGet('notify')!=='yes')return;
+ const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
+ for(const t of [...activeTasks(),...entries.filter(x=>x.kind==='plan')]){
+ const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
+ const msg=t.kind==='plan'?kinds.plan:t.title;
+ toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
+ }
+}
+setInterval(reminders,30000);
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-x]');if(!b)return;
+ const v=b.dataset.v,act=b.dataset.x;
+ switch(act){
+ case 'close':pop.close();return;
+ case 'lang':flushAll();await Promise.all([...pend.values()].map(x=>x.chain));lsSet('lang',ar?'ru':'ar');location.reload();return;
+ case 'local':location.hash='local';location.reload();return;
+ case 'online':location.hash='';location.reload();return;
+ case 'settings':return settings();
+ case 'notify':{
+ const enable=lsGet('notify')!=='yes';lsSet('notify',enable?'yes':'no');
+ if(enable&&'Notification'in window)try{await Notification.requestPermission()}catch{}
+ pop.close();toast(enable?L('Напоминания в приложении включены','التذكيرات مفعلة'):L('Выключено','تم الإيقاف'));return}
+ case 'theme':{const dark=document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;lsSet('theme',document.documentElement.dataset.theme=dark?'light':'dark');return}
+ case 'reword':voice();$('#phrase').value=v;return;
+ case 'voice':return voice();
+ case 'listen':return listen();
+ case 'stop':return recognizer?.stop();
+ case 'translate':return translate();
+ case 'parse':preview();return;
+ case 'today':case 'all':focusView=act==='today';lsSet('focus',act);break;
+ case 'report':return report();
+ case 'unlockReport':return unlock(report);
+ case 'day':selected=v;break;
+ case 'now':selected=todayKey();break;
+ case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
+ case 'period':period=advance(period+'-01','month',+v).slice(0,7);break;
+ case 'section':section=v;break;
+ case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
+ case 'add':case 'plan':return unlock(()=>editor({kind:act==='add'?'expense':'plan',date:state.tab==='calendar'?selected:todayKey(),currency:'RUB',cat:'other'}));
+ case 'unlock':return unlock();
+ case 'lock':return lockVault();
+ case 'edit':return editor(entries.find(x=>x.id===v));
+ case 'delete':case 'paid':{
+ const x=entries.find(x=>x.id===v);if(!x||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','تسجيل المصروف اليوم؟')))return;
+ const next=entries.filter(y=>y!==x);if(act==='paid'){next.push({...x,kind:'expense',date:todayKey(),repeat:''});if(x.date&&x.repeat)next.push({...x,id:rid(),date:advance(x.date,x.repeat)})}
+ try{await persist(next);pop.close()}catch{error(fail)}return}
+ case 'import':case 'restore':return fileOpen(act==='restore');
+ case 'password':return passwordChange();
+ case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([revision],{type:'application/json'}));a.download='journal-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+ }
+ renderMain()
+});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+applyScale();renderAll();initStore();
+})();
+
+}else{
+
+
+
+
+
+/* ====== НАЧАЛО НАСТРОЕК: замени этот блок на тот, что скопировал из Firebase ====== */
+let initializeApp,getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot;
+const firebaseConfig = {
+  apiKey: "AIzaSyDttp1ekFG0RbFzgkDYojB6HS0zwaTODjs",
+  authDomain: "help-yourself-today.firebaseapp.com",
+  projectId: "help-yourself-today",
+  storageBucket: "help-yourself-today.firebasestorage.app",
+  messagingSenderId: "514188419338",
+  appId: "1:514188419338:web:6cba9480d09fd9b8c5daf3"
+};
+/* ====== КОНЕЦ НАСТРОЕК ====== */
+
+(function(){
+"use strict";
+
+/* ---------- constants ---------- */
+const ar=false,L=(ru,arab)=>ar?arab:ru;
+document.documentElement.dir=ar?'rtl':'ltr'; document.documentElement.lang=ar?'ar':'ru';
+document.documentElement.dataset.theme=lsGet('theme')||'auto';
 const STATUSES = [
   {id:'new',    label:'Не начато', group:'Не начато'},
   {id:'doing',  label:'В работе',  group:'В работе'},
@@ -415,7 +1554,7 @@ const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new D
 const daysBetween = (a, b) => { const A = parseKey(a), B = parseKey(b); return Math.round((Date.UTC(B.getFullYear(), B.getMonth(), B.getDate()) - Date.UTC(A.getFullYear(), A.getMonth(), A.getDate())) / 864e5); };
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const F = o => new Intl.DateTimeFormat('ru-RU', o);
+const F = o => new Intl.DateTimeFormat(L('ru-RU','ar-EG-u-ca-gregory'),o);
 const F_HEAD = F({weekday:'long', day:'numeric', month:'long'});
 const F_DAY = F({weekday:'short', day:'numeric', month:'long'});
 const F_DAY_Y = F({weekday:'short', day:'numeric', month:'long', year:'numeric'});
@@ -453,6 +1592,7 @@ function norm(t){
     source: String(t.source || ''),
     notes: String(t.notes || ''),
     due: typeof t.due === 'string' ? t.due : '',
+    hour:String(t.hour||""),repeat:String(t.repeat||""),origin:String(t.origin||""),
     urgent: !!t.urgent,
     projectId: String(t.projectId || ''),
     checklist: Array.isArray(t.checklist) ? t.checklist.filter(x => x && typeof x === 'object').map((x, i) => ({id: String(x.id || ('i' + i)), text: String(x.text || ''), done: !!x.done})) : [],
@@ -469,7 +1609,7 @@ function norm(t){
 const state = {
   tasks: new Map(),
   loaded: false,
-  tab: ['tasks','projects','archive'].includes(lsGet('tab')) ? lsGet('tab') : 'tasks',
+  tab: ['tasks','projects','archive','calendar','money'].includes(lsGet('tab')) ? lsGet('tab') : 'tasks',
   filter: 'all',
   src: lsGet('src') || '',
   openId: null,
@@ -519,7 +1659,7 @@ function authErrorText(e){
   return 'Не получилось войти (' + (c || 'неизвестная ошибка') + '). Попробуй ещё раз.';
 }
 async function login(){
-  if (!fb.auth) return;
+  if (!fb.auth) return toast(L('Подождите загрузки Google','انتظر تحميل Google'));
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({prompt: 'select_account'});
   state.gateError = ''; renderMain();
@@ -534,6 +1674,10 @@ async function login(){
   }
 }
 async function initStore(){
+ if(location.protocol==="file:"||location.hash==="#local")return localMode();
+ state.gate="login";renderAll();
+ try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
+ 
   if (!firebaseConfig.apiKey){ state.gate = 'config'; state.loaded = true; renderAll(); return; }
   let db;
   try {
@@ -545,14 +1689,14 @@ async function initStore(){
   getRedirectResult(fb.auth).catch(e => { state.gateError = authErrorText(e); renderMain(); });
   let unsub = null;
   onAuthStateChanged(fb.auth, user => {
-    if (unsub){ unsub(); unsub = null; }
+    lockVault(); if (unsub){ unsub(); unsub = null; }
     if (!user){
       if (state.user){ storeReady = new Promise(r => resolveStore = r); }
       state.user = null; state.gate = 'login'; state.loaded = true;
       state.tasks = new Map(); pend.clear(); state.unsynced.clear(); state.deleted.clear();
       closeSheet(true); renderAll(); return;
     }
-    state.user = {email: user.email || '', name: user.displayName || ''};
+    state.user = {uid:user.uid,email: user.email || '', name: user.displayName || ''};
     state.gate = ''; state.gateError = ''; state.loaded = false;
     const store = fbStore(db, user.uid);
     resolveStore(store);
@@ -640,7 +1784,10 @@ function onData(map, ready){
 function snapshotOf(t){ return {status:t.status, closedAt:t.closedAt, history:t.history.slice()}; }
 function changeStatus(id, st){
   const t = state.tasks.get(id); if (!t || t.status === st) return;
-  const at = nowISO();
+  if(st==='done'&&t.repeat&&t.due&&t.kind==='task'&&!all().some(x=>x.origin===id)){
+ createTask({...t,origin:id,due:advance(t.due,t.repeat),status:'new',closedAt:null,checklist:t.checklist.map(x=>({...x,done:false}))});
+ }
+ const at = nowISO();
   patchTask(id, {status: st, closedAt: CLOSED.includes(st) ? at : null, history: t.history.concat([{s: st, at}]).slice(-250)}, 0);
 }
 function toggleDone(id){
@@ -694,17 +1841,19 @@ function renderHeader(){
   const doneToday = list.filter(t => t.status === 'done' && t.closedAt && dayKeyISO(t.closedAt) === tk).length;
   const active = list.filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
   const overdue = list.filter(t => ACTIVE.includes(t.status) && t.due && t.due < tk).length;
+  $('#prefs').innerHTML=btn('lang',L('العربية','Русский'))+btn('theme','◐')+btn('settings','⚙');
   $('#head-date').textContent = cap(F_HEAD.format(new Date()));
   $('#tally').innerHTML = tile(doneToday, 'сделано сегодня', 'done') + tile(active, 'активных') + (overdue ? tile(overdue, 'просрочено', 'over') : '');
 }
 function renderNav(){
   const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
-  const tabs = [['tasks', 'Задачи', ICON.tasks, active], ['projects', 'Проекты', ICON.proj, 0], ['archive', 'Архив', ICON.archive, 0]];
-  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => '<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
+  const tabs = [['tasks', 'Задачи', ICON.tasks, active], ['projects', 'Проекты', ICON.proj, 0], ['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16'),0],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6'),0],['archive', 'Архив', ICON.archive, 0]];
+  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic:'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
 function topHTML(){
+ if(['calendar','money'].includes(state.tab))return '';
   if (state.tab === 'tasks') return '<div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">Новое поручение</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="Что поручили?"><button class="btn-add" type="submit" aria-label="Записать задачу">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
   if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">Новый проект</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="Новый проект, например «Выставка»"><button class="btn-add" type="submit" aria-label="Создать проект">' + ICON.plus + '</button></form></div>';
   return '<div class="quick"><label class="sr" for="arch-q">Поиск по архиву</label><input id="arch-q" type="search" class="field-big" placeholder="Поиск по архиву" autocomplete="off" value="' + esc(state.query) + '"></div>';
@@ -717,13 +1866,13 @@ function gateHTML(){
 }
 function renderMain(){
   const main = $('#main');
-  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = gateHTML(); $('#tabs').hidden = true; return; }
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
   $('#tabs').hidden = false;
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
   if (state.tab === 'tasks') renderSrcRow();
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>Загружаю задачи…</p></div>'
-    : state.tab === 'tasks' ? tasksHTML() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
+    : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
 }
 function renderSrcRow(){
   const el = $('#src-row'); if (!el) return;
@@ -734,7 +1883,7 @@ function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + 
 function rowHTML(t, opts){
   opts = opts || {};
   const closed = CLOSED.includes(t.status);
-  const meta = [];
+  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
   if (opts.time && t.closedAt) meta.push('<span>' + F_TIME.format(new Date(t.closedAt)) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
@@ -826,7 +1975,7 @@ function runImport(){
 function cardHTML(t, mode){
   const closed = CLOSED.includes(t.status), cancel = t.status === 'cancel';
   const pr = t.kind === 'project' ? t : (t.projectId && state.tasks.get(t.projectId));
-  const meta = [];
+  const meta = []; if(t.hour)meta.push(esc(t.hour));if(t.repeat)meta.push("↻");
   if (closed && t.closedAt) meta.push('<span>' + (mode === 'arch' || dayKeyISO(t.closedAt) === todayKey() ? F_TIME.format(new Date(t.closedAt)) : F_SHORT.format(new Date(t.closedAt))) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
@@ -984,6 +2133,7 @@ function renderSheet(force){
     + '<div><span class="fl">Статус</span><div class="status-picker" role="group" aria-label="Статус">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
     + '<div class="grid2"><div><label class="fl" for="f-src">От кого</label><input id="f-src" class="inp" list="src-list" autocomplete="off" value="' + esc(t.source) + '" placeholder="Руководитель"></div>'
     + '<div><label class="fl" for="f-due">Срок</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div></div>'
+    + (isProj?'':schedule(t))
     + '<div class="inline">'
     + (!isProj ? '<div><label class="fl" for="f-proj">Проект</label><select id="f-proj" class="inp"><option value="">Без проекта</option>' + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + esc(p.title || 'Без названия') + '</option>').join('') + '</select></div>' : '<div></div>')
     + '<button type="button" class="urgent-btn" data-act="urgent" aria-pressed="' + t.urgent + '">Срочно</button></div>'
@@ -1134,7 +2284,8 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   const cur = state.openId && state.tasks.get(state.openId); if (!cur || !$('#sheet').contains(el)) return;
-  if (el.id === 'f-due') patchTask(cur.id, {due: el.value || '', history: hist(cur, {f: 'due', v: el.value || ''}, true)}, 0);
+  if(el.id==='f-hour'||el.id==='f-repeat')patchTask(cur.id,{[el.id.slice(2)]:el.value},0);
+  else if (el.id === 'f-due') patchTask(cur.id, {due: el.value || '', history: hist(cur, {f: 'due', v: el.value || ''}, true)}, 0);
   else if (el.id === 'f-proj'){
     const pr = el.value && state.tasks.get(el.value);
     patchTask(cur.id, {projectId: el.value, history: hist(cur, {f: 'project', v: pr ? pr.title : ''})}, 0);
@@ -1162,10 +2313,309 @@ document.addEventListener('drop', e => {
   const prev = snapshotOf(t); changeStatus(id, st); toast('Статус: ' + ST[st].label, 'Отменить', () => patchTask(id, prev, 0));
 });
 
-applyScale();
-renderAll();
-initStore();
+const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+const mic='<button id="mic" data-x="voice" aria-label="'+L('Голосовой ввод','إدخال صوتي')+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</button>';
+const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
+const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
+let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=lsGet('focus')!=='all',entries=[],secret=null,salt,recognizer,lockTimer;
+const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b)=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
+const dateText=d=>d?F_DAY_Y.format(parseKey(d)):L('Без даты','بدون تاريخ');
+const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('');
+const field=(label,id,v='',type='text',extra='')=>'<label>'+label+'<input class="inp" id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>';
+const select=(label,id,o,v)=>'<label>'+label+'<select class="inp" id="'+id+'">'+options(o,v)+'</select></label>';
+const grid=(a,b)=>'<div class="grid">'+a+b+'</div>',value=id=>$('#'+id).value.trim();
+const freq={'':L('Один раз','مرة واحدة'),day:L('Ежедневно','يومياً'),week:L('Еженедельно','أسبوعياً'),month:L('Ежемесячно','شهرياً')};
+const schedule=t=>grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
+function advance(k,r,n=1){let d=parseKey(k),day=d.getDate();if(r==='month'){d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(day+n*(r==='week'?7:1));return keyOf(d)}
+function localMode(){
+ try{if(typeof initialVault!=='undefined'&&!hasVault())localStorage.setItem(vaultKey(),JSON.stringify(initialVault));localStorage.setItem('journal.check','1')}catch{state.gate='storage';$('#main').textContent=L('Разрешите локальное хранилище и откройте журнал в браузере.','اسمح بالتخزين المحلي وافتح الدفتر في المتصفح.');return}
+ const load=()=>new Map(JSON.parse(localStorage.getItem('j.tasks')||'[]'));
+ function save(id,x,patch){const map=load();if(!x)map.delete(id);else map.set(id,{...patch&&map.get(id),...x,id});localStorage.setItem('j.tasks',JSON.stringify([...map]))}
+ resolveStore({set:save,update:(i,x)=>save(i,x,true),remove:i=>save(i)});
+ state.gate='';onData(load(),true);showBanner('local',L('Локальный журнал · данные только в этом браузере','دفتر محلي · البيانات في هذا المتصفح فقط'));
+ window.addEventListener('storage',e=>{if(e.key==='j.tasks')onData(load(),true)});
+}
+function modal(title,html){
+ pop.innerHTML=line('<strong class="big">'+title+'</strong>',btn('close','×'))+html+'<p class="red" role="alert" id="err"></p>';
+ if(!pop.open)pop.showModal();pop.scrollTop=0
+}
+function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
+pop.onclose=()=>{if(pop.open)return;recognizer?.abort();recognizer=null;pop.innerHTML=''};
+const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
+const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
+function home(){
+ const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d),late=a.filter(t=>t.due&&t.due<d);
+ let h=line('<div class="flex">'+btn('today',L('Сегодня','اليوم'),focusView?'hot':'')+btn('all',L('Все задачи','كل المهام'),focusView?'':'hot')+'</div>',btn('report',L('За 7 дней','آخر ٧ أيام')));
+ if(!focusView)return h+tasksHTML();
+ const top=a.filter(t=>t.urgent||t.due&&t.due<=d).concat(a.filter(t=>!t.urgent&&(!t.due||t.due>d))).slice(0,3);
+ h+=box(line(heading(L('Главное на сегодня','أولويات اليوم')),btn('newtask',L('+ Задача','+ مهمة')))+(rows(top)||L('Здесь появятся три приоритетные задачи.','ستظهر هنا أهم ثلاث مهام.')),'feature');
+ for(const [label,list] of [[L('Просрочено','متأخرة'),late],[L('Срок сегодня','موعدها اليوم'),due],[L('Жду ответа','بانتظار الرد'),a.filter(t=>t.status==='wait')],[L('Выполнено','مكتملة'),done]])if(list.length)h+=box(heading(label+' · '+list.length)+rows(list));
+ return h+(a.length>3?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
+}
+function monthHeader(k,act){return line(btn(act,'−','',-1),'<b>'+cap(F({month:'long',year:'numeric'}).format(parseKey(k+'-01')))+'</b>'+btn(act,'+','',1))}
+function calendar(){
+ let start=selected.slice(0,7)+'-01',d=parseKey(start),h='<div class="week">';
+ for(let i=0;i<7;i++)h+='<small>'+F({weekday:'short'}).format(new Date(2026,0,5+i))+'</small>';
+ h+='<span></span>'.repeat((d.getDay()+6)%7);
+ const a=activeTasks(),p=entries.filter(x=>x.kind==='plan');
+ while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k).length,m=p.filter(x=>x.date===k).length;
+ h+=btn('day',(k===todayKey()?'<b class="green">'+d.getDate()+'</b>':d.getDate())+'<small>'+(n||'')+(m?' <em>◆'+m+'</em>':'')+'</small>',selected===k?'on':'',k);d.setDate(d.getDate()+1)}
+ const list=a.filter(t=>t.due===selected),b=p.filter(t=>t.date===selected);
+ return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ платежи','مهام · ◆ مدفوعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+items(b)+(!list.length&&!b.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('plan',L('+ Платёж','+ دفعة')))+(!secret?btn('unlock',L('Открыть платежи','فتح المدفوعات')):''))
+}
+const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
+const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
+const currencies={RUB:'₽ RUB',USD:'$ USD'};
+const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c}).format(n/100);
+const total=(a,c,k)=>a.filter(x=>x.kind===k&&x.currency===c).reduce((s,x)=>s+Math.round(x.amount*100),0);
+function items(a){return a.map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+(x.repeat?' ↻':'')+'<br><small>'+dateText(x.date)+' · '+cats[x.cat]+'</small></span><b class="'+(x.kind==='income'?'green':x.kind==='plan'?'':'red')+'">'+(x.kind==='expense'?'−':'')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')}
+function overview(a,chart=false){
+ return Object.keys(currencies).map(c=>{
+ const inc=total(a,c,'income'),out=total(a,c,'expense'),p=total(a,c,'plan');
+ let h=line('<small>'+L('За период','صافي الفترة')+' · '+c+'</small>','<b class="big">'+cash(inc-out,c)+'</b>');
+ for(const [k,n] of [['income',inc],['expense',out],['plan',p]])h+=line(kinds[k],'<b>'+cash(n,c)+'</b>');
+ if(chart)for(const cat in cats){const n=total(a.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],cash(n,c))+'<progress max="'+out+'" value="'+n+'"></progress>'}
+ return box(h)}).join('')
+}
+function money(){
+ if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
+ let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
+ if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
+ if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
+ if(section==='chart'){
+ let prev=advance(period+'-01','month',-1).slice(0,7);
+ h+=box(heading(L('Расходы за прошлый месяц','مصروفات الشهر السابق'))+Object.keys(currencies).map(c=>line(c,cash(total(entries.filter(x=>x.date.startsWith(prev)),c,'expense'),c))).join(''))
+ }else{
+ const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
+ h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
+ }
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+}
+const vaultKey=()=>'journal.cash.'+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
+const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
+let revision=null,busy=false;
+async function derive(password,s){
+ const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function lockVault(){clearTimeout(lockTimer);entries=[];secret=null;revision=null;if(pop.open)pop.close();renderMain()}
+function resetLock(){clearTimeout(lockTimer);if(secret)lockTimer=setTimeout(lockVault,300000)}
+document.addEventListener('pointerdown',resetLock);document.addEventListener('keydown',resetLock);
+window.addEventListener('storage',e=>{if(e.key===vaultKey())lockVault()});
+async function persist(data){
+ if(busy||!secret)throw Error('locked');
+ busy=true;
+ try{
+ const iv=random(12),key=vaultKey(),k=secret,ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));
+ if(k!==secret||revision!==localStorage.getItem(key))throw Error('stale');
+ const raw=JSON.stringify({salt,iv:[...iv],ct:[...new Uint8Array(ct)]});
+ localStorage.setItem(key,raw);revision=raw;entries=data;resetLock();renderMain()
+ }finally{busy=false}
+}
+function unlock(next=()=>renderMain(),backup=null){
+ if(secret&&!backup)return next();
+ const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
+ modal(fresh?L('Новый пароль','كلمة مرور جديدة'):L('Открыть финансы','فتح المالية'),'<p>'+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
+ $('#authcash').onsubmit=async e=>{
+ e.preventDefault();const password=$('#pass').value;if(fresh&&password!==$('#again').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
+ try{
+ const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
+ const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
+ if(!pop.open||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
+ if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
+ if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
+ if(backup)localStorage.setItem(key,JSON.stringify(obj));
+ salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
+ if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
+ }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
+ }
+}
+function passwordChange(){
+ if(!secret)return;
+ modal(L('Сменить пароль','تغيير كلمة المرور'),'<p>'+L('Новый пароль действует для этого браузера и новых копий. Исходный файл открывается старым паролем.','كلمة المرور الجديدة لهذا المتصفح والنسخ الجديدة. يظل الملف الأصلي بكلمة المرور القديمة.')+'</p><form id="pwchange">'+field(L('Новый пароль','كلمة مرور جديدة'),'newpw','','password','required minlength="8"')+field(L('Ещё раз','التأكيد'),'confirmnew','','password','required')+'<button class="x hot">'+L('Сохранить','حفظ')+'</button></form>');
+ $('#pwchange').onsubmit=async e=>{
+ e.preventDefault();const password=$('#newpw').value;
+ if(password!==$('#confirmnew').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
+ const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
+ if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
+ salt=s;secret=k;
+ try{await persist(entries);pop.close();toast(L('Пароль изменён','تم تغيير كلمة المرور'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
+ }
+}
+function fileOpen(restore){
+ const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{
+ try{
+ const data=JSON.parse(await f.files[0].text());if(restore)return unlock(undefined,data);
+ if(!Array.isArray(data)||!secret)throw Error();
+ const ids=new Set(entries.map(x=>x.id)),newRows=[];
+ for(const x of data){
+ if(!/^[a-zA-Z0-9_-]+$/.test(x.id)||!['income','expense','plan'].includes(x.kind)||!Object.hasOwn(currencies,x.currency)||!Number.isFinite(x.amount)||x.amount<=0||x.amount>1e12||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date))throw Error();
+ if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
+ }
+ modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
+ $('#commitImport').onclick=async()=>{try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
+ }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
+ };f.click()
+}
+const fail=L('Не удалось сохранить. Откройте раздел заново.','تعذر الحفظ. أعد فتح القسم.');
+function category(t){
+ return /бензин|такси|транспорт|بنزين|تاكسي|وقود/i.test(t)?'transport':/ед[ау]|кафе|ресторан|кофе|продукт|طعام|مطعم|قهوة/i.test(t)?'food':/аренд|квартир|إيجار|ايجار/i.test(t)?'rent':/зарплат|^зп$|راتب/i.test(t)?'salary':/аптек|врач|دواء/i.test(t)?'health':'other'
+}
+function interpret(raw){
+ let s=raw.toLowerCase().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16).replace(/[ً-ْ]/g,'').replace(/٫/g,'.').replace(/٬/g,'').replace(/(\d)\s+(?=\d{3}(?!\d))/g,'$1');
+ const kind=/предстоит|заплатить|оплатить|плат[её]ж|надо платить|لازم|سأدفع|فاتورة|علي دفع/.test(s)?'plan':/получ|доход|заработ|استلم|دخل|قبض|وصلني/.test(s)?'income':/потрат|расход|купил|заплатил|оплатил|صرف|دفعت|اشتريت/.test(s)?'expense':/встреч|اجتماع|موعد/.test(s)?'meeting':'task';
+ const financial=['plan','income','expense'].includes(kind);
+ let date=todayKey(),hour='',amount='',currency=/доллар|usd|\$|دولار/.test(s)?'USD':/руб|₽|rub|روبل/.test(s)?'RUB':'';
+ const day=s.match(/(?:يوم|числа|на|к)\s*(\d{1,2})(?!\d)|(?:^|\s)(\d{1,2})\s*числа/);
+ if(/послезавтра|بعد غد|بعد بكرا/.test(s))date=advance(date,'day',2);
+ else if(/завтра|غد|بكر[هةا]/.test(s))date=advance(date,'day');
+ else if(/вчера|أمس|امبارح/.test(s))date=advance(date,'day',-1);
+ else if(day){
+ const n=+(day[1]||day[2]);let k=date.slice(0,8)+pad(n);if(k<date&&kind==='plan')k=advance(date.slice(0,8)+'01','month').slice(0,8)+pad(n);
+ date=keyOf(parseKey(k))===k?k:'';s=s.replace(day[0],' ')
+ }else{
+ const weekday=[/воскресень|الأحد|الاحد/,/понедельник|الاثنين|الإثنين/,/вторник|الثلاثاء/,/сред[ау]|الأربعاء|الاربعاء/,/четверг|الخميس/,/пятниц|الجمعة/,/суббот|السبت/].findIndex(x=>x.test(s));
+ if(weekday>=0)date=advance(date,'day',(weekday-new Date().getDay()+7)%7||7)
+ }
+ const nums=['','الواحدة','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة'];
+ for(let i=12;i>0;i--)s=s.replace('الساعة '+nums[i],'الساعة '+i);
+ const time=s.match(/(?:الساعة|الساعه|(?:^|\s)в)\s*(\d{1,2})(?!\d)(?::(\d\d))?/);
+ if(time){let n=+time[1];if(n<12&&/вечер|مساء|بعد الظهر/.test(s))n+=12;if(n<24&&+(time[2]||0)<60&&(n>12||time[2]||/вечер|утра|صباح|مساء|بعد الظهر/.test(s)))hour=pad(n)+':'+(time[2]||'00');s=s.replace(time[0],' ')}
+ s=s.replace(/خمسة آلاف|خمسة الاف|пять тысяч/g,'5000').replace(/ألفين|الفين|две тысячи/g,'2000').replace(/(\d+)\s*(?:тыс[а-я]*|آلاف|الاف|ألف)/g,(_,n)=>String(+n*1000));
+ const m=s.match(/\d+(?:[.,]\d{1,2})?/g);if(financial&&m?.length===1&&!/\d[.,]\d{3}/.test(s))amount=m[0].replace(',','.');
+ const title=financial?raw.replace(/^.*?(?:على|\sна)\s+(?=[а-яёА-ЯЁء-ي])/u,'').trim():raw;
+ return {kind,title:title||raw,date,hour,amount,currency,cat:category(raw),raw}
+}
+const dialects={'ru-RU':'Русский','ar-SA':'العربية · السعودية','ar-EG':'العربية · مصر','ar-AE':'العربية · الإمارات','ar-SY':'العربية · سوريا','ar-LB':'العربية · لبنان','ar-IQ':'العربية · العراق','ar-JO':'العربية · الأردن','ar-MA':'العربية · المغرب'};
+function voice(){
+ modal(L('Голосовой ввод','إدخال صوتي'),select(L('Язык речи','لغة الكلام'),'speech',dialects,lsGet('speech')||L('ru-RU','ar-SA'))+
+ '<small>'+L('Распознавание может отправить аудио сервису браузера. Можно использовать диктовку клавиатуры или написать текст.','قد يرسل المتصفح الصوت إلى خدمة التعرف. يمكنك الإملاء بلوحة المفاتيح أو الكتابة.')+'</small>'+
+ line(btn('listen',L('Начать запись','ابدأ التسجيل'),'hot'),btn('stop',L('Стоп','توقف')))+
+ '<div id="listening" role="status"></div><textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
+ $('#speech').onchange=()=>{recognizer?.abort();lsSet('speech',value('speech'))}
+}
+function preview(){
+ const text=value('phrase'); if(!text)return;
+ const x=interpret(text);
+ x.translation=$('#translation')?.dataset.result||'';
+ editor(x)
+}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const manual=L('Используйте микрофон клавиатуры в поле текста.','استخدم ميكروفون لوحة المفاتيح في حقل النص.');
+ if(!SR){$('#phrase').focus();return error(manual)}
+ recognizer?.abort();const r=recognizer=new SR(),dest=$('#phrase'),status=$('#listening');r.lang=value('speech');r.interimResults=true;
+ r.onstart=()=>{status.textContent=L('Слушаю…','أستمع…');error('')};
+ r.onresult=e=>{dest.value=Array.from(e.results,x=>x[0].transcript).join(' ');if(e.results[e.results.length-1].isFinal&&pop.open&&dest.isConnected&&dest.value.trim())preview()};
+ r.onerror=e=>{if(e.error!=='aborted'&&dest.isConnected)error(e.error+' · '+manual)};
+ r.onend=()=>{status.textContent=''};try{r.start()}catch{error(manual)}
+}
+async function translate(){
+ const src=value('phrase'),dest=$('#translation'),arab=/[\u0621-\u064a]/.test(src);
+ if(!src)return;
+ dest.textContent=L('Перевожу…','جارٍ الترجمة…');
+ try{
+ const t=await Translator.create({sourceLanguage:arab?'ar':'ru',targetLanguage:arab?'ru':'ar'});
+ const output=await t.translate(src);if(dest.isConnected&&value('phrase')===src)dest.dataset.result=dest.textContent=output;t.destroy()
+ }catch{dest.textContent=L('В этом браузере нет встроенного перевода для этой пары.','الترجمة المدمجة غير متوفرة لهاتين اللغتين.')}
+}
+function editor(x){
+ recognizer?.abort();
+ const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
+ modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
+ '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:kinds,x.kind)+
+ field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
+ grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
+ '<div id="sumfields">'+grid(field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"'),select(L('Валюта','العملة'),'currency',{'':'—',...currencies},x.currency))+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
+ select(L('Повтор','التكرار'),'repeat',freq,x.repeat||'')+
+ line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(old?line(btn('delete',L('Удалить','حذف'),'red',x.id),x.kind==='plan'?btn('paid',L('Отметить оплаченным','تسجيل الدفع'),'on',x.id):''):'')+'</form>');
+ function adjust(){const kind=value('kind'),fin=['income','expense','plan'].includes(kind);
+ $('#sumfields').hidden=!fin;$('#amount').required=$('#currency').required=fin;$('#amount').disabled=!fin;
+ $('#repeat').parentElement.hidden=fin&&kind!=='plan';$('#when').required=fin||!!value('repeat')||kind==='meeting';$('#hour').required=kind==='meeting';if(kind==='meeting'&&!$('#hour').value)$('#hour').title=L('Уточните время','حدد الوقت');
+ $('#hour').parentElement.hidden=fin&&kind!=='plan'
+ }
+ $('#kind').onchange=$('#repeat').onchange=adjust;adjust();
+ $('#record').onsubmit=async e=>{
+ e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
+ if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
+ if(['meeting','task'].includes(kind)){
+ createTask({title,due:date,hour,repeat,source:state.src,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ }
+ const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:value('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
+ const save=async()=>{try{await persist([...entries.filter(y=>y.id!==row.id),row]);pop.close();toast(L('Сохранено','تم الحفظ'))}catch{error(fail)}};
+ if(!secret)return unlock(()=>editor({...row,id:undefined}));await save()
+ }
+}
+function report(){
+ const now=todayKey(),start=advance(now,'day',-6),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)>=start&&dayKeyISO(t.closedAt)<=now);
+ modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join(''))+(secret?overview(entries.filter(x=>x.date>=start&&x.date<=now),true):btn('unlockReport',L('Включить финансы','إضافة المالية'))))
+}
+function settings(){
+ modal(L('Настройки','الإعدادات'),'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
+ '<p class="dim">'+L('Напоминания работают при открытом журнале. Финансы блокируются после 5 минут бездействия.','التذكيرات تعمل عند فتح الدفتر. تقفل المالية بعد ٥ دقائق من الخمول.')+'</p>'+
+ (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
+ '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
+}
+function reminders(){
+ if(state.gate||lsGet('notify')!=='yes')return;
+ const d=todayKey(),now=new Date(),hour=pad(now.getHours())+':'+pad(now.getMinutes());
+ for(const t of [...activeTasks(),...entries.filter(x=>x.kind==='plan')]){
+ const key='seen.'+t.id;if((t.due||t.date)!==d||(t.hour||'09:00')>hour||lsGet(key)===d)continue;
+ const msg=t.kind==='plan'?kinds.plan:t.title;
+ toast(msg);lsSet(key,d);try{if(Notification.permission==='granted')new Notification(msg)}catch{}
+ }
+}
+setInterval(reminders,30000);
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-x]');if(!b)return;
+ const v=b.dataset.v,act=b.dataset.x;
+ switch(act){
+ case 'close':pop.close();return;
+ case 'lang':flushAll();await Promise.all([...pend.values()].map(x=>x.chain));lsSet('lang',ar?'ru':'ar');location.reload();return;
+ case 'local':location.hash='local';location.reload();return;
+ case 'online':location.hash='';location.reload();return;
+ case 'settings':return settings();
+ case 'notify':{
+ const enable=lsGet('notify')!=='yes';lsSet('notify',enable?'yes':'no');
+ if(enable&&'Notification'in window)try{await Notification.requestPermission()}catch{}
+ pop.close();toast(enable?L('Напоминания в приложении включены','التذكيرات مفعلة'):L('Выключено','تم الإيقاف'));return}
+ case 'theme':{const dark=document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;lsSet('theme',document.documentElement.dataset.theme=dark?'light':'dark');return}
+ case 'reword':voice();$('#phrase').value=v;return;
+ case 'voice':return voice();
+ case 'listen':return listen();
+ case 'stop':return recognizer?.stop();
+ case 'translate':return translate();
+ case 'parse':preview();return;
+ case 'today':case 'all':focusView=act==='today';lsSet('focus',act);break;
+ case 'report':return report();
+ case 'unlockReport':return unlock(report);
+ case 'day':selected=v;break;
+ case 'now':selected=todayKey();break;
+ case 'month':selected=advance(selected.slice(0,8)+'01','month',+v);break;
+ case 'period':period=advance(period+'-01','month',+v).slice(0,7);break;
+ case 'section':section=v;break;
+ case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
+ case 'add':case 'plan':return unlock(()=>editor({kind:act==='add'?'expense':'plan',date:state.tab==='calendar'?selected:todayKey(),currency:'RUB',cat:'other'}));
+ case 'unlock':return unlock();
+ case 'lock':return lockVault();
+ case 'edit':return editor(entries.find(x=>x.id===v));
+ case 'delete':case 'paid':{
+ const x=entries.find(x=>x.id===v);if(!x||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','تسجيل المصروف اليوم؟')))return;
+ const next=entries.filter(y=>y!==x);if(act==='paid'){next.push({...x,kind:'expense',date:todayKey(),repeat:''});if(x.date&&x.repeat)next.push({...x,id:rid(),date:advance(x.date,x.repeat)})}
+ try{await persist(next);pop.close()}catch{error(fail)}return}
+ case 'import':case 'restore':return fileOpen(act==='restore');
+ case 'password':return passwordChange();
+ case 'backup':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([revision],{type:'application/json'}));a.download='journal-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+ }
+ renderMain()
+});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+applyScale();renderAll();initStore();
 })();
-</script>
-</body>
-</html>
+
+}
+</script></body></html>
