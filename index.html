@@ -469,6 +469,10 @@ dialog .cashUnit label{position:relative;margin:6px 0;cursor:pointer}
 .bookHeader.x{padding:9px 10px;gap:8px;margin:2px 0 8px}
 .bookHeader span{font-size:13px}
 .bookHeader svg{color:var(--accent)}
+html:lang(ar) :is(.row-body,.proj,.mini-row,.gate .err,.kcard,.kbody){text-align:start}
+html:lang(ar) .week>small{font-size:11px;letter-spacing:0;white-space:nowrap}
+html:lang(ar) .proj{box-shadow:inset -5px 0 0 var(--pc);padding-inline-start:18px}
+html:lang(ar) .brand h1{align-self:flex-start}
 </style></head>
 <body>
 <div class="app">
@@ -509,7 +513,7 @@ dialog .cashUnit label{position:relative;margin:6px 0;cursor:pointer}
 
 <dialog id="pop"></dialog><script>
 let useAR=false;try{useAR=localStorage.getItem("journal.lang")==="ar"}catch{}
-if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>bananasist</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من الدفتر\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n\n\n<dialog id=\"pop\"></dialog>";
+if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>bananasist</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من التطبيق\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n\n\n<dialog id=\"pop\"></dialog>";
 
 
 
@@ -537,12 +541,13 @@ document.documentElement.dataset.theme=lsGet('theme')==='light'?'light':'dark';
 const STATUSES = [
   {id:'new',    label:'لم تبدأ', group:'لم تبدأ'},
   {id:'doing',  label:'قيد التنفيذ',  group:'قيد التنفيذ'},
-  {id:'wait',   label:'بانتظار',       group:'بانتظار رد أو مواد'},
+  {id:'wait',   label:'قيد الانتظار',       group:'بانتظار رد أو مواد'},
   {id:'later',  label:'مؤجلة',  group:'مؤجلة'},
   {id:'done',   label:'مكتملة',    group:'مكتملة'},
   {id:'cancel', label:'ملغاة',  group:'ملغاة'}
 ];
 const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
+const statusName=(t,id=t.status)=>(t.meeting||t.kind==='project')?({new:'لم يبدأ',later:'مؤجل',done:'مكتمل',cancel:'ملغى'}[id]||ST[id].label):ST[id].label;
 const ACTIVE = ['doing','new','wait','later'];
 const CLOSED = ['done','cancel'];
 const COLORS = [
@@ -572,31 +577,37 @@ const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new D
 const daysBetween = (a, b) => { const A = parseKey(a), B = parseKey(b); return Math.round((Date.UTC(B.getFullYear(), B.getMonth(), B.getDate()) - Date.UTC(A.getFullYear(), A.getMonth(), A.getDate())) / 864e5); };
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const F = o => new Intl.DateTimeFormat(L('ru-RU','ar-EG-u-ca-gregory'),o);
+const F = o => new Intl.DateTimeFormat(L('ru-RU','ar-SY-u-ca-gregory-nu-arab'),o);
 const F_HEAD = F({weekday:'long', day:'numeric', month:'long'});
 const F_DAY = F({weekday:'short', day:'numeric', month:'long'});
 const F_DAY_Y = F({weekday:'short', day:'numeric', month:'long', year:'numeric'});
 const F_LONG = F({day:'numeric', month:'long', year:'numeric'});
 const F_SHORT = F({day:'numeric', month:'short'});
-const F_TIME = F({hour:'2-digit', minute:'2-digit'});
-const F_DT = F({day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
-function plural(n, forms){ const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return forms[2]; if (b > 1 && b < 5) return forms[1]; if (b === 1) return forms[0]; return forms[2]; }
+const F_TIME = F({hourCycle:'h23',hour:'2-digit', minute:'2-digit'});
+const F_DT = F({hourCycle:'h23',day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+const hourLabel=h=>esc(h).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const num=n=>Number(n).toLocaleString('ar-SY-u-nu-arab',{useGrouping:false});
+function overdueArabic(n){
+ if(n===1)return 'مدة التأخير: يوم واحد';
+ if(n===2)return 'مدة التأخير: يومان';
+ return 'مدة التأخير: '+num(n)+(n%100>=3&&n%100<=10?' أيام':n%100>=11?' يومًا':' يوم')
+}
 function lsGet(k){ try { return localStorage.getItem('journal.' + k); } catch(e){ return null; } }
 function lsSet(k, v){ try { localStorage.setItem('journal.' + k, v); } catch(e){} }
 function dayTitle(k){
   const diff = daysBetween(k, todayKey()); const d = parseKey(k);
   const base = (d.getFullYear() === new Date().getFullYear() ? F_DAY : F_DAY_Y).format(d);
-  if (diff === 0) return 'اليوم, ' + base;
-  if (diff === 1) return 'أمس, ' + base;
+  if (diff === 0) return  'اليوم، ' + base;
+  if (diff === 1) return  'أمس، ' + base;
   return cap(base);
 }
 function dueLabel(due){
   if (!due) return null;
   const diff = daysBetween(todayKey(), due);
-  if (diff < 0) return {text:'متأخرة منذ ' + (-diff) + ' ' + plural(-diff, ['يوم','أيام','أيام']), cls:'over'};
+  if (diff < 0) return {text:overdueArabic(-diff), cls:'over'};
   if (diff === 0) return {text:'الموعد اليوم', cls:'soon'};
   if (diff === 1) return {text:'الموعد غداً', cls:'soon'};
-  return {text:'حتى ' + F_SHORT.format(parseKey(due)), cls:''};
+  return {text: 'الموعد في ' + F_SHORT.format(parseKey(due)), cls:''};
 }
 function autogrow(el){ if (!el) return; el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
 
@@ -669,14 +680,14 @@ function fbStore(db, uid){
 }
 function authErrorText(e){
   const c = (e && e.code) || '';
-  if (c === 'auth/unauthorized-domain') return 'Этот адрес не разрешён для входа. В Firebase открой Authentication → Settings → Authorized domains и добавь ' + location.hostname + '.';
-  if (c === 'auth/operation-not-allowed') return 'Вход через Google не включён. В Firebase открой Authentication → Sign-in method и включи Google.';
+  if (c === 'auth/unauthorized-domain') return 'لم يُسمح بتسجيل الدخول من هذا النطاق. أضِف النطاق التالي إلى النطاقات المسموح بها في Firebase‏: ' + location.hostname + '.';
+  if (c === 'auth/operation-not-allowed') return 'تسجيل الدخول باستخدام Google غير مفعّل في Firebase.';
   if (c === 'auth/network-request-failed') return 'تعذر الاتصال بخدمات Google.';
-  if (c === 'auth/invalid-api-key' || c === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') return 'Неверный apiKey в настройках. Скопируй блок firebaseConfig из Firebase заново.';
+  if (c === 'auth/invalid-api-key' || c === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') return 'مفتاح واجهة البرمجة غير صالح. تحقّق من إعدادات Firebase.';
   return 'تعذر الدخول (' + (c || 'خطأ غير معروف') + '). حاول مرة أخرى.';
 }
 async function login(){
-  if (!fb.auth) return toast(L('Подождите загрузки Google','انتظر تحميل Google'));
+  if (!fb.auth) return toast(L('Подождите загрузки Google','انتظر حتى يكتمل تحميل خدمة تسجيل الدخول من Google'));
   const provider = new GoogleAuthProvider();
 
   state.gateError = ''; renderMain();
@@ -693,7 +704,7 @@ async function login(){
 async function initStore(){
  if(location.protocol==="file:"||location.hash==="#local")return localMode();
  state.gate="loading";renderAll();
- try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, setPersistence, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gate='login';state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
+ try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, setPersistence, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gate='login';state.gateError=L('Нет связи с Firebase','تعذّر الاتصال بخدمة Firebase');renderAll();return}
  
   if (!firebaseConfig.apiKey){ state.gate = 'config'; state.loaded = true; renderAll(); return; }
   let db;
@@ -704,7 +715,7 @@ async function initStore(){
     try{await fb.auth.authStateReady();if(!fb.auth.currentUser&&typeof indexedDB!=='undefined')await setPersistence(fb.auth,indexedDBLocalPersistence)}catch{}
     try { db = initializeFirestore(app, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
     catch(e){ db = initializeFirestore(app, {}); }
-  } catch(e){ state.gate = 'config'; state.gateError = 'Настройки Firebase не подходят: ' + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
+  } catch(e){ state.gate = 'config'; state.gateError = 'تعذّر تهيئة Firebase. ' + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
   getRedirectResult(fb.auth).catch(e => { state.gateError = authErrorText(e); renderMain(); });
   let unsub = null;
   onAuthStateChanged(fb.auth, user => {
@@ -726,7 +737,7 @@ async function initStore(){
     unsub = store.subscribe(onData, e => {
       state.loaded = true;
       const c = e && e.code;
-      showBanner('conn', c === 'permission-denied' ? 'База не пускает. Проверь правила Firestore (шаг 4 инструкции) и обнови страницу.' : 'Связь с базой прервалась. Обнови страницу.');
+      showBanner('conn', c === 'permission-denied' ? 'تعذّر الوصول إلى قاعدة البيانات. تحقّق من أذونات Firestore ثم أعد تحميل الصفحة.' : 'انقطع الاتصال بقاعدة البيانات. أعد تحميل الصفحة.');
       renderAll();
     });
   });
@@ -737,9 +748,9 @@ var pend = new Map();
 function pendOf(id){ let p = pend.get(id); if (!p){ p = {patch:{}, timer:null, chain:Promise.resolve()}; pend.set(id, p); } return p; }
 function writeError(e){
   const code = e && e.code;
-  if (code === 'permission-denied') toast('База не пускает: проверь правила Firestore (шаг 4 инструкции).');
-  else if (code === 'resource-exhausted') toast('Бесплатный лимит Firebase на сегоأيام исчерпан. Завтра всё заработает снова.');
-  else if (code === 'quota_exceeded') toast('Хранилище заполнено. Удали старые задачи из архива, чтобы записывать новые.');
+  if (code === 'permission-denied') toast('تعذّر حفظ التغييرات. تحقّق من أذونات Firestore.');
+  else if (code === 'resource-exhausted') toast('تم بلوغ حدّ الاستخدام المجاني في Firebase. حاول لاحقًا.');
+  else if (code === 'quota_exceeded') toast('مساحة التخزين ممتلئة. وفّر مساحة لحفظ مهام جديدة.');
   else if (code === 'revoked' || code === 'not_granted') toast('التخزين غير متاح. لم يتم حفظ التعديلات.');
   else toast('تعذر الحفظ. تحقق من الاتصال وأعد المحاولة.');
 }
@@ -815,8 +826,8 @@ function changeStatus(id, st){
 function toggleDone(id){
   const t = state.tasks.get(id); if (!t) return;
   const prev = snapshotOf(t);
-  if (CLOSED.includes(t.status)){ changeStatus(id, 'doing'); toast('أعيدت للعمل', 'تراجع', () => patchTask(id, prev, 0)); }
-  else { changeStatus(id, 'done'); toast('اكتملت المهمة ونقلت إلى الأرشيف', 'تراجع', () => patchTask(id, prev, 0)); }
+  if (CLOSED.includes(t.status)){ changeStatus(id, 'doing'); toast(t.meeting?'تمت إعادة فتح الاجتماع':'تمت إعادة فتح المهمة', 'تراجع', () => patchTask(id, prev, 0)); }
+  else { changeStatus(id, 'done'); toast(t.meeting?'اكتمل الاجتماع ونُقل إلى الأرشيف':'اكتملت المهمة ونُقلت إلى الأرشيف', 'تراجع', () => patchTask(id, prev, 0)); }
 }
 
 /* ---------- derived ---------- */
@@ -861,7 +872,7 @@ function renderHeader(){
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
 function intro(err){
- return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в bananasist','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
+ return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в bananasist','تسجيل الدخول إلى bananasist')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','إذا تابعت دون تسجيل الدخول، فستُحفظ بياناتك في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
  const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
@@ -879,20 +890,20 @@ function moveTo(k,draft=null){
 
 function topHTML(){
  if(['calendar','money'].includes(state.tab))return '';
-  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">تكليف جديد</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="أضف مهمة…"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form></div>';
+  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">مهمة جديدة</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="أضف مهمة…"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form></div>';
   if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">مشروع جديد</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="مشروع جديد، مثل معرض"><button class="btn-add" type="submit" aria-label="إنشاء مشروع">' + ICON.plus + '</button></form></div>';
   return '<div class="quick"><label class="sr" for="arch-q">بحث في الأرشيف</label><input id="arch-q" type="search" class="field-big" placeholder="بحث في الأرشيف" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
 function gateHTML(){
-  if(state.gate==='loading')return '<div class="gate" role="status">'+L('Проверяем вход…','جارٍ التحقق من الحساب…')+'</div>';
+  if(state.gate==='loading')return '<div class="gate" role="status">'+L('Проверяем вход…','جارٍ التحقق من تسجيل الدخول…')+'</div>';
   const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
-  if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
+  if (state.gate === 'config') return '<div class="gate"><h2>التطبيق غير متصل بقاعدة البيانات</h2><p>تحقّق من إعدادات الاتصال بقاعدة البيانات في Firebase.</p>' + err + '</div>';
   if (state.gate === 'login') return intro(err);
   return '<div class="gate"><p>جارٍ التحميل…</p>' + err + '</div>';
 }
 function renderMain(){
   const main = $('#main');
-  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = ['login','loading'].includes(state.gate)?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = ['login','loading'].includes(state.gate)?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح على هذا الجهاز'))+'</center>'; $('#tabs').hidden = true; return; }
   $('#tabs').hidden = false;
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
@@ -907,20 +918,20 @@ function emptyHTML(title, text){ return '<div class="empty"><b>' + esc(title) + 
 function rowHTML(t, opts){
   opts = opts || {};
   const closed = CLOSED.includes(t.status);
-  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+esc(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+esc(t.hour)+'</span>');if(t.repeat)meta.push("↻");
+  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+hourLabel(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+hourLabel(t.hour)+'</span>');if(t.repeat)meta.push("↻");
   if (opts.time && t.closedAt) meta.push('<span>' + F_TIME.format(new Date(t.closedAt)) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
-  if (t.checklist.length) meta.push('<span>بنود ' + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
+  if (t.checklist.length) meta.push('<span>البنود المكتملة: ' + num(t.checklist.filter(c => c.done).length) + ' من ' + num(t.checklist.length) + '</span>');
   const pr = t.projectId && state.tasks.get(t.projectId);
   const chip = pr && !opts.noProject ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + esc(pr.title || 'مشروع') + '</em>' : '';
   if (t.notes.trim()) meta.push('<span>توجد ملاحظات</span>');
   const cls = ['row']; if (t.urgent && !closed) cls.push('urgent'); if (t.status === 'done') cls.push('is-done'); if (t.status === 'cancel') cls.push('is-cancel');
   let pill = '';
-  if (opts.pill) pill = '<span class="pill st-' + t.status + '">' + ST[t.status].label + '</span>';
+  if (opts.pill) pill = '<span class="pill st-' + t.status + '">' + statusName(t) + '</span>';
   else if (t.kind === 'project') pill = '<span class="pill pc" style="' + pcStyle(projColor(t)) + '">مشروع</span>';
   return '<div class="' + cls.join(' ') + '">'
-    + '<button type="button" class="check" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'إعادة للعمل' : 'تحديد كمكتملة') + '">' + (t.status === 'cancel' ? ICON.x : ICON.check) + '</button>'
+    + '<button type="button" class="check" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'إعادة فتح' : t.meeting?'تحديد الاجتماع كمكتمل':'تحديد المهمة كمكتملة') + '">' + (t.status === 'cancel' ? ICON.x : ICON.check) + '</button>'
     + '<button type="button" class="row-body" data-act="open" data-id="' + t.id + '"><div class="row-title">' + (esc(t.title) || '<i>بدون عنوان</i>') + (t.example ? '<span class="ex">مثال</span>' : '') + '</div>'
     + (meta.length || chip ? '<div class="meta">' + chip + meta.join('') + '</div>' : '') + '</button>' + pill + '</div>';
 }
@@ -940,7 +951,7 @@ function tasksHTML(){
     if (state.filter !== 'all' && state.filter !== s) continue;
     const g = items.filter(t => t.status === s).sort(cmpActive);
     if (!g.length) continue; any = true;
-    h += '<section class="group"><h2><span class="dot" style="background:var(--' + s + ')"></span>' + ST[s].group + '<span class="gn">' + g.length + '</span></h2><div class="list">' + g.map(t => rowHTML(t)).join('') + '</div></section>';
+    h += '<section class="group"><h2><span class="dot" style="background:var(--' + s + ')"></span>' + ST[s].group + '<span class="gn">' + num(g.length) + '</span></h2><div class="list">' + g.map(t => rowHTML(t)).join('') + '</div></section>';
   }
   if (!any) h += emptyHTML('لا توجد مهام', 'لا توجد مهام بهذه الحالة.');
   return h;
@@ -948,12 +959,12 @@ function tasksHTML(){
 function projCard(p){
   const s = projStats(p); const pct = s.total ? Math.round(s.done / s.total * 100) : 0;
   const closed = CLOSED.includes(p.status);
-  const meta = ['<span>' + (s.total ? s.done + ' из ' + s.total + ' مكتملة' : 'لا توجد بنود') + '</span>'];
+  const meta = ['<span>' + (s.total ? 'تم إنجاز ' + num(s.done) + ' من ' + num(s.total) : 'لا توجد بنود') + '</span>'];
   if (p.source.trim()) meta.push('<span>' + esc(p.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(p.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
   const nextItems = closed ? [] : p.checklist.filter(c => !c.done && c.text.trim()).slice(0, 3);
   return '<button type="button" class="proj' + (closed ? ' closed' : '') + '" style="' + pcStyle(projColor(p)) + '" data-act="open" data-id="' + p.id + '">'
-    + '<div class="proj-top"><span class="proj-title"><i class="pdot"></i>' + (esc(p.title) || 'بدون عنوان') + (p.example ? '<span class="ex">مثال</span>' : '') + '</span><span class="pill st-' + p.status + '">' + ST[p.status].label + '</span></div>'
+    + '<div class="proj-top"><span class="proj-title"><i class="pdot"></i>' + (esc(p.title) || 'بدون عنوان') + (p.example ? '<span class="ex">مثال</span>' : '') + '</span><span class="pill st-' + p.status + '">' + statusName(p) + '</span></div>'
     + '<div class="meta">' + meta.join('') + '</div>'
     + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>'
     + (nextItems.length ? '<ul class="next">' + nextItems.map(c => '<li>' + esc(c.text) + '</li>').join('') + '</ul>' : '')
@@ -965,8 +976,8 @@ function projectsHTML(){
   const act = ps.filter(p => !CLOSED.includes(p.status)).sort((a, b) => a.createdAt > b.createdAt ? -1 : 1);
   const closed = ps.filter(p => CLOSED.includes(p.status)).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
   let h = examplesNote();
-  if (act.length) h += '<section class="group"><h2>نشطة<span class="gn">' + act.length + '</span></h2><div class="proj-list">' + act.map(projCard).join('') + '</div></section>';
-  if (closed.length) h += '<section class="group"><h2>مكتملة<span class="gn">' + closed.length + '</span></h2><div class="proj-list">' + closed.map(projCard).join('') + '</div></section>';
+  if (act.length) h += '<section class="group"><h2>المشاريع النشطة<span class="gn">' + num(act.length) + '</span></h2><div class="proj-list">' + act.map(projCard).join('') + '</div></section>';
+  if (closed.length) h += '<section class="group"><h2>المشاريع المغلقة<span class="gn">' + num(closed.length) + '</span></h2><div class="proj-list">' + closed.map(projCard).join('') + '</div></section>';
   return h;
 }
 function toolsHTML(){
@@ -994,23 +1005,23 @@ function runImport(){
   const d = $('#imp'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true');
   $('#imp-text').value = ''; msg.textContent = '';
   renderAll();
-  toast('المهام المنقولة: ' + added + (skipped ? ', موجودة: ' + skipped : ''));
+  toast('المهام المستوردة: ' + added + (skipped ? ', موجودة: ' + skipped : ''));
 }
 function cardHTML(t, mode){
   const closed = CLOSED.includes(t.status), cancel = t.status === 'cancel';
   const pr = t.kind === 'project' ? t : (t.projectId && state.tasks.get(t.projectId));
-  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+esc(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+esc(t.hour)+'</span>');if(t.repeat)meta.push("↻");
+  const meta = []; if(t.meeting)meta.push('<span class="meetingTag">'+L('Встреча','اجتماع')+(t.hour?' · '+hourLabel(t.hour):'')+'</span>');else if(t.hour)meta.push('<span>'+hourLabel(t.hour)+'</span>');if(t.repeat)meta.push("↻");
   if (closed && t.closedAt) meta.push('<span>' + (mode === 'arch' || dayKeyISO(t.closedAt) === todayKey() ? F_TIME.format(new Date(t.closedAt)) : F_SHORT.format(new Date(t.closedAt))) + '</span>');
   if (t.source.trim()) meta.push('<span>' + esc(t.source.trim()) + '</span>');
   if (!closed){ const d = dueLabel(t.due); if (d) meta.push('<span class="' + d.cls + '">' + d.text + '</span>'); }
-  if (t.urgent && !closed) meta.push('<span class="over">عاجلة</span>');
-  if (t.checklist.length) meta.push('<span>بنود ' + t.checklist.filter(c => c.done).length + '/' + t.checklist.length + '</span>');
+  if (t.urgent && !closed) meta.push('<span class="over">'+(t.meeting||t.kind==='project'?'عاجل':'عاجلة')+'</span>');
+  if (t.checklist.length) meta.push('<span>البنود المكتملة: ' + num(t.checklist.filter(c => c.done).length) + ' من ' + num(t.checklist.length) + '</span>');
   if (mode === 'board' && !closed && t.notes.trim()) meta.push('<span>توجد ملاحظات</span>');
-  if (cancel) meta.push('<span>ملغاة</span>');
+  if (cancel) meta.push('<span>'+statusName(t)+'</span>');
   const chip = t.kind === 'project' ? '<em class="ptag" style="' + pcStyle(projColor(t)) + '"><i class="pdot"></i>مشروع</em>'
     : (pr ? '<em class="ptag" style="' + pcStyle(projColor(pr)) + '"><i class="pdot"></i>' + esc(pr.title || 'مشروع') + '</em>' : '');
   return '<div class="kcard' + (cancel ? ' is-cancel' : '') + (pr ? ' has-pc' : '') + '"' + (pr ? ' style="' + pcStyle(projColor(pr)) + '"' : '') + (mode === 'board' ? ' draggable="true"' : '') + ' data-id="' + t.id + '">'
-    + '<button type="button" class="kmark' + (closed ? ' on' : '') + '" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'إعادة للعمل' : 'تحديد كمكتملة') + '">' + (cancel ? ICON.x : ICON.check) + '</button>'
+    + '<button type="button" class="kmark' + (closed ? ' on' : '') + '" data-act="toggle" data-id="' + t.id + '" aria-label="' + (closed ? 'إعادة فتح' : t.meeting?'تحديد الاجتماع كمكتمل':'تحديد المهمة كمكتملة') + '">' + (cancel ? ICON.x : ICON.check) + '</button>'
     + '<button type="button" class="kbody" data-act="open" data-id="' + t.id + '"><span class="ktitle">' + (esc(t.title) || 'بدون عنوان') + '</span>'
     + (meta.length || chip ? '<span class="meta">' + chip + meta.join('') + '</span>' : '') + '</button></div>';
 }
@@ -1026,14 +1037,14 @@ function taskBoardHTML(tasks=all().filter(t=>t.kind==='task')){
       g = g.filter(t => t.closedAt && daysBetween(dayKeyISO(t.closedAt), tk) < 7).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
       if (g.length > 15){ more = g.length - 15; g = g.slice(0, 15); }
     } else g.sort(cmpActive);
-    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>خلال ٧ أيام</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + (g.length + more) + '</span></header>'
-      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || (s==='new'&&slice==='all'?btn(kindFilter==='meet'?'newmeeting':'newtask',kindFilter==='meet'?L('+ Встреча','+ اجتماع'):L('+ Задача','+ مهمة')): '<p class="kempty">فارغ</p>')) + '</div>'
-      + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">كل الأرشيف →</button>' : '') + '</section>';
+    h += '<section class="kcol" data-st="' + s + '"><header class="khead"><div><b><i class="kdot" style="background:var(--' + s + ')"></i>' + ST[s].label + '</b>' + (isClosed ? '<span>خلال آخر ٧ أيام</span>' : '') + '</div><span class="kcount" style="background:var(--' + s + '-soft);color:var(--' + s + ')">' + num(g.length + more) + '</span></header>'
+      + '<div class="kcards">' + (g.map(t => cardHTML(t, 'board')).join('') || (s==='new'&&slice==='all'?btn(kindFilter==='meet'?'newmeeting':'newtask',kindFilter==='meet'?L('+ Встреча','+ اجتماع'):L('+ Задача','+ مهمة')): '<p class="kempty">لا توجد عناصر</p>')) + '</div>'
+      + (isClosed ? '<button type="button" class="copy kcopy" data-act="tab" data-tab="archive">عرض الأرشيف بالكامل ←</button>' : '') + '</section>';
   });
-  return h + '</div><p class="hint khint">اسحب البطاقات بين الأعمدة أو اضغط على البطاقة واختر الحالة.</p>';
+  return h + '</div><p class="hint khint">على الكمبيوتر، اسحب البطاقات بين الأعمدة. على الهاتف، اضغط على البطاقة واختر الحالة.</p>';
 }
 function viewbar(act, cur){
-  return '<div class="seg" role="group" aria-label="العرض"><button type="button" class="chip" data-act="' + act + '" data-v="list" aria-pressed="' + (cur === 'list') + '">قائمة</button><button type="button" class="chip" data-act="' + act + '" data-v="board" aria-pressed="' + (cur === 'board') + '">لوحة</button></div>';
+  return '<div class="seg" role="group" aria-label="العرض"><button type="button" class="chip" data-act="' + act + '" data-v="list" aria-pressed="' + (cur === 'list') + '">قائمة</button><button type="button" class="chip" data-act="' + act + '" data-v="board" aria-pressed="' + (cur === 'board') + '">لوحة كانبان</button></div>';
 }
 function viewHTML(){
   const opts = [[0.8, 'صغير'], [0.875, 'متوسط'], [1, 'كبير']];
@@ -1060,7 +1071,7 @@ function boardHTML(keys, byDay){
     const nDone = g.filter(t => t.status === 'done').length;
     const diff = daysBetween(k, todayKey()); const d = parseKey(k);
     const big = diff === 0 ? 'اليوم' : diff === 1 ? 'أمس' : cap(F({weekday:'long'}).format(d));
-    h += '<section class="kcol' + (diff === 0 ? ' today' : '') + '"><header class="khead"><div><b>' + big + '</b><span>' + F_LONG.format(d) + '</span></div><span class="kbadges"><span class="kcount">' + nDone + '</span>' + (g.length - nDone ? '<span class="kcount kc-cancel" title="ملغاة">' + (g.length - nDone) + '</span>' : '') + '</span></header>'
+    h += '<section class="kcol' + (diff === 0 ? ' today' : '') + '"><header class="khead"><div><b>' + big + '</b><span>' + F_LONG.format(d) + '</span></div><span class="kbadges"><span class="kcount">' + num(nDone) + '</span>' + (g.length - nDone ? '<span class="kcount kc-cancel" title="ملغاة">' + (g.length - nDone) + '</span>' : '') + '</span></header>'
       + '<div class="kcards">' + g.map(t => cardHTML(t, 'arch')).join('') + '</div>'
       + '<button type="button" class="copy kcopy" data-act="copy-day" data-day="' + k + '">نسخ التقرير</button>' + '</section>';
   });
@@ -1078,8 +1089,8 @@ function archiveListHTML(){
   const w = doneAll.filter(t => daysBetween(dayKeyISO(t.closedAt), tk) < 7).length;
   const m = doneAll.filter(t => daysBetween(dayKeyISO(t.closedAt), tk) < 30).length;
   const cw = closedAll.filter(t => t.status === 'cancel' && daysBetween(dayKeyISO(t.closedAt), tk) < 7).length;
-  let h = '<div class="arch-top"><p class="summary">المنجز في ٧ أيام: <b>' + w + '</b>' + (cw ? ', ملغاة: <b>' + cw + '</b>' : '') + ' · خلال ٣٠ يوماً: <b>' + m + '</b></p>' + viewbar('arch-view', state.archView) + '</div>';
-  if (!items.length) return h + emptyHTML(q ? 'لا نتائج' : 'الأرشيف فارغ', q ? 'جرب كلمة أخرى.' : 'ستظهر المهام المكتملة هنا حسب اليوم.');
+  let h = '<div class="arch-top"><p class="summary">المهام المكتملة خلال آخر ٧ أيام: <b>' + num(w) + '</b>' + (cw ? '، الملغاة: <b>' + num(cw) + '</b>' : '') + ' · خلال ٣٠ يوماً: <b>' + num(m) + '</b></p>' + viewbar('arch-view', state.archView) + '</div>';
+  if (!items.length) return h + emptyHTML(q ? 'لا توجد نتائج' : 'الأرشيف فارغ', q ? 'جرب كلمة أخرى.' : 'ستظهر المهام المكتملة هنا حسب اليوم.');
   const byDay = new Map();
   items.forEach(t => { const k = dayKeyISO(t.closedAt); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(t); });
   const keys = Array.from(byDay.keys()).sort().reverse();
@@ -1087,22 +1098,22 @@ function archiveListHTML(){
   keys.slice(0, state.archiveDays).forEach(k => {
     const g = byDay.get(k).sort((a, b) => a.closedAt > b.closedAt ? -1 : 1);
     const nDone = g.filter(t => t.status === 'done').length;
-    h += '<section class="group"><h2><span>' + dayTitle(k) + '</span><span class="gn">' + nDone + '</span><span class="grow"></span>' + (nDone ? '<button type="button" class="copy" data-act="copy-day" data-day="' + k + '">نسخ التقرير</button>' : '') + '</h2><div class="list">' + g.map(t => rowHTML(t, {time: true, pill: t.status === 'cancel'})).join('') + '</div></section>';
+    h += '<section class="group"><h2><span>' + dayTitle(k) + '</span><span class="gn">' + num(nDone) + '</span><span class="grow"></span>' + (nDone ? '<button type="button" class="copy" data-act="copy-day" data-day="' + k + '">نسخ التقرير</button>' : '') + '</h2><div class="list">' + g.map(t => rowHTML(t, {time: true, pill: t.status === 'cancel'})).join('') + '</div></section>';
   });
   if (keys.length > state.archiveDays) h += '<button type="button" class="more" data-act="more-archive">عرض الأيام السابقة</button>';
   return h;
 }
 
 /* ---------- sheet ---------- */
-function histText(h){
+function histText(h,t){
   const v = h.v ? esc(h.v) : '';
-  if (h.s === 'created') return 'سُجلت';
-  if (h.s !== 'edit') return 'الحالة: <b>' + (ST[h.s] ? ST[h.s].label : esc(h.s)) + '</b>';
+  if (h.s === 'created') return 'تم الإنشاء';
+  if (h.s !== 'edit') return 'الحالة: <b>' + (ST[h.s] ? statusName(t,h.s) : esc(h.s)) + '</b>';
   switch (h.f){
     case 'title': return 'العنوان: «' + v + '»';
-    case 'source': return v ? 'من: ' + v : 'إزالة المرسل';
+    case 'source': return v ? 'الجهة المكلِّفة: ' + v : 'إزالة الجهة المكلِّفة';
     case 'due': return h.v ? 'الموعد: ' + F_SHORT.format(parseKey(h.v)) : 'إزالة الموعد';
-    case 'urgent': return h.v ? 'تحديد كعاجلة' : 'إزالة علامة عاجل';
+    case 'urgent': return h.v ? 'تحديد الأولوية كعاجلة' : 'إلغاء الأولوية العاجلة';
     case 'project': return v ? 'مشروع: ' + v : 'إزالة من المشروع';
     case 'notes': return 'تعديل الملاحظات';
     case 'cl-add': return 'إضافة بند: ' + v;
@@ -1117,14 +1128,14 @@ function histText(h){
 }
 function historyHTML(t){
   const items = t.history.slice().sort((a, b) => a.at < b.at ? 1 : -1);
-  if (!items.length) return '<p class="hint">سُجلت ' + F_DT.format(new Date(t.createdAt)) + '</p>';
+  if (!items.length) return '<p class="hint">تاريخ الإنشاء: ' + F_DT.format(new Date(t.createdAt)) + '</p>';
   const last = items[0].at;
-  let h = '<p class="hint">سُجلت ' + F_DT.format(new Date(t.createdAt)) + ' · آخر تعديل ' + F_DT.format(new Date(last)) + '</p>';
+  let h = '<p class="hint">تاريخ الإنشاء: ' + F_DT.format(new Date(t.createdAt)) + ' · آخر تعديل ' + F_DT.format(new Date(last)) + '</p>';
   let day = '';
   items.forEach(it => {
     const k = dayKeyISO(it.at);
     if (k !== day){ if (day) h += '</ul>'; day = k; h += '<div class="hday">' + dayTitle(k) + '</div><ul class="history">'; }
-    h += '<li><time>' + F_TIME.format(new Date(it.at)) + '</time><span>' + histText(it) + '</span></li>';
+    h += '<li><time>' + F_TIME.format(new Date(it.at)) + '</time><span>' + histText(it,t) + '</span></li>';
   });
   return h + '</ul>';
 }
@@ -1152,17 +1163,17 @@ function renderSheet(force){
   lastSheetSig = sig;
   const pcol = isProj ? projColor(t) : parent ? projColor(parent) : '';
   let h = '<div class="sheet-head">'
-    + (parent ? '<button type="button" class="back" data-act="open" data-id="' + parent.id + '">←<i class="pdot"></i>' + esc(parent.title || 'مشروع') + '</button><span class="grow"></span>' : '<span class="kind grow">' + (isProj ? '<i class="pdot"></i>مشروع' : 'مهمة') + ' · سُجلت ' + F_SHORT.format(new Date(t.createdAt)) + '</span>')
+    + (parent ? '<button type="button" class="back" data-act="open" data-id="' + parent.id + '">→<i class="pdot"></i>' + esc(parent.title || 'مشروع') + '</button><span class="grow"></span>' : '<span class="kind grow">' + (isProj ? '<i class="pdot"></i>مشروع' : t.meeting?'اجتماع':'مهمة') + ' · تاريخ الإنشاء: ' + F_SHORT.format(new Date(t.createdAt)) + '</span>')
     + '<button type="button" class="icon-btn" data-act="close" aria-label="إغلاق">' + ICON.close + '</button></div>'
     + '<div class="sheet-body">'
     + '<label class="sr" for="f-title">العنوان</label><textarea id="f-title" class="title-input" rows="1" placeholder="العنوان">' + esc(t.title) + '</textarea>'
     + (isProj ? '<div><span class="fl">لون المشروع</span><div class="swatches" role="group" aria-label="لون المشروع">' + COLORS.map(c => '<button type="button" class="swatch" data-act="pcolor" data-color="' + c.id + '" style="' + pcStyle(c.id) + '" aria-pressed="' + (pcol === c.id) + '" aria-label="' + c.name + '">' + ICON.check + '</button>').join('') + '</div></div>' : '')
-    + '<div><span class="fl">الحالة</span><div class="status-picker" role="group" aria-label="الحالة">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + s.label + '</button>').join('') + '</div></div>'
+    + '<div><span class="fl">الحالة</span><div class="status-picker" role="group" aria-label="الحالة">' + STATUSES.map(s => '<button type="button" class="st-' + s.id + '" data-act="status" data-st="' + s.id + '" aria-pressed="' + (t.status === s.id) + '">' + statusName(t,s.id) + '</button>').join('') + '</div></div>'
     + '<div><label class="fl" for="f-due">الموعد</label><input id="f-due" type="date" class="inp" value="' + esc(t.due) + '"></div>'
     + (isProj?'':schedule(t))
     + '<div class="inline">'
     + (!isProj ? '<div><label class="fl" for="f-proj">مشروع</label><select id="f-proj" class="inp"><option value="">بدون مشروع</option>' + projects.map(p => '<option value="' + p.id + '"' + (p.id === t.projectId ? ' selected' : '') + '>' + esc(p.title || 'بدون عنوان') + '</option>').join('') + '</select></div>' : '<div></div>')
-    + '<button type="button" class="urgent-btn" data-act="urgent" aria-pressed="' + t.urgent + '">عاجلة</button></div>'
+    + '<button type="button" class="urgent-btn" data-act="urgent" aria-pressed="' + t.urgent + '">'+(isProj||t.meeting?'عاجل':'عاجلة')+'</button></div>'
     + '<div><label class="fl" for="f-notes">ملاحظات</label><textarea id="f-notes" class="inp" placeholder="التفاصيل والاتفاقات وجهات الاتصال">' + esc(t.notes) + '</textarea></div>'
     + '<div><span class="fl">' + (isProj ? 'مكونات المشروع' : 'بنود') + ' <span class="n">' + (t.checklist.length ? clDone + '/' + t.checklist.length : '') + '</span></span><div class="cl">'
     + t.checklist.map(c => '<div class="cl-item' + (c.done ? ' done' : '') + '"><input type="checkbox" id="cl-' + esc(c.id) + '" data-cl-check="' + esc(c.id) + '"' + (c.done ? ' checked' : '') + ' aria-label="تم الإنجاز"><input type="text" data-cl-text="' + esc(c.id) + '" value="' + esc(c.text) + '" aria-label="نص البند"><button type="button" class="icon-btn" data-act="cl-del" data-cl="' + esc(c.id) + '" aria-label="حذف البند">' + ICON.x + '</button></div>').join('')
@@ -1170,15 +1181,15 @@ function renderSheet(force){
   if (isProj){
     const s = projStats(t);
     const linked = s.linked.slice().sort((a, b) => (CLOSED.includes(a.status) - CLOSED.includes(b.status)) || (a.createdAt > b.createdAt ? 1 : -1));
-    h += '<div><span class="fl">مهام المشروع <span class="n">' + (linked.length ? linked.filter(x => x.status === 'done').length + '/' + linked.length : '') + '</span></span>'
-      + (linked.length ? '<div class="mini">' + linked.map(x => '<button type="button" class="mini-row" data-act="open" data-id="' + x.id + '"><span class="pill st-' + x.status + '">' + ST[x.status].label + '</span><span>' + esc(x.title || 'بدون عنوان') + '</span></button>').join('') + '</div>' : '<p class="hint">أضف مهمة مستقلة لكل جزء له موعد وحالة.</p>')
-      + '<form class="cl-add" data-form="ptask" autocomplete="off"><label class="sr" for="f-ptask">مهمة مشروع جديدة</label><input id="f-ptask" class="inp" enterkeyhint="done" placeholder="مهمة مشروع جديدة"><button class="btn-small" type="submit">إضافة</button></form></div>';
+    h += '<div><span class="fl">مهام المشروع <span class="n">' + (linked.length ? num(linked.filter(x => x.status === 'done').length) + ' من ' + num(linked.length) : '') + '</span></span>'
+      + (linked.length ? '<div class="mini">' + linked.map(x => '<button type="button" class="mini-row" data-act="open" data-id="' + x.id + '"><span class="pill st-' + x.status + '">' + statusName(x) + '</span><span>' + esc(x.title || 'بدون عنوان') + '</span></button>').join('') + '</div>' : '<p class="hint">أضف مهمة مستقلة لكل جزء من المشروع له موعد وحالة خاصّان به.</p>')
+      + '<form class="cl-add" data-form="ptask" autocomplete="off"><label class="sr" for="f-ptask">مهمة جديدة للمشروع</label><input id="f-ptask" class="inp" enterkeyhint="done" placeholder="مهمة جديدة للمشروع"><button class="btn-small" type="submit">إضافة</button></form></div>';
   }
   h += '<div><span class="fl">سجل التعديلات</span><div id="hist">' + historyHTML(t) + '</div></div>'
-    + '<button type="button" class="danger-btn' + (state.confirmDel ? ' armed' : '') + '" data-act="delete">' + (state.confirmDel ? 'اضغط مرة أخرى للحذف' : 'حذف ' + (isProj ? 'مشروع' : 'المهمة')) + '</button>'
+    + '<button type="button" class="danger-btn' + (state.confirmDel ? ' armed' : '') + '" data-act="delete">' + (state.confirmDel ? 'اضغط مرة أخرى للحذف' : 'حذف ' + (isProj ? 'المشروع' : t.meeting?'الاجتماع':'المهمة')) + '</button>'
     + '</div>';
   sheet.innerHTML = h;
-  sheet.setAttribute('aria-label', isProj ? 'مشروع' : 'مهمة');
+  sheet.setAttribute('aria-label', isProj ? 'مشروع' : t.meeting?'اجتماع':'مهمة');
   sheet.classList.toggle('has-pc', !!pcol);
   sheet.style.cssText = pcol ? pcStyle(pcol) : '';
   autogrow($('#f-title')); autogrow($('#f-notes'));
@@ -1219,15 +1230,15 @@ function showText(text){
 async function exportAll(){
   const tasks = all().filter(t => !t.example);
   const text = JSON.stringify({app: 'zhurnal-zadach', v: 1, exportedAt: nowISO(), tasks: tasks});
-  try { await navigator.clipboard.writeText(text); toast('المهام المنسوخة: ' + tasks.length); }
+  try { await navigator.clipboard.writeText(text); toast('المهام المنسوخة: ' + num(tasks.length)); }
   catch(e){ showText(text); }
 }
 async function copyDay(k){
   const day = all().filter(t => CLOSED.includes(t.status) && t.closedAt && dayKeyISO(t.closedAt) === k).sort((a, b) => a.closedAt > b.closedAt ? 1 : -1);
   const line = (t, i) => (i + 1) + '. ' + t.title.trim() + (t.source.trim() ? ' (' + t.source.trim() + ')' : '');
   const done = day.filter(t => t.status === 'done'), canc = day.filter(t => t.status === 'cancel');
-  let text = F_LONG.format(parseKey(k)) + ', مكتملة ' + done.length + ':\n' + done.map(line).join('\n');
-  if (canc.length) text += '\n\nملغاة ' + canc.length + ':\n' + canc.map(line).join('\n');
+  let text = F_LONG.format(parseKey(k)) + '، المهام المكتملة ' + num(done.length) + ':\n' + done.map(line).join('\n');
+  if (canc.length) text += '\n\nالمهام الملغاة ' + num(canc.length) + ':\n' + canc.map(line).join('\n');
   try { await navigator.clipboard.writeText(text); toast('تم نسخ تقرير اليوم'); }
   catch(e){ showText(text); }
 }
@@ -1258,7 +1269,7 @@ document.addEventListener('click', e => {
       else {
         const tid = cur.id, isProj = cur.kind === 'project';
         if (isProj) all().filter(t => t.projectId === tid).forEach(t => patchTask(t.id, {projectId: ''}, 0));
-        closeSheet(true); deleteTask(tid); renderAll(); toast(isProj ? 'تم حذف المشروع' : 'تم حذف المهمة');
+        closeSheet(true); deleteTask(tid); renderAll(); toast(isProj ? 'تم حذف المشروع' : cur.meeting?'تم حذف الاجتماع':'تم حذف المهمة');
       }
       break;
     case 'copy-day': copyDay(b.dataset.day); break;
@@ -1336,7 +1347,7 @@ document.addEventListener('drop', e => {
   const col = e.target.closest && e.target.closest('.kcol[data-st]'); if (!col) return; e.preventDefault(); col.classList.remove('drop');
   const id = e.dataTransfer.getData('text/plain'); const t = state.tasks.get(id); const st = col.dataset.st;
   if (!t || t.status === st) return;
-  const prev = snapshotOf(t); changeStatus(id, st); toast('الحالة: ' + ST[st].label, 'تراجع', () => patchTask(id, prev, 0));
+  const prev = snapshotOf(t); changeStatus(id, st); toast('الحالة: ' + statusName(t,st), 'تراجع', () => patchTask(id, prev, 0));
 });
 
 const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
@@ -1354,7 +1365,7 @@ const freq={'':L('Один раз','مرة واحدة'),day:L('Ежедневн�
 const schedule=t=>select(L('Тип записи','نوع السجل'),'f-kind',{task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع')},t.meeting?'meeting':'task')+grid(field(L('Время','الوقت'),'f-hour',t.hour,'time'),select(L('Повтор после выполнения','تكرار بعد الإنجاز'),'f-repeat',freq,t.repeat));
 function advance(k,r,n=1){let d=parseKey(k),day=d.getDate();if(r==='month'){d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(day+n*(r==='week'?7:1));return keyOf(d)}
 function localMode(){
- try{if(typeof initialVault!=='undefined'&&!hasVault())localStorage.setItem(vaultKey(),JSON.stringify(initialVault));localStorage.setItem('journal.check','1')}catch{state.gate='storage';$('#main').textContent=L('Разрешите локальное хранилище и откройте журнал в браузере.','اسمح بالتخزين المحلي وافتح الدفتر في المتصفح.');return}
+ try{if(typeof initialVault!=='undefined'&&!hasVault())localStorage.setItem(vaultKey(),JSON.stringify(initialVault));localStorage.setItem('journal.check','1')}catch{state.gate='storage';$('#main').textContent=L('Разрешите локальное хранилище и откройте журнал в браузере.','اسمح بالتخزين المحلي وافتح bananasist في المتصفح.');return}
  const load=()=>new Map(JSON.parse(localStorage.getItem('j.tasks')||'[]'));
  function save(id,x,patch){const map=load();if(!x)map.delete(id);else map.set(id,{...patch&&map.get(id),...x,id});localStorage.setItem('j.tasks',JSON.stringify([...map]))}
  resolveStore({set:save,update:(i,x)=>save(i,x,true),remove:i=>save(i)});
@@ -1378,10 +1389,10 @@ function daySummary(){
 function overviewDay(){
  const {a,done,due,late,d}=daySummary(),time=Fclock();
  const next=a.filter(t=>t.meeting&&t.due&&(t.due>d||t.due===d&&(!t.hour||t.hour>=time))).sort((x,y)=>(x.due+(x.hour||'99')).localeCompare(y.due+(y.hour||'99')))[0];
- const metric=(k,n,label)=>'<button data-x="slice" data-v="'+k+'" aria-pressed="'+(slice===k)+'"><b>'+n+'</b>'+label+'</button>';
+ const metric=(k,n,label)=>'<button data-x="slice" data-v="'+k+'" aria-pressed="'+(slice===k)+'"><b>'+num(n)+'</b>'+label+'</button>';
  return '<div class="daily"><div class="dailyHead"><div><small>'+cap(F_HEAD.format(new Date()))+'</small><h2>'+L('Мой день','يومي')+'</h2></div>'+btn('newmeeting',glyph('M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15h6m-3-3v6')+L('Встреча','اجتماع'))+'</div>'+
- '<div class="figures">'+metric('due',due.length,L('На сегодня','لليوم'))+metric('late',late.length,L('Просрочено','متأخرة'))+metric('done',done.length,L('Выполнено','مكتملة'))+'</div></div>'+
- (next?'<button class="nextMeeting" data-act="open" data-id="'+esc(next.id)+'">'+glyph('M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+'<span><small>'+L('Ближайшая встреча','الاجتماع القادم')+' · '+(next.due===d?L('Сегодня','اليوم'):F_SHORT.format(parseKey(next.due)))+' '+esc(next.hour)+'</small><b dir="auto">'+esc(next.title)+'</b></span></button>':'')
+ '<div class="figures">'+metric('due',due.length,L('На сегодня','اليوم'))+metric('late',late.length,L('Просрочено','متأخرة'))+metric('done',done.length,L('Выполнено','مكتملة'))+'</div></div>'+
+ (next?'<button class="nextMeeting" data-act="open" data-id="'+esc(next.id)+'">'+glyph('M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+'<span><small>'+L('Ближайшая встреча','الاجتماع القادم')+' · '+(next.due===d?L('Сегодня','اليوم'):F_SHORT.format(parseKey(next.due)))+' '+hourLabel(next.hour)+'</small><b dir="auto">'+esc(next.title)+'</b></span></button>':'')
 }
 function Fclock(){const t=new Date();return pad(t.getHours())+':'+pad(t.getMinutes())}
 function home(){
@@ -1390,8 +1401,8 @@ function home(){
  const group={due,done,late}[slice];
  const tasks=(group||all().filter(t=>t.kind==='task')).filter(kindMatch);
  const pick=(k,label)=>btn('kindFilter',label,kindFilter===k?'on':'',k);
- let h='<div class="boardTools"><div>'+pick('all',L('Все','الكل'))+pick('task',L('Задачи','المهام'))+pick('meet',L('Встречи','اجتماعات'))+'</div>'+btn('switchView','<span class="sr">'+(state.taskView==='board'?L('Список','قائمة'):L('Канбан','لوحة'))+'</span>'+(state.taskView==='board'?ICON.tasks:glyph('M3 4h7v16H3zM14 4h7v16h-7z')))+'</div>';
- if(group)h+=btn('slice',({due:L('На сегодня','لليوم'),done:L('Выполнено сегодня','أُنجزت اليوم'),late:L('Просрочено','متأخرة')})[slice]+' ×','on','all');
+ let h='<div class="boardTools"><div>'+pick('all',L('Все','الكل'))+pick('task',L('Задачи','المهام'))+pick('meet',L('Встречи','الاجتماعات'))+'</div>'+btn('switchView','<span class="sr">'+(state.taskView==='board'?L('Список','قائمة'):L('Канбан','لوحة كانبان'))+'</span>'+(state.taskView==='board'?ICON.tasks:glyph('M3 4h7v16H3zM14 4h7v16h-7z')))+'</div>';
+ if(group)h+=btn('slice',({due:L('На сегодня','اليوم'),done:L('Выполнено сегодня','المكتملة اليوم'),late:L('Просрочено','متأخرة')})[slice]+' ×','on','all');
  if(state.taskView==='list')return h+(group?(tasks.length?'<div class="list">'+rows(tasks)+'</div>':box(L('Нет записей','لا توجد سجلات'))):tasksHTML());
  return h+taskBoardHTML(tasks)
 }
@@ -1402,33 +1413,33 @@ function calendar(){
  h+='<span></span>'.repeat((d.getDay()+6)%7);
  const a=activeTasks();
  while(keyOf(d).slice(0,7)===start.slice(0,7)){const k=keyOf(d),n=a.filter(x=>x.due===k&&!x.meeting).length,m=a.filter(x=>x.due===k&&x.meeting).length;
- h+=btn('day',(k===todayKey()?'<b class="green">'+d.getDate()+'</b>':d.getDate())+'<small>'+(n||'')+(m?' <em>◆'+m+'</em>':'')+'</small>',selected===k?'on':'',k);d.setDate(d.getDate()+1)}
+ h+=btn('day',(k===todayKey()?'<b class="green">'+num(d.getDate())+'</b>':num(d.getDate()))+'<small>'+(n?num(n):'')+(m?' <em>◆'+num(m)+'</em>':'')+'</small>',selected===k?'on':'',k);d.setDate(d.getDate()+1)}
  const list=a.filter(t=>t.due===selected);
- return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ встречи','مهام · ◆ اجتماعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+(!list.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('newmeeting',L('+ Встреча','+ اجتماع'))))
+ return box(monthHeader(start.slice(0,7),'month')+h+'</div>'+line('<small>'+L('Задачи · ◆ встречи','المهام · ◆ الاجتماعات')+'</small>',btn('now',L('Сегодня','اليوم'))))+box(heading(dateText(selected))+rows(list)+(!list.length?'<p class="dim">'+L('Нет записей','لا توجد سجلات')+'</p>':'')+line(btn('newtask',L('+ Задача','+ مهمة'),'hot'),btn('newmeeting',L('+ Встреча','+ اجتماع'))))
 }
-const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة قادمة')};
+const kinds={task:L('Задача','مهمة'),meeting:L('Встреча','اجتماع'),expense:L('Расход','مصروف'),income:L('Доход','دخل'),plan:L('Платёж','دفعة مجدولة')};
 const cats={transport:L('Транспорт','النقل'),food:L('Еда','الطعام'),rent:L('Жильё','السكن'),salary:L('Зарплата','الراتب'),health:L('Здоровье','الصحة'),other:L('Другое','أخرى')};
 const currencies={RUB:'₽ RUB',USD:'$ USD',SYP:'ل.س SYP'};
 const localUnit=ar?'SYP':'RUB';
 const reportUnits=rows=>[localUnit,'USD',ar?'RUB':'SYP'].filter((c,i)=>i<2||rows.some(x=>x.currency===c));
-const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-EG'),{style:'currency',currency:c,maximumFractionDigits:2}).format(n/100);
+const cash=(n,c)=>new Intl.NumberFormat(L('ru-RU','ar-SY-u-nu-arab'),{style:'currency',currency:c,maximumFractionDigits:2}).format(n/100);
 const total=(a,c,k)=>a.filter(x=>x.kind===k&&x.currency===c).reduce((s,x)=>s+Math.round(x.amount*100),0);
 function items(a){return a.map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+(x.repeat?' ↻':'')+'<br><small>'+dateText(x.date)+' · '+cats[x.cat]+'</small></span><b class="'+(x.kind==='income'?'green':x.kind==='plan'?'':'red')+'">'+(x.kind==='expense'?'−':'')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')}
 function overview(a,chart=false){
  return reportUnits(a).map(c=>{
  const inc=total(a,c,'income'),out=total(a,c,'expense'),p=total(a,c,'plan');
- let h=line('<small>'+L('За период','صافي الفترة')+' · '+c+'</small>','<b class="big">'+cash(inc-out,c)+'</b>');
+ let h=line('<small>'+L('За период','الصافي خلال الفترة')+' · '+c+'</small>','<b class="big">'+cash(inc-out,c)+'</b>');
  for(const [k,n] of [['income',inc],['expense',out],['plan',p]])h+=line(kinds[k],'<b>'+cash(n,c)+'</b>');
  if(chart)for(const cat in cats){const n=total(a.filter(x=>x.cat===cat),c,'expense');if(n)h+=line(cats[cat],cash(n,c))+'<progress max="'+out+'" value="'+n+'"></progress>'}
  return box(h)}).join('')
 }
 let book='personal',choosingBook=true,bookDraft=null;
-const bookName=(id=book)=>id==='work'?L('Рабочие финансы','مالية العمل'):L('Личные финансы','المالية الشخصية');
+const bookName=(id=book)=>id==='work'?L('Рабочие финансы','الشؤون المالية للعمل'):L('Личные финансы','الشؤون المالية الشخصية');
 const bookIcon=id=>glyph(id==='work'?'M4 7h16a1 1 0 011 1v11H3V8a1 1 0 011-1z M9 7V4h6v3 M3 11q9 5 18 0 M12 13v2':'M16 8a4 4 0 11-8 0 4 4 0 018 0z M4 21a8 7 0 0116 0');
 function bookPicker(){
  const card=(id,desc)=>btn('pickBook','<span class="bookIcon">'+bookIcon(id)+'</span><span><b>'+bookName(id)+'</b><small>'+desc+'</small></span><span aria-hidden="true">'+(ar?'‹':'›')+'</span>','bookCard',id);
  return '<div class="bookPicker"><h2>'+L('Финансы','المالية')+'</h2><p>'+ (bookDraft?L('Куда добавить запись?','أين تريد إضافة السجل؟'):L('Выберите раздел','اختر القسم'))+'</p>'+
- card('personal',L('Личные доходы и расходы','الدخل والمصروفات الشخصية'))+
+ card('personal',L('Личные доходы и расходы','الدخل الشخصي والمصروفات الشخصية'))+
  card('work',L('Доходы и расходы по работе','إيرادات العمل ومصروفاته'))+'</div>'
 }
 function bookHeader(){
@@ -1462,14 +1473,14 @@ function simpleCash(){
   const plus=total(rows,c,'income'),minus=total(rows,c,'expense');
   h+=box('<div class="cashPair"><small>'+monthName+'</small><bdi><b>'+cash(plus-minus,c)+'</b></bdi></div><div class="cashPair"><bdi class="green" dir="ltr">+ '+cash(plus,c)+'</bdi><bdi class="red" dir="ltr">− '+cash(minus,c)+'</bdi></div>','cashSummary')
  }
- if(rows.length)h+='<div class="simpleRows">'+heading(L('Последние операции','آخر الحركات'))+rows.slice(0,5).map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+'<br><small>'+dateText(x.date)+'</small></span><b dir="ltr" class="'+(x.kind==='income'?'green">+ ':'red">− ')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')+'</div>';
+ if(rows.length)h+='<div class="simpleRows">'+heading(L('Последние операции','آخر العمليات'))+rows.slice(0,5).map(x=>btn('edit','<span>'+esc(x.title||kinds[x.kind])+'<br><small>'+dateText(x.date)+'</small></span><b dir="ltr" class="'+(x.kind==='income'?'green">+ ':'red">− ')+cash(Math.round(x.amount*100),x.currency)+'</b>','item',x.id)).join('')+'</div>';
  return h
 }
-const unitQuestion=(arabic=ar)=>arabic?'بالليرة السورية أم بالدولار؟':'В рублях или долларах?';
+const unitQuestion=(arabic=ar)=>arabic?'بالليرة السورية أم بالدولار؟':'بالروبل أم بالدولار؟';
 function cashUnit(id,current='',arabic=ar){
  const radio=(code,label)=>'<label><input type="radio" name="'+id+'" value="'+code+'" required '+(current===code?'checked':'')+'><span>'+label+'</span></label>';
- const first=arabic?radio('SYP','ليرة سورية'):radio('RUB','₽ Рубли');
- return '<fieldset class="cashUnit" id="'+id+'" dir="'+(arabic?'rtl':'ltr')+'" lang="'+(arabic?'ar':'ru')+'"><legend>'+unitQuestion(arabic)+'</legend>'+grid(first,radio('USD',arabic?'دولار أمريكي':'$ Доллары'))+'</fieldset>'
+ const first=arabic?radio('SYP','ليرة سورية'):radio('RUB','روبل روسي');
+ return '<fieldset class="cashUnit" id="'+id+'" dir="rtl" lang="ar"><legend>'+unitQuestion(arabic)+'</legend>'+grid(first,radio('USD','دولار أمريكي'))+'</fieldset>'
 }
 const readUnit=id=>$('#'+id+' input:checked')?.value||'';
 function fastCash(kind){
@@ -1495,11 +1506,11 @@ function money(){
  return bookHeader()+bookMoney()
 }
 function bookMoney(){
- if(!secret)return box('<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(!secret)return box('<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',bioConfig()&&bioAvailable()?L('По отпечатку','بالبصمة'):pinConfig()?L('Ввести PIN','إدخال رمز PIN'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const full=lsGet(cashViewKey())==='full';
  if(!full)return cashBar(false)+simpleCash();
- const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
- let h=cashBar(true)+line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','العمليات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
+ let h=cashBar(true)+line(btn('add',L('+ Операция','+ عملية'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير رمز PIN'):L('Настроить PIN','إعداد رمز PIN'),'on'))+bioControls()+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
  if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
@@ -1510,7 +1521,7 @@ function bookMoney(){
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
  }
- return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل رمز PIN')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
 }
 const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -1595,7 +1606,7 @@ function bioSetup(){
  if(!secret)return;
  if(!bioAvailable())return toast(bioUnavailable());
  const id=bioKey(),current=revision,key=secret,v=JSON.parse(current);
- modal(L('Вход по отпечатку','الدخول بالبصمة'),'<p>'+L('Создайте ключ доступа для финансов. Телефон может предложить отпечаток, лицо или код экрана. Сохраните основной пароль для восстановления.','أنشئ مفتاح مرور للمالية. قد يطلب جهازك البصمة أو الوجه أو رمز الشاشة. احتفظ بكلمة المرور للاستعادة.')+'</p><form id="bioSetup">'+field(L('Текущий пароль','كلمة المرور الحالية'),'bioPass','','password','required autocomplete="current-password"')+'<button class="x hot" id="bioStart">'+L('Создать ключ доступа','إنشاء مفتاح مرور')+'</button></form>');
+ modal(L('Вход по отпечатку','الدخول بالبصمة'),'<p>'+L('Создайте ключ доступа для финансов. Телефон может предложить отпечаток, лицо или код экрана. Сохраните основной пароль для восстановления.','أنشئ مفتاح مرور لقسم المالية. قد يطلب جهازك البصمة أو الوجه أو رمز قفل الشاشة. احتفظ بكلمة المرور للاستعادة.')+'</p><form id="bioSetup">'+field(L('Текущий пароль','كلمة المرور الحالية'),'bioPass','','password','required autocomplete="current-password"')+'<button class="x hot" id="bioStart">'+L('Создать ключ доступа','إنشاء مفتاح مرور')+'</button></form>');
  const form=$('#bioSetup'),button=$('#bioStart'),input=$('#bioPass');
  const live=()=>pop.open&&form===$('#bioSetup')&&secret===key&&id===bioKey()&&current===localStorage.getItem(vaultKey());
  const c={seed:[...random(32)],iv:[...random(12)],bind:JSON.stringify(v.salt)};
@@ -1638,7 +1649,7 @@ function bioSetup(){
 }
 function bioUnlock(next){
  const c=bioConfig(),id=bioKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw),saved=localStorage.getItem(id);
- modal(bookName(),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
+ modal(bookName(),'<p><button class="x hot" type="button" id="scanBio">'+L('По отпечатку','بالبصمة')+'</button></p>'+line(pinConfig()?'<button class="x" type="button" id="usePin">رمز PIN</button>':'','<button class="x" type="button" id="bioPassword">'+L('Войти по паролю','كلمة المرور')+'</button>'));
  const scan=$('#scanBio');
  let controller;
  const live=()=>pop.open&&scan===$('#scanBio')&&id===bioKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
@@ -1665,14 +1676,14 @@ function pinSetup(){
  const id=pinKey(),key=secret,prev=localStorage.getItem(id);
  modal(L('Быстрый вход','الدخول السريع'),'<p>'+L('PIN действует только в этом браузере. Сохраните основной пароль для восстановления доступа и копий.','يعمل الرمز في هذا المتصفح فقط. احتفظ بكلمة المرور لاستعادة الوصول والنسخ الاحتياطية.')+'</p><form id="pinSetup">'+
  field(L('Текущий пароль','كلمة المرور الحالية'),'verifyPass','','password','required autocomplete="current-password"')+
- pinInput('newPin',pinLabel())+pinInput('repeatPin',L('Повторите PIN','تأكيد الرمز'))+
- '<button class="x hot">'+L('Сохранить PIN','حفظ الرمز')+'</button></form>');
+ pinInput('newPin',pinLabel())+pinInput('repeatPin',L('Повторите PIN','تأكيد رمز PIN'))+
+ '<button class="x hot">'+L('Сохранить PIN','حفظ رمز PIN')+'</button></form>');
  const form=$('#pinSetup');
  form.onsubmit=async e=>{
   e.preventDefault();if(form.pending||!secret)return;
   const code=digits($('#newPin').value);
   if(!/^\d{6}$/.test(code))return error(pinError());
-  if(code!==digits($('#repeatPin').value))return error(L('PIN-коды не совпадают','الرمزان غير متطابقين'));
+  if(code!==digits($('#repeatPin').value))return error(L('PIN-коды не совпадают','الرمزان لا يتطابقان'));
   const current=revision,v=JSON.parse(current);
   const live=()=>pop.open&&form===$('#pinSetup')&&secret===key&&id===pinKey()&&current===localStorage.getItem(vaultKey())&&prev===localStorage.getItem(id);
   form.pending=true;
@@ -1719,7 +1730,7 @@ function pinUnlock(next){
    catch{
     if(!live())return;
     if(c.tries>=5){localStorage.removeItem(id);unlock(next,null,true);error(L('PIN отключён после 5 ошибок. Введите пароль.','تم تعطيل الرمز بعد ٥ محاولات. أدخل كلمة المرور.'));return}
-    input.value='';error(L('Неверный PIN. Осталось попыток — ','رمز خاطئ. المحاولات المتبقية ')+(5-c.tries));return
+    input.value='';error(L('Неверный PIN. Осталось попыток — ','الرمز غير صحيح. عدد المحاولات المتبقية: ')+num(5-c.tries));return
    }
    const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},k,new Uint8Array(v.ct))));
    if(!live())return;
@@ -1736,25 +1747,25 @@ function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
  modal(bookName(),'<p>'+(fresh?L('Создайте пароль для этого раздела. ','أنشئ كلمة مرور لهذا القسم. '):'')+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
  $('#authcash').onsubmit=async e=>{
- e.preventDefault();const password=$('#pass').value;if(fresh&&password!==$('#again').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
+ e.preventDefault();const password=$('#pass').value;if(fresh&&password!==$('#again').value)return error(L('Пароли различаются','كلمتا المرور لا تتطابقان'));
  try{
  const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
  const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
  if(choosingBook||!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
- if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
+ if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','هل تريد استبدال بيانات هذا القسم بالنسخة الاحتياطية؟')))return;
  if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey());localStorage.removeItem(bioKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
- }catch{if(key!==vaultKey()||!pop.open||e.target&&e.target!==$('#authcash'))return;secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
+ }catch{if(key!==vaultKey()||!pop.open||e.target&&e.target!==$('#authcash'))return;secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقّق من كلمة المرور والملف وإمكانية الوصول إلى مساحة التخزين'))}
  }
 }
 function passwordChange(){
  if(!secret)return;
- modal(L('Сменить пароль','تغيير كلمة المرور'),'<p>'+L('Новый пароль действует для этого браузера и новых копий. Исходный файл открывается старым паролем.','كلمة المرور الجديدة لهذا المتصفح والنسخ الجديدة. يظل الملف الأصلي بكلمة المرور القديمة.')+'</p><form id="pwchange">'+field(L('Новый пароль','كلمة مرور جديدة'),'newpw','','password','required minlength="8"')+field(L('Ещё раз','التأكيد'),'confirmnew','','password','required')+'<button class="x hot">'+L('Сохранить','حفظ')+'</button></form>');
+ modal(L('Сменить пароль','تغيير كلمة المرور'),'<p>'+L('Новый пароль действует для этого браузера и новых копий. Исходный файл открывается старым паролем.','كلمة المرور الجديدة لهذا المتصفح والنسخ الجديدة. يظل الملف الأصلي بكلمة المرور القديمة.')+'</p><form id="pwchange">'+field(L('Новый пароль','كلمة مرور جديدة'),'newpw','','password','required minlength="8"')+field(L('Ещё раз','أعد إدخال كلمة المرور'),'confirmnew','','password','required')+'<button class="x hot">'+L('Сохранить','حفظ')+'</button></form>');
  $('#pwchange').onsubmit=async e=>{
  e.preventDefault();const password=$('#newpw').value;
- if(password!==$('#confirmnew').value)return error(L('Пароли различаются','كلمتا المرور مختلفتان'));
+ if(password!==$('#confirmnew').value)return error(L('Пароли различаются','كلمتا المرور لا تتطابقان'));
  const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
  if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
  salt=s;secret=k;
@@ -1777,7 +1788,7 @@ function fileOpen(restore){
  if(!/^[a-zA-Z0-9_-]+$/.test(x.id)||!['income','expense','plan'].includes(x.kind)||!Object.hasOwn(currencies,x.currency)||!Number.isFinite(x.amount)||x.amount<=0||x.amount>1e12||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date))throw Error();
  if(ids.has(x.id))continue;ids.add(x.id);newRows.push({id:x.id,date:x.date,title:x.title,amount:x.amount,kind:x.kind,currency:x.currency,cat:category(x.title),repeat:''})
  }
- modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','سجلات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة السجلات')+'</button>');
+ modal(L('Проверка импорта','مراجعة الاستيراد'),'<p>'+L('Новых записей','عمليات جديدة')+' · '+newRows.length+' / '+data.length+'<br>'+L('Без даты','بدون تاريخ')+' · '+newRows.filter(x=>!x.date).length+'<br>'+L('Без описания','بدون وصف')+' · '+newRows.filter(x=>!x.title).length+'</p>'+overview(newRows)+'<button class="x hot" id="commitImport">'+L('Добавить записи','إضافة العمليات')+'</button>');
  $('#commitImport').onclick=async()=>{if(target!==vaultKey()||session!==secret)return;try{await persist(entries.concat(newRows));pop.close()}catch{error(fail)}}
  }catch{error(L('Неверный формат файла','صيغة ملف غير صالحة'))}
  };f.click()
@@ -1825,8 +1836,8 @@ function speechChoice(){
  return Object.hasOwn(dialects,v)?v:deviceSpeech()
 }
 function speechPicker(){
- return '<div class="langPick">'+select(L('Язык речи','لغة الكلام'),'speech',dialects,speechChoice())+
- btn('systemVoice',L('Как в системе','حسب النظام'),speechChoice()===deviceSpeech()?'on':'')+'</div>'
+ return '<div class="langPick">'+select(L('Язык речи','لغة الإملاء'),'speech',dialects,speechChoice())+
+ btn('systemVoice',L('Как в системе','لغة الجهاز'),speechChoice()===deviceSpeech()?'on':'')+'</div>'
 }
 function bindSpeech(){
  const s=$('#speech');
@@ -1851,17 +1862,17 @@ function androidOptions(){
  return '<a class="x" style="display:inline-block;text-decoration:none" data-open-chrome href="intent://'+page+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+page)+';end">'+L('Открыть в Chrome','فتح في Chrome')+'</a>'
 }
 function androidHelp(){
- return L('Android → Настройки → Приложения → Chrome → Разрешения → Микрофон. Разрешите при использовании. Если у «Журнала задач» есть своё разрешение, проверьте его тоже. В Chrome откройте Настройки → Настройки сайтов → Микрофон и проверьте bananadelich.github.io.','في إعدادات Android افتح التطبيقات ← Chrome ← الأذونات ← الميكروفون. اسمح أثناء الاستخدام وتحقق من إذن الدفتر إن وُجد. راجع إذن bananadelich.github.io في إعدادات المواقع داخل Chrome.')
+ return L('Android → Настройки → Приложения → Chrome → Разрешения → Микрофон. Разрешите при использовании. Если у «Журнала задач» есть своё разрешение, проверьте его тоже. В Chrome откройте Настройки → Настройки сайтов → Микрофон и проверьте bananadelich.github.io.','في إعدادات Android افتح التطبيقات ← Chrome ← الأذونات ← الميكروفون. اسمح باستخدام الميكروفون أثناء تشغيل التطبيق، وتحقّق من إذن bananasist إن وُجد. في Chrome افتح الإعدادات ← إعدادات المواقع ← الميكروفون وتحقّق من إذن bananadelich.github.io.')
 }
 function voice(start=false){
- modal(L('Голосовой ввод','إدخال صوتي'),speechPicker()+
+ modal(L('Голосовой ввод','الإدخال الصوتي'),speechPicker()+
  '<div class="recordPanel"><span class="pulse">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</span><div id="micInfo" role="status"></div><small id="listening" role="timer"></small></div>'+
- '<div class="voiceButtons">'+btn('listen',L('Начать запись','ابدأ التسجيل'),'hot')+btn('stop',L('Стоп','توقف'))+btn('close',L('Отмена','إلغاء'))+'</div>'+
- '<textarea class="inp" dir="auto" id="phrase" aria-label="'+L('Текст записи','نص التسجيل')+'" placeholder="'+L('Здесь появится текст…','سيظهر النص هنا…')+'"></textarea>'+
+ '<div class="voiceButtons">'+btn('listen',L('Начать запись','ابدأ التسجيل'),'hot')+btn('stop',L('Стоп','إيقاف'))+btn('close',L('Отмена','إلغاء'))+'</div>'+
+ '<textarea class="inp" dir="auto" id="phrase" aria-label="'+L('Текст записи','نص الإملاء')+'" placeholder="'+L('Здесь появится текст…','سيظهر النص هنا…')+'"></textarea>'+
  line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>'+
- line(btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح')),btn('micTest',L('Проверить микрофон','اختبار الميكروفون')))+androidOptions()+
+ line(btn('keyboardVoice',L('Диктовка клавиатуры','الإملاء من لوحة المفاتيح')),btn('micTest',L('Проверить микрофон','اختبار الميكروفون')))+androidOptions()+
  (androidVoice()?'<details><summary>'+L('Разрешения Android','أذونات Android')+'</summary><small>'+androidHelp()+'</small></details>':'')+
- '<small>'+L('Браузер может передавать звук службе распознавания. Сохранение только после проверки.','قد يرسل المتصفح الصوت لخدمة التعرف. لا يتم الحفظ إلا بعد المراجعة.')+'</small>');
+ '<small>'+L('Браузер может передавать звук службе распознавания. Сохранение только после проверки.','قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام. لن يُحفظ النص إلا بعد مراجعته وتأكيده.')+'</small>');
  const openChrome=$('[data-open-chrome]');if(openChrome)openChrome.onclick=()=>finishVoice(L('Открываю Chrome…','جارٍ فتح Chrome…'));
  $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
  bindSpeech();
@@ -1875,10 +1886,10 @@ async function micPermission(){
  try{return await Promise.race([navigator.permissions.query({name:'microphone'}).then(x=>x.state),new Promise(resolve=>{timer=setTimeout(()=>resolve('unknown'),1500)})])}catch{return 'unknown'}finally{clearTimeout(timer)}
 }
 function micHint(p){
- if(!window.isSecureContext)return L('Откройте журнал по HTTPS в Chrome.','افتح الدفتر عبر HTTPS في Chrome.');
+ if(!window.isSecureContext)return L('Откройте журнал по HTTPS в Chrome.','افتح bananasist عبر HTTPS في Chrome.');
  if(p==='denied')return blockedMic();
  if(!(window.SpeechRecognition||window.webkitSpeechRecognition))return voiceAlternative();
- if(p==='granted')return L('Браузер разрешает микрофон. Нажмите «Начать запись».','الميكروفون مسموح في المتصفح. اضغط «ابدأ التسجيل».');
+ if(p==='granted')return L('Браузер разрешает микрофон. Нажмите «Начать запись».','يسمح المتصفح باستخدام الميكروفون. اضغط «ابدأ التسجيل».');
  return L('Нажмите «Проверить микрофон» и разрешите доступ по запросу браузера.','اضغط «اختبار الميكروفون» واسمح بالوصول عند طلب المتصفح.')
 }
 function blockedMic(){
@@ -1894,13 +1905,13 @@ function voiceAlternative(){
 function voiceIssue(code,p){
  if(code==='not-allowed'||code==='service-not-allowed'){
   if(p==='denied')return blockedMic();
-  if(installedVoice())return L('Распознавание заблокировано в окне приложения. Нажмите «Открыть в Chrome» или «Диктовка клавиатуры».','التعرف محظور في نافذة التطبيق. اختر فتح في Chrome أو إملاء لوحة المفاتيح.');
-  return L('Браузер отклонил запрос распознавания. Проверьте микрофон кнопкой ниже. Если проверка успешна, откройте журнал в отдельном окне Chrome и повторите запись.','رفض المتصفح طلب التعرف على الكلام. اختبر الميكروفون أدناه. إذا نجح الاختبار افتح الدفتر في نافذة Chrome مستقلة وحاول مجدداً.')
+  if(installedVoice())return L('Распознавание заблокировано в окне приложения. Нажмите «Открыть в Chrome» или «Диктовка клавиатуры».','التعرف محظور في نافذة التطبيق. اختر فتح في Chrome أو الإملاء من لوحة المفاتيح.');
+  return L('Браузер отклонил запрос распознавания. Проверьте микрофон кнопкой ниже. Если проверка успешна, откройте журнал в отдельном окне Chrome и повторите запись.','رفض المتصفح طلب التعرف على الكلام. اختبر الميكروفون أدناه. إذا نجح الاختبار افتح bananasist في نافذة Chrome مستقلة وحاول مجدداً.')
  }
- if(code==='no-speech')return L('Речь не слышна. Проверьте выбранный микрофон и повторите фразу.','لم يُسمع كلام. تحقق من الميكروفون وأعد المحاولة.');
+ if(code==='no-speech')return L('Речь не слышна. Проверьте выбранный микрофон и повторите фразу.','لم نسمع صوتك. تحقّق من الميكروفون وأعد المحاولة.');
  if(code==='network')return L('Нет связи со службой распознавания. Проверьте интернет и повторите.','تعذر الاتصال بخدمة التعرف. تحقق من الإنترنت وحاول مجدداً.');
  if(code==='audio-capture')return L('Не удалось открыть микрофон. Проверьте подключение и выбор устройства в браузере.','تعذر تشغيل الميكروفون. تحقق من الاتصال والجهاز المحدد.');
- if(code==='language-not-supported')return L('Выберите другой вариант языка речи.','اختر لهجة أخرى.');
+ if(code==='language-not-supported')return L('Выберите другой вариант языка речи.','اختر لغة أخرى للإملاء.');
  return voiceAlternative()
 }
 let voiceJob=null;
@@ -1954,7 +1965,7 @@ async function testMic(){
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   for(const track of stream.getTracks())track.stop();
-  if(liveJob(j))finishVoice(L('Проверка завершена. ','انتهى الاختبار. ')+micHint('granted'))
+  if(liveJob(j))finishVoice(L('Проверка завершена. ','اكتمل اختبار الميكروفون. ')+micHint('granted'))
  }catch(e){
   if(liveJob(j))finishVoice(['NotAllowedError','SecurityError'].includes(e.name)?blockedMic():voiceIssue('audio-capture'))
  }
@@ -1978,7 +1989,7 @@ function listen(){
   r.onstart=()=>{
    if(!liveJob(j))return;
    j.started=true;
-   waitVoice(j,15,L('Слушаю…','أستمع…'),L('Не получен текст. Попробуйте диктовку клавиатуры или повторите запись.','لم يصل نص. جرّب إملاء لوحة المفاتيح أو أعد التسجيل.'))
+   waitVoice(j,15,L('Слушаю…','أستمع…'),L('Не получен текст. Попробуйте диктовку клавиатуры или повторите запись.','لم يصل نص. جرّب الإملاء من لوحة المفاتيح أو أعد التسجيل.'))
   };
   r.onresult=e=>{
    if(!liveJob(j)||!e.results.length)return;
@@ -1986,7 +1997,7 @@ function listen(){
    if(e.results[e.results.length-1].isFinal&&dest.value.trim())return preview();
    if(!j.stopping&&!j.heard){
     j.heard=true;
-    waitVoice(j,25,L('Речь распознана. Нажмите «Стоп», когда закончите.','تم التعرف على الكلام. اضغط توقف عند الانتهاء.'),L('Запись завершена. Проверьте текст ниже.','انتهى التسجيل. راجع النص أدناه.'))
+    waitVoice(j,25,L('Речь распознана. Нажмите «Стоп», когда закончите.','تم التعرف على الكلام. اضغط «إيقاف» عند الانتهاء.'),L('Запись завершена. Проверьте текст ниже.','انتهى التسجيل. راجع النص أدناه.'))
    }
   };
   r.onerror=async e=>{
@@ -1998,14 +2009,14 @@ function listen(){
     if(j.info.isConnected&&!voiceJob&&j.info.voiceError===marker&&j.info.dataset.stage==='speech')j.info.textContent=voiceIssue(e.error,p)
    }
   };
-  r.onend=()=>{if(liveJob(j))finishVoice(j.heard?L('Проверьте текст ниже.','راجع النص أدناه.'):L('Запись завершена без текста. Повторите или выберите диктовку клавиатуры.','انتهى التسجيل بلا نص. أعد المحاولة أو استخدم إملاء لوحة المفاتيح.'),false)};
+  r.onend=()=>{if(liveJob(j))finishVoice(j.heard?L('Проверьте текст ниже.','راجع النص أدناه.'):L('Запись завершена без текста. Повторите или выберите диктовку клавиатуры.','انتهى التسجيل بلا نص. أعد المحاولة أو استخدم الإملاء من لوحة المفاتيح.'),false)};
   r.start()
  }catch(e){finishVoice(e.name==='NotAllowedError'?blockedMic():voiceAlternative())}
 }
 async function translate(){
  const src=value('phrase'),dest=$('#translation'),arab=/[\u0621-\u064a]/.test(src);
  if(!src)return;
- dest.textContent=L('Перевожу…','جارٍ الترجمة…');
+ dest.textContent=L('Перевожу…','تجري الترجمة…');
  try{
  const t=await Translator.create({sourceLanguage:arab?'ar':'ru',targetLanguage:arab?'ru':'ar'});
  const output=await t.translate(src);if(dest.isConnected&&value('phrase')===src)dest.dataset.result=dest.textContent=output;t.destroy()
@@ -2014,19 +2025,19 @@ async function translate(){
 function editor(x){
  recognizer?.abort();
  const finance=['income','expense','plan'].includes(x.kind),old=!!x.id;
- const arabicUnit=x.currency==='SYP'||(x.currency!=='RUB'&&(old||!x.raw?ar:/[ء-ي]/.test(x.raw)||(!/[а-яё]/i.test(x.raw)&&speechChoice()==='ar-SY')));
+ const arabicUnit=x.currency!=='RUB';
  if(finance&&state.tab!=='money'){
-  modal(L('Открыть финансы?','فتح المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى المالية لمراجعة هذا السجل.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
+  modal(L('Открыть финансы?','فتح قسم المالية؟'),'<p>'+L('Для этой записи перейдите в раздел «Финансы».','انتقل إلى قسم المالية لمراجعة هذه العملية.')+'</p>'+line(btn('acceptFinance',L('Перейти','متابعة'),'hot'),btn('reword',L('Изменить текст','تعديل النص'),'',x.raw||'')));
   $('[data-x="acceptFinance"]').onclick=()=>moveTo('money',x);return
  }
  if(finance&&choosingBook)return moveTo('money',x);
- modal(old?L('Операция','حركة'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+L('Проверьте дату, время и сумму. Время в 24-часовом формате.','تحقق من التاريخ والوقت والمبلغ. الوقت بنظام ٢٤ ساعة.')+'</small>':'')+
+ modal(old?L('Операция','عملية'):L('Проверьте запись','راجع السجل'),(x.raw?'<p dir="auto">'+esc(x.raw)+'</p>'+(x.translation?'<p dir="auto">'+esc(x.translation)+'</p>':'')+(old?'':btn('reword',L('Исправить или перевести','تعديل أو ترجمة'),'',x.raw))+'<br><small>'+(finance?'تحقّق من التاريخ والمبلغ.':'تحقّق من التاريخ والوقت. استخدم نظام ٢٤ ساعة.')+'</small>':'')+
  '<form id="record">'+select(L('Тип','النوع'),'kind',old?{income:kinds.income,expense:kinds.expense,plan:kinds.plan}:state.tab==='money'?kinds:{task:kinds.task,meeting:kinds.meeting},x.kind)+
  field(L('Описание','الوصف'),'description',x.title,'text','dir="auto" required')+
  grid(field(L('Дата','التاريخ'),'when',x.date,'date'),field(L('Время','الوقت'),'hour',x.hour,'time'))+
  '<div id="sumfields">'+field(L('Сумма','المبلغ'),'amount',x.amount,'number','min="0.01" max="1000000000000" step="0.01"')+cashUnit('currency',x.currency,arabicUnit)+select(L('Категория','الفئة'),'category',cats,x.cat)+'</div>'+
  select(L('Повтор','التكرار'),'repeat',freq,x.repeat||'')+
- line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(old?line(btn('delete',L('Удалить','حذف'),'red',x.id),x.kind==='plan'?btn('paid',L('Отметить оплаченным','تسجيل الدفع'),'on',x.id):''):'')+'</form>');
+ line('<button class="x hot">'+L('Сохранить','حفظ')+'</button>',btn('close',L('Отмена','إلغاء')))+(old?line(btn('delete',L('Удалить','حذف'),'red',x.id),x.kind==='plan'?btn('paid',L('Отметить оплаченным','تحديد الدفعة كمدفوعة'),'on',x.id):''):'')+'</form>');
  function adjust(){const kind=value('kind'),fin=['income','expense','plan'].includes(kind);
  $('#sumfields').hidden=!fin;$('#amount').required=fin;$('#currency').disabled=!fin;$('#amount').disabled=!fin;
  $('#repeat').parentElement.hidden=fin&&kind!=='plan';$('#when').required=fin||!!value('repeat')||kind==='meeting';$('#hour').required=kind==='meeting';if(kind==='meeting'&&!$('#hour').value)$('#hour').title=L('Уточните время','حدد الوقت');
@@ -2037,7 +2048,7 @@ function editor(x){
  e.preventDefault();const title=value('description'),kind=value('kind'),date=value('when'),hour=value('hour'),repeat=value('repeat');
  if(!title)return error(L('Добавьте описание','أدخل وصفاً'));
  if(['meeting','task'].includes(kind)){
- slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(L('Задача добавлена','تمت إضافة المهمة'));return
+ slice='all';kindFilter='all';createTask({title,meeting:kind==='meeting',due:date,hour,repeat,notes:[x.raw,x.translation].filter(Boolean).join('\n')});pop.close();toast(kind==='meeting'?'تمت إضافة الاجتماع':'تمت إضافة المهمة');return
  }
  if(!Object.hasOwn(currencies,readUnit('currency')))return error(unitQuestion(arabicUnit));
  const row={id:x.id||rid(),kind,title,date,raw:x.raw||'',translation:x.translation||'',hour:kind==='plan'?hour:'',amount:Number(value('amount')),currency:readUnit('currency'),cat:value('category'),repeat:kind==='plan'?repeat:''};
@@ -2048,18 +2059,18 @@ function editor(x){
 }
 function report(){
  const now=todayKey(),start=advance(now,'day',-6),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)>=start&&dayKeyISO(t.closedAt)<=now);
- modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join('')))
+ modal(L('Последние 7 дней','آخر ٧ أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','المهام المكتملة')+' · '+num(done.length))+done.map(t=>'<p>'+esc(t.title)+'</p>').join('')))
 }
 function densityPicker(){
  const compact=document.documentElement.dataset.density==='compact';
  return '<div class="line"><strong>'+L('Вид','العرض')+'</strong><div class="flex">'+
- ['compact','normal'].map((key,i)=>'<button type="button" class="chip" data-x="density" data-v="'+key+'" aria-pressed="'+(compact===(i===0))+'">'+(i?L('Обычный','عادي'):L('Компактный','مضغوط'))+'</button>').join('')+'</div></div>'
+ ['compact','normal'].map((key,i)=>'<button type="button" class="chip" data-x="density" data-v="'+key+'" aria-pressed="'+(compact===(i===0))+'">'+(i?L('Обычный','عادي'):L('Компактный','مدمج'))+'</button>').join('')+'</div></div>'
 }
 function settings(){
- modal(L('Настройки','الإعدادات'),densityPicker()+speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
- '<p class="dim">'+L('Напоминания работают при открытом приложении.','التذكيرات تعمل عند فتح التطبيق.')+'</p>'+
+ modal(L('Настройки','الإعدادات'),densityPicker()+speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','محفوظ على هذا الجهاز'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
+ '<p class="dim">'+L('Напоминания работают при открытом приложении.','تعمل التذكيرات ما دام التطبيق مفتوحًا.')+'</p>'+
  (state.user?btn('exitGoogle',L('Выйти из Google','تسجيل الخروج من Google')):'')+
- (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
+ (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','تسجيل الدخول باستخدام Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
  bindSpeech()
 }
@@ -2130,7 +2141,7 @@ document.addEventListener('click',async e=>{
  case 'lock':return lockVault();
  case 'edit':return editor(entries.find(x=>x.id===v));
  case 'delete':case 'paid':{
- const x=entries.find(x=>x.id===v);if(!x||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','تسجيل المصروف اليوم؟')))return;
+ const x=entries.find(x=>x.id===v);if(!x||!confirm(act==='delete'?L('Удалить запись?','حذف السجل؟'):L('Записать расход сегодняшним числом?','هل تريد تسجيل الدفعة كمصروف بتاريخ اليوم؟')))return;
  const next=entries.filter(y=>y!==x);if(act==='paid'){next.push({...x,kind:'expense',date:todayKey(),repeat:''});if(x.date&&x.repeat)next.push({...x,id:rid(),date:advance(x.date,x.repeat)})}
  try{await persist(next);pop.close()}catch{error(fail)}return}
  case 'import':case 'restore':return fileOpen(act==='restore');
