@@ -518,6 +518,16 @@ html:lang(ar) .brand h1{align-self:flex-start}
 
 
 <dialog id="pop"></dialog><script>
+let installEvent=null;
+let installed=!!window.navigator?.standalone||!!window.matchMedia?.('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt',event=>{
+ if(installed)return;
+ event.preventDefault();installEvent=event
+});
+window.addEventListener('appinstalled',()=>{
+ installed=true;installEvent=null;
+ document.querySelectorAll('[data-x="installApp"]').forEach(button=>button.remove())
+});
 let useAR=false;try{useAR=localStorage.getItem("journal.lang")==="ar"}catch{}
 if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"app\">\n  <header class=\"top\">\n    <div class=\"brand\">\n      <h1>bananasist</h1>\n      <div class=\"date\" id=\"head-date\"></div></div><div class=\"flex\" id=\"prefs\">\n    </div>\n    <div class=\"tally\" id=\"tally\" aria-live=\"polite\"></div>\n  </header>\n  <div class=\"banner\" id=\"banner\" hidden></div>\n  <main id=\"main\"></main>\n  <nav class=\"tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"الأقسام\"></nav>\n</div>\n\n<div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">\n  <div class=\"sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"مهمة\"></div>\n</div>\n<div class=\"overlay\" id=\"dlg\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نص التقرير\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">حدد النص وانسخه</span><button class=\"icon-btn\" type=\"button\" data-act=\"dlg-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\"><textarea id=\"dlg-text\" class=\"inp\" readonly rows=\"10\" style=\"min-height:220px;overflow:auto\"></textarea></div>\n  </div>\n</div>\n<div class=\"overlay\" id=\"imp\" aria-hidden=\"true\">\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نقل المهام\">\n    <div class=\"sheet-head\"><span class=\"kind grow\">ألصق المهام المنسوخة</span><button class=\"icon-btn\" type=\"button\" data-act=\"imp-close\" aria-label=\"إغلاق\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n    <div class=\"sheet-body\">\n      <label class=\"sr\" for=\"imp-text\">نص المهام</label>\n      <textarea id=\"imp-text\" class=\"inp\" rows=\"8\" style=\"min-height:200px;overflow:auto\" placeholder=\"ألصق هنا النص المنسوخ من التطبيق\"></textarea>\n      <p class=\"hint\" id=\"imp-msg\"></p>\n      <button type=\"button\" class=\"big-btn\" data-act=\"imp-run\">نقل المهام</button>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\" hidden role=\"status\"></div>\n\n\n<dialog id=\"pop\"></dialog>";
 
@@ -877,9 +887,26 @@ function renderHeader(){
  btn('settings',glyph('M4 7h6m4 0h6M4 17h10m4 0h2M10 7a2 2 0 104 0 2 2 0 10-4 0M14 17a2 2 0 104 0 2 2 0 10-4 0')+'<span class="sr">'+L('Настройки','الإعدادات')+'</span>');
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
+function installLink(){
+ if(installed||location.protocol==='file:')return '';
+ return btn('installApp',glyph('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')+'<span>'+L('Установить приложение','تثبيت التطبيق')+'</span>','installLink')
+}
+async function installApp(){
+ if(installed)return;
+ if(installEvent){
+  const request=installEvent;installEvent=null;
+  try{await request.prompt();await request.userChoice;return}catch{}
+ }
+ const ua=navigator.userAgent||'';
+ const apple=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const hint=apple?L('Откройте эту страницу в Safari. Нажмите «Поделиться» → «На экран Домой» → «Добавить».','افتح هذه الصفحة في Safari، ثم اختر «مشاركة» ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».'):
+ /Android/i.test(ua)?L('Откройте страницу в Chrome. В меню ⋮ выберите «Установить и создать ярлык» или «Добавить на главный экран», затем «Установить».','افتح الصفحة في Chrome. من قائمة ⋮ اختر «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».'):
+ L('Откройте сайт в Chrome или Edge и нажмите значок установки в адресной строке. На Mac в Safari выберите «Файл» → «Добавить в Dock».','افتح الموقع في Chrome أو Edge واضغط رمز التثبيت في شريط العنوان. على Mac في Safari اختر «ملف» ثم «إضافة إلى Dock».');
+ modal(L('Установить приложение','تثبيت التطبيق'),'<p>'+hint+'</p><p class="dim">'+L('Если bananasist уже установлен, откройте его по значку.','إذا كان تطبيق bananasist مثبّتًا، فافتحه من أيقونته.')+'</p>'+btn('close',L('Понятно','حسنًا'),'hot'))
+}
 function intro(err){
  const google='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.94a5.08 5.08 0 0 1-2.2 3.34v2.77h3.56c2.09-1.92 3.3-4.75 3.3-8.12Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.3-2.63l-3.56-2.77c-.98.66-2.24 1.05-3.74 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.12a6.7 6.7 0 0 1 0-4.24V7.04H2.17a11 11 0 0 0 0 9.92Z"/><path fill="#EA4335" d="M12 5.35c1.62 0 3.06.55 4.2 1.64l3.15-3.15A10.58 10.58 0 0 0 12 1a11 11 0 0 0-9.83 6.04l3.67 2.84C6.71 7.28 9.14 5.35 12 5.35Z"/></svg>';
- return '<div class="welcome"><div class="locale">'+btn('lang',L('العربية','Русский'))+'</div><div class="welcomeBody"><div class="wordmark">bananasist</div><h2>'+L('Добро пожаловать!','أهلًا وسهلًا!')+'</h2><p>'+L('Задачи, встречи и финансы в одном месте','المهام والمواعيد والشؤون المالية في مكان واحد')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+google+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Без аккаунта','المتابعة دون حساب'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
+ return '<div class="welcome"><div class="locale">'+btn('lang',L('العربية','Русский'))+'</div><div class="welcomeBody"><div class="wordmark">bananasist</div><h2>'+L('Добро пожаловать!','أهلًا وسهلًا!')+'</h2><p>'+L('Задачи, встречи и финансы в одном месте','المهام والمواعيد والشؤون المالية في مكان واحد')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+google+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Без аккаунта','المتابعة دون حساب'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small>'+installLink()+'</div></div>'
 }
 function renderNav(){
  const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
@@ -926,7 +953,7 @@ function transferBook(id,restore){
 }
 function moreMenu(){
  const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
- modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('transfer',transferTitle,'item')+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
+ modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('transfer',transferTitle,'item')+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item')+installLink())
 }
 function moveTo(k,draft=null){
  if(pop.open)pop.close();
@@ -2198,7 +2225,7 @@ function settings(){
  '<p class="dim">'+L('Напоминания работают при открытом приложении.','تعمل التذكيرات ما دام التطبيق مفتوحًا.')+'</p>'+
  (state.user?btn('exitGoogle',L('Выйти из Google','تسجيل الخروج من Google')):'')+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','تسجيل الدخول باستخدام Google')):'')+
- '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
+ installLink())
  bindSpeech()
 }
 function reminders(){
@@ -2240,6 +2267,7 @@ document.addEventListener('click',async e=>{
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
+ case 'installApp':return installApp();
  case 'transfer':return transferMenu();
  case 'saveTasks':if(state.loaded&&!state.gate)downloadJSON('tasks',{app:'zhurnal-zadach',v:1,exportedAt:nowISO(),tasks:all().filter(t=>!t.example)});return;
  case 'loadTasks':return loadTasks();
@@ -2649,9 +2677,26 @@ function renderHeader(){
  btn('settings',glyph('M4 7h6m4 0h6M4 17h10m4 0h2M10 7a2 2 0 104 0 2 2 0 10-4 0M14 17a2 2 0 104 0 2 2 0 10-4 0')+'<span class="sr">'+L('Настройки','الإعدادات')+'</span>');
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
+function installLink(){
+ if(installed||location.protocol==='file:')return '';
+ return btn('installApp',glyph('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')+'<span>'+L('Установить приложение','تثبيت التطبيق')+'</span>','installLink')
+}
+async function installApp(){
+ if(installed)return;
+ if(installEvent){
+  const request=installEvent;installEvent=null;
+  try{await request.prompt();await request.userChoice;return}catch{}
+ }
+ const ua=navigator.userAgent||'';
+ const apple=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const hint=apple?L('Откройте эту страницу в Safari. Нажмите «Поделиться» → «На экран Домой» → «Добавить».','افتح هذه الصفحة في Safari، ثم اختر «مشاركة» ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».'):
+ /Android/i.test(ua)?L('Откройте страницу в Chrome. В меню ⋮ выберите «Установить и создать ярлык» или «Добавить на главный экран», затем «Установить».','افتح الصفحة في Chrome. من قائمة ⋮ اختر «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».'):
+ L('Откройте сайт в Chrome или Edge и нажмите значок установки в адресной строке. На Mac в Safari выберите «Файл» → «Добавить в Dock».','افتح الموقع في Chrome أو Edge واضغط رمز التثبيت في شريط العنوان. على Mac في Safari اختر «ملف» ثم «إضافة إلى Dock».');
+ modal(L('Установить приложение','تثبيت التطبيق'),'<p>'+hint+'</p><p class="dim">'+L('Если bananasist уже установлен, откройте его по значку.','إذا كان تطبيق bananasist مثبّتًا، فافتحه من أيقونته.')+'</p>'+btn('close',L('Понятно','حسنًا'),'hot'))
+}
 function intro(err){
  const google='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.94a5.08 5.08 0 0 1-2.2 3.34v2.77h3.56c2.09-1.92 3.3-4.75 3.3-8.12Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.3-2.63l-3.56-2.77c-.98.66-2.24 1.05-3.74 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.12a6.7 6.7 0 0 1 0-4.24V7.04H2.17a11 11 0 0 0 0 9.92Z"/><path fill="#EA4335" d="M12 5.35c1.62 0 3.06.55 4.2 1.64l3.15-3.15A10.58 10.58 0 0 0 12 1a11 11 0 0 0-9.83 6.04l3.67 2.84C6.71 7.28 9.14 5.35 12 5.35Z"/></svg>';
- return '<div class="welcome"><div class="locale">'+btn('lang',L('العربية','Русский'))+'</div><div class="welcomeBody"><div class="wordmark">bananasist</div><h2>'+L('Добро пожаловать!','أهلًا وسهلًا!')+'</h2><p>'+L('Задачи, встречи и финансы в одном месте','المهام والمواعيد والشؤون المالية في مكان واحد')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+google+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Без аккаунта','المتابعة دون حساب'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
+ return '<div class="welcome"><div class="locale">'+btn('lang',L('العربية','Русский'))+'</div><div class="welcomeBody"><div class="wordmark">bananasist</div><h2>'+L('Добро пожаловать!','أهلًا وسهلًا!')+'</h2><p>'+L('Задачи, встречи и финансы в одном месте','المهام والمواعيد والشؤون المالية في مكان واحد')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+google+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Без аккаунта','المتابعة دون حساب'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small>'+installLink()+'</div></div>'
 }
 function renderNav(){
  const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
@@ -2698,7 +2743,7 @@ function transferBook(id,restore){
 }
 function moreMenu(){
  const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
- modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('transfer',transferTitle,'item')+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
+ modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('transfer',transferTitle,'item')+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item')+installLink())
 }
 function moveTo(k,draft=null){
  if(pop.open)pop.close();
@@ -3970,7 +4015,7 @@ function settings(){
  '<p class="dim">'+L('Напоминания работают при открытом приложении.','التذكيرات تعمل عند فتح التطبيق.')+'</p>'+
  (state.user?btn('exitGoogle',L('Выйти из Google','تسجيل الخروج من Google')):'')+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
- '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
+ installLink())
  bindSpeech()
 }
 function reminders(){
@@ -4012,6 +4057,7 @@ document.addEventListener('click',async e=>{
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
+ case 'installApp':return installApp();
  case 'transfer':return transferMenu();
  case 'saveTasks':if(state.loaded&&!state.gate)downloadJSON('tasks',{app:'zhurnal-zadach',v:1,exportedAt:nowISO(),tasks:all().filter(t=>!t.example)});return;
  case 'loadTasks':return loadTasks();

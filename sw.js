@@ -1,4 +1,4 @@
-const CACHE='zadachi-journal-glass-16';
+const CACHE='zadachi-journal-glass-17';
 const shell=['./glass.css','./leaves.jpg','./bunch.png','./walnut.jpg','./mark.svg','./index.html','./manifest.webmanifest','./icon.png','./small.png','./maskable.png','./bananasist.svg','./bananasist-192.png','./bananasist-48.png','./bananasist-512.png','./bananasist-android-512.png','./bananasist-touch-180.png'];
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);

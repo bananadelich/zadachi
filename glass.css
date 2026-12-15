@@ -65,3 +65,6 @@ html .welcomeBody .wordmark{padding-left:1.65em}
 html .board.tb .kdot{margin-left:0;margin-right:0;margin-inline-end:6px}
 html .board .khint{color:var(--muted)}
 html[data-theme=dark] .app{background:#35292036}
+html .x.installLink{display:flex;justify-content:center;align-items:center;width:100%;gap:9px;margin:12px auto 0;color:var(--accent);border:1px solid var(--line);font-size:14px}
+html .welcomeBody .x.installLink{background:#154c36;color:#fff;text-decoration:none;border:0;border-radius:26px}
+html .installLink svg{width:18px;height:18px}
