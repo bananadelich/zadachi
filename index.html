@@ -426,7 +426,9 @@ nav.tabs #mic{z-index:1}
  .board::-webkit-scrollbar{display:none;height:0}
 }
 .cashBar,.cashSwitch,.cashPair{display:flex;align-items:center;gap:6px}
-.cashBar{justify-content:space-between;margin:5px 0 14px;flex-wrap:wrap}
+.cashBar{justify-content:space-between;margin:5px 0 14px;flex-wrap:nowrap}
+.cashBar>.cashSwitch{flex:0 1 auto;min-width:0;width:auto}
+.cashBar>.x{flex:none;width:auto}
 .cashSwitch{background:var(--surface);border-radius:14px;padding:3px;gap:2px}
 .cashSwitch .x,.cashBar>.x{font-size:13px;border:0;padding:7px 10px;min-height:38px;border-radius:11px}
 .cashBar>.x{display:grid;place-items:center}
@@ -1326,7 +1328,7 @@ const mic=()=>'<button id="mic" data-x="voice" aria-label="'+L('Начать з�
 const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
 const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
 let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=false,entries=[],secret=null,salt,recognizer,lockTimer;
-const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b)=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
+const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b='')=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
 const dateText=d=>d?F_DAY_Y.format(parseKey(d)):L('Без даты','بدون تاريخ');
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('');
 const field=(label,id,v='',type='text',extra='')=>'<label>'+label+'<input class="inp" id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>';
@@ -2932,7 +2934,7 @@ const mic=()=>'<button id="mic" data-x="voice" aria-label="'+L('Начать з�
 const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
 const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
 let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=false,entries=[],secret=null,salt,recognizer,lockTimer;
-const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b)=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
+const box=(x,c='')=>'<section class="box '+c+'">'+x+'</section>',line=(a,b='')=>'<div class="line">'+a+b+'</div>',heading=x=>'<h3>'+x+'</h3>';
 const dateText=d=>d?F_DAY_Y.format(parseKey(d)):L('Без даты','بدون تاريخ');
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('');
 const field=(label,id,v='',type='text',extra='')=>'<label>'+label+'<input class="inp" id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>';
