@@ -461,7 +461,7 @@ if(useAR){document.title="bananasist";document.body.innerHTML="\n<div class=\"ap
 
 
 /* ====== НАЧАЛО НАСТРОЕК: замени этот блок на тот, что скопировал из Firebase ====== */
-let initializeApp,getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot;
+let initializeApp,getAuth, setPersistence, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot;
 const firebaseConfig = {
   apiKey: "AIzaSyDttp1ekFG0RbFzgkDYojB6HS0zwaTODjs",
   authDomain: "help-yourself-today.firebaseapp.com",
@@ -625,7 +625,7 @@ function authErrorText(e){
 async function login(){
   if (!fb.auth) return toast(L('Подождите загрузки Google','انتظر تحميل Google'));
   const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({prompt: 'select_account'});
+
   state.gateError = ''; renderMain();
   try { await signInWithPopup(fb.auth, provider); }
   catch(e){
@@ -639,14 +639,16 @@ async function login(){
 }
 async function initStore(){
  if(location.protocol==="file:"||location.hash==="#local")return localMode();
- state.gate="login";renderAll();
- try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
+ state.gate="loading";renderAll();
+ try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, setPersistence, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gate='login';state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
  
   if (!firebaseConfig.apiKey){ state.gate = 'config'; state.loaded = true; renderAll(); return; }
   let db;
   try {
     const app = initializeApp(firebaseConfig);
     fb.auth = getAuth(app);
+    // Keep Firebase's fallback if persistent IndexedDB is unavailable.
+    try{await fb.auth.authStateReady();if(!fb.auth.currentUser&&typeof indexedDB!=='undefined')await setPersistence(fb.auth,indexedDBLocalPersistence)}catch{}
     try { db = initializeFirestore(app, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
     catch(e){ db = initializeFirestore(app, {}); }
   } catch(e){ state.gate = 'config'; state.gateError = 'Настройки Firebase не подходят: ' + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
@@ -659,6 +661,9 @@ async function initStore(){
       state.user = null; state.gate = 'login'; state.loaded = true;
       state.tasks = new Map(); pend.clear(); state.unsynced.clear(); state.deleted.clear();
       closeSheet(true); renderAll(); return;
+    }
+    if(state.user&&state.user.uid!==user.uid){
+     storeReady=new Promise(r=>resolveStore=r);state.tasks=new Map();pend.clear();state.unsynced.clear();state.deleted.clear();closeSheet(true)
     }
     state.user = {uid:user.uid,email: user.email || '', name: user.displayName || ''};
     state.gate = ''; state.gateError = ''; state.loaded = false;
@@ -819,7 +824,7 @@ function moreMenu(){
  modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
 function moveTo(k){
- if(pop.open)pop.close();state.tab=k;renderAll()
+ if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&pinConfig())unlock()
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
@@ -830,6 +835,7 @@ function topHTML(){
   return '<div class="quick"><label class="sr" for="arch-q">بحث في الأرشيف</label><input id="arch-q" type="search" class="field-big" placeholder="بحث في الأرشيف" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
 function gateHTML(){
+  if(state.gate==='loading')return '<div class="gate" role="status">'+L('Проверяем вход…','جارٍ التحقق من الحساب…')+'</div>';
   const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
   if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
   if (state.gate === 'login') return intro(err);
@@ -837,7 +843,7 @@ function gateHTML(){
 }
 function renderMain(){
   const main = $('#main');
-  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = state.gate==='login'?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = ['login','loading'].includes(state.gate)?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
   $('#tabs').hidden = false;
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
@@ -1373,9 +1379,9 @@ function overview(a,chart=false){
  return box(h)}).join('')
 }
 function money(){
- if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
- let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
  if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
@@ -1386,19 +1392,19 @@ function money(){
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
  }
- return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
 }
 const vaultKey=()=>'journal.cash.'+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
 let revision=null,busy=false;
-async function derive(password,s){
+async function derive(password,s,exportable=false,wrap=false){
  const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},exportable,wrap?['wrapKey','unwrapKey']:['encrypt','decrypt'])
 }
 function lockVault(){clearTimeout(lockTimer);entries=[];secret=null;revision=null;if(pop.open)pop.close();renderMain()}
 function resetLock(){clearTimeout(lockTimer);if(secret)lockTimer=setTimeout(lockVault,300000)}
 document.addEventListener('pointerdown',resetLock);document.addEventListener('keydown',resetLock);
-window.addEventListener('storage',e=>{if(e.key===vaultKey())lockVault()});
+window.addEventListener('storage',e=>{if(e.key===vaultKey()||e.key===pinKey()||e.key===null)lockVault()});
 async function persist(data){
  if(busy||!secret)throw Error('locked');
  busy=true;
@@ -1409,7 +1415,108 @@ async function persist(data){
  localStorage.setItem(key,raw);revision=raw;entries=data;resetLock();renderMain()
  }finally{busy=false}
 }
-function unlock(next=()=>renderMain(),backup=null){
+// The device key stays in IndexedDB. Only the wrapped vault key goes into local storage.
+const pinKey=()=>vaultKey()+'.pin.v1';
+function pinConfig(){
+ try{
+  const c=JSON.parse(localStorage.getItem(pinKey())),v=JSON.parse(localStorage.getItem(vaultKey()));
+  return c&&v&&c.bind===JSON.stringify(v.salt)&&c.tries>=0&&c.tries<5?c:null
+ }catch{return null}
+}
+async function deviceKey(id,create){
+ const candidate=create?await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']):null;
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('bananasist-device',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+  req.onerror=req.onblocked=()=>reject(Error('device'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+    const tx=db.transaction('keys',create?'readwrite':'readonly'),keys=tx.objectStore('keys'),read=keys.get(id);
+    let result;
+    read.onsuccess=()=>{result=read.result;if(!result&&create){result=candidate;keys.add(result,id)}};
+    tx.oncomplete=()=>result?resolve(result):reject(Error('missing'));
+    tx.onabort=()=>reject(Error('storage'))
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ })
+}
+const pinInput=(name,label)=>field(label,name,'','password','inputmode="numeric" dir="ltr" autocomplete="off" minlength="6" maxlength="6" required');
+const digits=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+const pinLabel=()=>L('PIN-код · 6 цифр','رمز PIN من ٦ أرقام');
+const pinError=()=>L('Введите 6 цифр','أدخل ٦ أرقام');
+const pinCipher=(iv,id)=>({name:'AES-GCM',iv:new Uint8Array(iv),additionalData:enc.encode(id)});
+function pinSetup(){
+ if(!secret)return;
+ const id=pinKey(),key=secret,prev=localStorage.getItem(id);
+ modal(L('Быстрый вход','الدخول السريع'),'<p>'+L('PIN действует только в этом браузере. Сохраните основной пароль для восстановления доступа и копий.','يعمل الرمز في هذا المتصفح فقط. احتفظ بكلمة المرور لاستعادة الوصول والنسخ الاحتياطية.')+'</p><form id="pinSetup">'+
+ field(L('Текущий пароль','كلمة المرور الحالية'),'verifyPass','','password','required autocomplete="current-password"')+
+ pinInput('newPin',pinLabel())+pinInput('repeatPin',L('Повторите PIN','تأكيد الرمز'))+
+ '<button class="x hot">'+L('Сохранить PIN','حفظ الرمز')+'</button></form>');
+ const form=$('#pinSetup');
+ form.onsubmit=async e=>{
+  e.preventDefault();if(form.pending||!secret)return;
+  const code=digits($('#newPin').value);
+  if(!/^\d{6}$/.test(code))return error(pinError());
+  if(code!==digits($('#repeatPin').value))return error(L('PIN-коды не совпадают','الرمزان غير متطابقين'));
+  const current=revision,v=JSON.parse(current);
+  const live=()=>pop.open&&form===$('#pinSetup')&&secret===key&&id===pinKey()&&current===localStorage.getItem(vaultKey())&&prev===localStorage.getItem(id);
+  form.pending=true;
+  let verified=false;
+  try{
+   const passKey=await derive($('#verifyPass').value,v.salt,true);
+   await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},passKey,new Uint8Array(v.ct));
+   verified=true;
+   if(!live())return;
+   const device=await deviceKey(id,true),s=[...random(16)],iv=[...random(12)],outer=[...random(12)];
+   const pk=await derive(code,s,false,true);
+   const inner=await crypto.subtle.wrapKey('raw',passKey,pk,pinCipher(iv,id));
+   const ct=await crypto.subtle.encrypt(pinCipher(outer,id),device,inner);
+   if(!live())return;
+   localStorage.setItem(id,JSON.stringify({s,iv,outer,ct:[...new Uint8Array(ct)],tries:0,bind:JSON.stringify(v.salt)}));
+   pop.close();renderMain();toast(L('PIN сохранён','تم حفظ الرمز'))
+  }catch{if(live())error(verified?L('Не удалось сохранить PIN в этом браузере','تعذر حفظ الرمز في هذا المتصفح'):L('Проверьте текущий пароль','تحقق من كلمة المرور الحالية'))}
+  finally{form.pending=false}
+ }
+}
+function pinUnlock(next){
+ const id=pinKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw);
+ let saved=localStorage.getItem(id);
+ modal(L('Открыть финансы','فتح المالية'),'<form id="pinLogin">'+pinInput('pinCode',pinLabel())+
+ '<button class="x hot">'+L('Открыть','فتح')+'</button></form><p><button class="x" id="usePassword" type="button">'+L('Войти по паролю','الدخول بكلمة المرور')+'</button></p>');
+ const form=$('#pinLogin'),input=$('#pinCode');
+ const live=()=>pop.open&&form===$('#pinLogin')&&id===pinKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
+ $('#usePassword').onclick=()=>unlock(next,null,true);
+ input.focus();
+ form.onsubmit=async e=>{
+  e.preventDefault();if(form.pending||!live())return;
+  const code=digits(input.value),c=pinConfig();
+  if(!c)return unlock(next,null,true);
+  if(!/^\d{6}$/.test(code))return error(pinError());
+  form.pending=true;input.disabled=true;
+  try{
+   const device=await deviceKey(id,false);
+   const inner=await crypto.subtle.decrypt(pinCipher(c.outer,id),device,new Uint8Array(c.ct));
+   if(!live())return;
+   c.tries++;const attempt=JSON.stringify(c);localStorage.setItem(id,attempt);saved=attempt;
+   const pk=await derive(code,c.s,false,true);
+   let k;
+   try{k=await crypto.subtle.unwrapKey('raw',inner,pk,pinCipher(c.iv,id),'AES-GCM',false,['encrypt','decrypt'])}
+   catch{
+    if(!live())return;
+    if(c.tries>=5){localStorage.removeItem(id);unlock(next,null,true);error(L('PIN отключён после 5 ошибок. Введите пароль.','تم تعطيل الرمز بعد ٥ محاولات. أدخل كلمة المرور.'));return}
+    input.value='';error(L('Неверный PIN. Осталось попыток — ','رمز خاطئ. المحاولات المتبقية ')+(5-c.tries));return
+   }
+   const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},k,new Uint8Array(v.ct))));
+   if(!live())return;
+   c.tries=0;localStorage.setItem(id,JSON.stringify(c));
+   salt=v.salt;secret=k;entries=data;revision=raw;resetLock();pop.close();renderMain();next()
+  }catch{if(live()){unlock(next,null,true);error(L('PIN недоступен. Введите пароль.','الرمز غير متاح. أدخل كلمة المرور.'))}}
+  finally{input.disabled=false;form.pending=false;if(live())input.focus()}
+ }
+}
+function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
+ if(!secret&&!backup&&!passwordOnly&&pinConfig())return pinUnlock(next);
  if(secret&&!backup)return next();
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
  modal(fresh?L('Новый пароль','كلمة مرور جديدة'):L('Открыть финансы','فتح المالية'),'<p>'+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
@@ -1418,10 +1525,10 @@ function unlock(next=()=>renderMain(),backup=null){
  try{
  const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
  const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
- if(!pop.open||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
+ if(!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
  if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
- if(backup)localStorage.setItem(key,JSON.stringify(obj));
+ if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
  }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
@@ -1436,7 +1543,7 @@ function passwordChange(){
  const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
  if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
  salt=s;secret=k;
- try{await persist(entries);pop.close();toast(L('Пароль изменён','تم تغيير كلمة المرور'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
+ try{await persist(entries);localStorage.removeItem(pinKey());pop.close();renderMain();toast(L('Пароль изменён. Настройте PIN заново.','تم تغيير كلمة المرور. أعد إعداد الرمز.'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
  }
 }
 function fileOpen(restore){
@@ -1726,6 +1833,7 @@ function densityPicker(){
 function settings(){
  modal(L('Настройки','الإعدادات'),densityPicker()+speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
  '<p class="dim">'+L('Напоминания работают при открытом приложении.','التذكيرات تعمل عند فتح التطبيق.')+'</p>'+
+ (state.user?btn('exitGoogle',L('Выйти из Google','تسجيل الخروج من Google')):'')+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
  bindSpeech()
@@ -1751,6 +1859,10 @@ document.addEventListener('click',async e=>{
  case 'density':
   lsSet('density',v);applyScale();document.documentElement.dataset.density=v;
   pop.querySelectorAll('[data-x="density"]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.v===v)));return;
+ case 'exitGoogle':
+  if(fb.auth&&state.user&&confirm(L('Выйти из аккаунта на этом устройстве?','تسجيل الخروج على هذا الجهاز؟'))){
+   flushAll();await Promise.all([...pend.values()].map(x=>x.chain));lockVault();await signOut(fb.auth)
+  }return;
  case 'settings':return settings();
  case 'notify':{
  const enable=lsGet('notify')!=='yes';lsSet('notify',enable?'yes':'no');
@@ -1781,6 +1893,8 @@ document.addEventListener('click',async e=>{
  case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
  case 'add':case 'plan':return unlock(()=>editor({kind:act==='add'?'expense':'plan',date:state.tab==='calendar'?selected:todayKey(),currency:'RUB',cat:'other'}));
  case 'unlock':return unlock();
+ case 'pinSetup':return pinSetup();
+ case 'pinOff':if(secret&&confirm(L('Отключить PIN на этом устройстве? Для входа нужен будет пароль.','تعطيل الرمز على هذا الجهاز؟ ستحتاج إلى كلمة المرور.'))){localStorage.removeItem(pinKey());renderMain()}return;
  case 'lock':return lockVault();
  case 'edit':return editor(entries.find(x=>x.id===v));
  case 'delete':case 'paid':{
@@ -1814,7 +1928,7 @@ if(voiceLaunch.get('voice')==='android'){
 
 
 /* ====== НАЧАЛО НАСТРОЕК: замени этот блок на тот, что скопировал из Firebase ====== */
-let initializeApp,getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot;
+let initializeApp,getAuth, setPersistence, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot;
 const firebaseConfig = {
   apiKey: "AIzaSyDttp1ekFG0RbFzgkDYojB6HS0zwaTODjs",
   authDomain: "help-yourself-today.firebaseapp.com",
@@ -1978,7 +2092,7 @@ function authErrorText(e){
 async function login(){
   if (!fb.auth) return toast(L('Подождите загрузки Google','انتظر تحميل Google'));
   const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({prompt: 'select_account'});
+
   state.gateError = ''; renderMain();
   try { await signInWithPopup(fb.auth, provider); }
   catch(e){
@@ -1992,14 +2106,16 @@ async function login(){
 }
 async function initStore(){
  if(location.protocol==="file:"||location.hash==="#local")return localMode();
- state.gate="login";renderAll();
- try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
+ state.gate="loading";renderAll();
+ try{await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js").then(m=>({initializeApp}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js").then(m=>({getAuth, setPersistence, indexedDBLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut}=m)),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js").then(m=>({initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot}=m))])}catch{state.gate='login';state.gateError=L('Нет связи с Firebase','لا يوجد اتصال');renderAll();return}
  
   if (!firebaseConfig.apiKey){ state.gate = 'config'; state.loaded = true; renderAll(); return; }
   let db;
   try {
     const app = initializeApp(firebaseConfig);
     fb.auth = getAuth(app);
+    // Keep Firebase's fallback if persistent IndexedDB is unavailable.
+    try{await fb.auth.authStateReady();if(!fb.auth.currentUser&&typeof indexedDB!=='undefined')await setPersistence(fb.auth,indexedDBLocalPersistence)}catch{}
     try { db = initializeFirestore(app, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
     catch(e){ db = initializeFirestore(app, {}); }
   } catch(e){ state.gate = 'config'; state.gateError = 'Настройки Firebase не подходят: ' + (e && e.message ? e.message : e); state.loaded = true; renderAll(); return; }
@@ -2012,6 +2128,9 @@ async function initStore(){
       state.user = null; state.gate = 'login'; state.loaded = true;
       state.tasks = new Map(); pend.clear(); state.unsynced.clear(); state.deleted.clear();
       closeSheet(true); renderAll(); return;
+    }
+    if(state.user&&state.user.uid!==user.uid){
+     storeReady=new Promise(r=>resolveStore=r);state.tasks=new Map();pend.clear();state.unsynced.clear();state.deleted.clear();closeSheet(true)
     }
     state.user = {uid:user.uid,email: user.email || '', name: user.displayName || ''};
     state.gate = ''; state.gateError = ''; state.loaded = false;
@@ -2172,7 +2291,7 @@ function moreMenu(){
  modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
 function moveTo(k){
- if(pop.open)pop.close();state.tab=k;renderAll()
+ if(pop.open)pop.close();state.tab=k;renderAll();if(k==='money'&&!secret&&pinConfig())unlock()
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
@@ -2183,6 +2302,7 @@ function topHTML(){
   return '<div class="quick"><label class="sr" for="arch-q">Поиск по архиву</label><input id="arch-q" type="search" class="field-big" placeholder="Поиск по архиву" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
 function gateHTML(){
+  if(state.gate==='loading')return '<div class="gate" role="status">'+L('Проверяем вход…','جارٍ التحقق من الحساب…')+'</div>';
   const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
   if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
   if (state.gate === 'login') return intro(err);
@@ -2190,7 +2310,7 @@ function gateHTML(){
 }
 function renderMain(){
   const main = $('#main');
-  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = state.gate==='login'?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = ['login','loading'].includes(state.gate)?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
   $('#tabs').hidden = false;
   $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
@@ -2726,9 +2846,9 @@ function overview(a,chart=false){
  return box(h)}).join('')
 }
 function money(){
- if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
+ if(!secret)return box(heading(L('Личные финансы','المالية الشخصية'))+'<p>'+L('Операции зашифрованы в этом браузере. Для переноса используйте зашифрованную копию.','السجلات مشفرة في هذا المتصفح. استخدم نسخة مشفرة للنقل.')+'</p>'+btn('unlock',pinConfig()?L('Ввести PIN','إدخال الرمز'):hasVault()?L('Разблокировать','فتح'):L('Создать пароль','إنشاء كلمة مرور'),'hot')+' '+btn('restore',L('Восстановить копию','استعادة نسخة')));
  const tabs={overview:L('Обзор','ملخص'),ops:L('Операции','الحركات'),plans:L('Платежи','الدفعات'),chart:L('Аналитика','تحليل')};
- let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
+ let h=line(btn('add',L('+ Операция','+ حركة'),'hot'),btn('pinSetup',pinConfig()?L('Сменить PIN','تغيير الرمز'):L('Настроить PIN','إعداد رمز PIN'),'on'),btn('lock',L('Закрыть доступ','قفل')))+'<div class="flex">'+Object.keys(tabs).map(k=>btn('section',tabs[k],section===k?'on':'',k)).join('')+'</div>';
  const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)),a=sorted.filter(x=>x.date.startsWith(period));
  if(section==='overview'||section==='chart')h+=monthHeader(period,'period')+overview(a,section==='chart');
  if(section==='overview'&&entries.some(x=>!x.date))h+=box(heading(L('Без даты · вне итогов месяца','بلا تاريخ · خارج إجمالي الشهر'))+items(entries.filter(x=>!x.date)));
@@ -2739,19 +2859,19 @@ function money(){
  const data=section==='plans'?sorted.filter(x=>x.kind==='plan').reverse():section==='ops'?sorted.filter(x=>x.kind!=='plan'):a.slice(0,5);
  h+=box(heading(section==='overview'?L('Последние записи','أحدث السجلات'):tabs[section])+(section==='plans'?btn('plan',L('+ Платёж','+ دفعة')):'')+(items(data)||'<p>'+L('Пока пусто','لا توجد سجلات')+'</p>'))
  }
- return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
+ return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))
 }
 const vaultKey=()=>'journal.cash.'+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
 let revision=null,busy=false;
-async function derive(password,s){
+async function derive(password,s,exportable=false,wrap=false){
  const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},exportable,wrap?['wrapKey','unwrapKey']:['encrypt','decrypt'])
 }
 function lockVault(){clearTimeout(lockTimer);entries=[];secret=null;revision=null;if(pop.open)pop.close();renderMain()}
 function resetLock(){clearTimeout(lockTimer);if(secret)lockTimer=setTimeout(lockVault,300000)}
 document.addEventListener('pointerdown',resetLock);document.addEventListener('keydown',resetLock);
-window.addEventListener('storage',e=>{if(e.key===vaultKey())lockVault()});
+window.addEventListener('storage',e=>{if(e.key===vaultKey()||e.key===pinKey()||e.key===null)lockVault()});
 async function persist(data){
  if(busy||!secret)throw Error('locked');
  busy=true;
@@ -2762,7 +2882,108 @@ async function persist(data){
  localStorage.setItem(key,raw);revision=raw;entries=data;resetLock();renderMain()
  }finally{busy=false}
 }
-function unlock(next=()=>renderMain(),backup=null){
+// The device key stays in IndexedDB. Only the wrapped vault key goes into local storage.
+const pinKey=()=>vaultKey()+'.pin.v1';
+function pinConfig(){
+ try{
+  const c=JSON.parse(localStorage.getItem(pinKey())),v=JSON.parse(localStorage.getItem(vaultKey()));
+  return c&&v&&c.bind===JSON.stringify(v.salt)&&c.tries>=0&&c.tries<5?c:null
+ }catch{return null}
+}
+async function deviceKey(id,create){
+ const candidate=create?await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']):null;
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('bananasist-device',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+  req.onerror=req.onblocked=()=>reject(Error('device'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+    const tx=db.transaction('keys',create?'readwrite':'readonly'),keys=tx.objectStore('keys'),read=keys.get(id);
+    let result;
+    read.onsuccess=()=>{result=read.result;if(!result&&create){result=candidate;keys.add(result,id)}};
+    tx.oncomplete=()=>result?resolve(result):reject(Error('missing'));
+    tx.onabort=()=>reject(Error('storage'))
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ })
+}
+const pinInput=(name,label)=>field(label,name,'','password','inputmode="numeric" dir="ltr" autocomplete="off" minlength="6" maxlength="6" required');
+const digits=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+const pinLabel=()=>L('PIN-код · 6 цифр','رمز PIN من ٦ أرقام');
+const pinError=()=>L('Введите 6 цифр','أدخل ٦ أرقام');
+const pinCipher=(iv,id)=>({name:'AES-GCM',iv:new Uint8Array(iv),additionalData:enc.encode(id)});
+function pinSetup(){
+ if(!secret)return;
+ const id=pinKey(),key=secret,prev=localStorage.getItem(id);
+ modal(L('Быстрый вход','الدخول السريع'),'<p>'+L('PIN действует только в этом браузере. Сохраните основной пароль для восстановления доступа и копий.','يعمل الرمز في هذا المتصفح فقط. احتفظ بكلمة المرور لاستعادة الوصول والنسخ الاحتياطية.')+'</p><form id="pinSetup">'+
+ field(L('Текущий пароль','كلمة المرور الحالية'),'verifyPass','','password','required autocomplete="current-password"')+
+ pinInput('newPin',pinLabel())+pinInput('repeatPin',L('Повторите PIN','تأكيد الرمز'))+
+ '<button class="x hot">'+L('Сохранить PIN','حفظ الرمز')+'</button></form>');
+ const form=$('#pinSetup');
+ form.onsubmit=async e=>{
+  e.preventDefault();if(form.pending||!secret)return;
+  const code=digits($('#newPin').value);
+  if(!/^\d{6}$/.test(code))return error(pinError());
+  if(code!==digits($('#repeatPin').value))return error(L('PIN-коды не совпадают','الرمزان غير متطابقين'));
+  const current=revision,v=JSON.parse(current);
+  const live=()=>pop.open&&form===$('#pinSetup')&&secret===key&&id===pinKey()&&current===localStorage.getItem(vaultKey())&&prev===localStorage.getItem(id);
+  form.pending=true;
+  let verified=false;
+  try{
+   const passKey=await derive($('#verifyPass').value,v.salt,true);
+   await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},passKey,new Uint8Array(v.ct));
+   verified=true;
+   if(!live())return;
+   const device=await deviceKey(id,true),s=[...random(16)],iv=[...random(12)],outer=[...random(12)];
+   const pk=await derive(code,s,false,true);
+   const inner=await crypto.subtle.wrapKey('raw',passKey,pk,pinCipher(iv,id));
+   const ct=await crypto.subtle.encrypt(pinCipher(outer,id),device,inner);
+   if(!live())return;
+   localStorage.setItem(id,JSON.stringify({s,iv,outer,ct:[...new Uint8Array(ct)],tries:0,bind:JSON.stringify(v.salt)}));
+   pop.close();renderMain();toast(L('PIN сохранён','تم حفظ الرمز'))
+  }catch{if(live())error(verified?L('Не удалось сохранить PIN в этом браузере','تعذر حفظ الرمز في هذا المتصفح'):L('Проверьте текущий пароль','تحقق من كلمة المرور الحالية'))}
+  finally{form.pending=false}
+ }
+}
+function pinUnlock(next){
+ const id=pinKey(),raw=localStorage.getItem(vaultKey()),v=JSON.parse(raw);
+ let saved=localStorage.getItem(id);
+ modal(L('Открыть финансы','فتح المالية'),'<form id="pinLogin">'+pinInput('pinCode',pinLabel())+
+ '<button class="x hot">'+L('Открыть','فتح')+'</button></form><p><button class="x" id="usePassword" type="button">'+L('Войти по паролю','الدخول بكلمة المرور')+'</button></p>');
+ const form=$('#pinLogin'),input=$('#pinCode');
+ const live=()=>pop.open&&form===$('#pinLogin')&&id===pinKey()&&raw===localStorage.getItem(vaultKey())&&saved===localStorage.getItem(id);
+ $('#usePassword').onclick=()=>unlock(next,null,true);
+ input.focus();
+ form.onsubmit=async e=>{
+  e.preventDefault();if(form.pending||!live())return;
+  const code=digits(input.value),c=pinConfig();
+  if(!c)return unlock(next,null,true);
+  if(!/^\d{6}$/.test(code))return error(pinError());
+  form.pending=true;input.disabled=true;
+  try{
+   const device=await deviceKey(id,false);
+   const inner=await crypto.subtle.decrypt(pinCipher(c.outer,id),device,new Uint8Array(c.ct));
+   if(!live())return;
+   c.tries++;const attempt=JSON.stringify(c);localStorage.setItem(id,attempt);saved=attempt;
+   const pk=await derive(code,c.s,false,true);
+   let k;
+   try{k=await crypto.subtle.unwrapKey('raw',inner,pk,pinCipher(c.iv,id),'AES-GCM',false,['encrypt','decrypt'])}
+   catch{
+    if(!live())return;
+    if(c.tries>=5){localStorage.removeItem(id);unlock(next,null,true);error(L('PIN отключён после 5 ошибок. Введите пароль.','تم تعطيل الرمز بعد ٥ محاولات. أدخل كلمة المرور.'));return}
+    input.value='';error(L('Неверный PIN. Осталось попыток — ','رمز خاطئ. المحاولات المتبقية ')+(5-c.tries));return
+   }
+   const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},k,new Uint8Array(v.ct))));
+   if(!live())return;
+   c.tries=0;localStorage.setItem(id,JSON.stringify(c));
+   salt=v.salt;secret=k;entries=data;revision=raw;resetLock();pop.close();renderMain();next()
+  }catch{if(live()){unlock(next,null,true);error(L('PIN недоступен. Введите пароль.','الرمز غير متاح. أدخل كلمة المرور.'))}}
+  finally{input.disabled=false;form.pending=false;if(live())input.focus()}
+ }
+}
+function unlock(next=()=>renderMain(),backup=null,passwordOnly=false){
+ if(!secret&&!backup&&!passwordOnly&&pinConfig())return pinUnlock(next);
  if(secret&&!backup)return next();
  const fresh=!hasVault()&&!backup,raw=localStorage.getItem(vaultKey()),key=vaultKey();
  modal(fresh?L('Новый пароль','كلمة مرور جديدة'):L('Открыть финансы','فتح المالية'),'<p>'+L('Минимум 8 символов. Восстановить забытый пароль невозможно.','٨ أحرف على الأقل. لا يمكن استعادة كلمة المرور المنسية.')+'</p><form id="authcash">'+field(L('Пароль','كلمة المرور'),'pass','','password','required minlength="8"')+(fresh?field(L('Повторите пароль','تأكيد كلمة المرور'),'again','','password','required'):'')+'<button class="x hot">'+L('Продолжить','متابعة')+'</button></form>');
@@ -2771,10 +2992,10 @@ function unlock(next=()=>renderMain(),backup=null){
  try{
  const obj=backup||JSON.parse(raw),s=fresh?[...random(16)]:obj.salt,k=await derive(password,s);
  const data=fresh?[]:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(obj.iv)},k,new Uint8Array(obj.ct))));
- if(!pop.open||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
+ if(!pop.open||e.target&&e.target!==$('#authcash')||!$('#authcash')||key!==vaultKey()||raw!==localStorage.getItem(key))return;
  if(!Array.isArray(data)||data.some(x=>!x||typeof x.id!=='string'||typeof x.title!=='string'||typeof x.date!=='string'||x.date&&(!/^\d{4}-\d\d-\d\d$/.test(x.date)||keyOf(parseKey(x.date))!==x.date)||!Object.hasOwn(currencies,x.currency)||!['income','expense','plan'].includes(x.kind)||!Number.isFinite(x.amount)||x.amount<=0))throw Error();
  if(backup&&raw&&!confirm(L('Заменить текущие финансы копией?','استبدال البيانات الحالية بالنسخة؟')))return;
- if(backup)localStorage.setItem(key,JSON.stringify(obj));
+ if(backup){localStorage.setItem(key,JSON.stringify(obj));localStorage.removeItem(pinKey())}
  salt=s;secret=k;entries=data;revision=localStorage.getItem(key);
  if(fresh)await persist([]);resetLock();pop.close();renderMain();next()
  }catch{secret=null;entries=[];error(L('Проверьте пароль, файл и доступ к хранилищу','تحقق من كلمة المرور والملف والتخزين'))}
@@ -2789,7 +3010,7 @@ function passwordChange(){
  const old=secret,oldSalt=salt,s=[...random(16)],k=await derive(password,s);
  if(!pop.open||!$('#pwchange')||old!==secret||!secret||busy)return;
  salt=s;secret=k;
- try{await persist(entries);pop.close();toast(L('Пароль изменён','تم تغيير كلمة المرور'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
+ try{await persist(entries);localStorage.removeItem(pinKey());pop.close();renderMain();toast(L('Пароль изменён. Настройте PIN заново.','تم تغيير كلمة المرور. أعد إعداد الرمز.'))}catch{if(secret===k){secret=old;salt=oldSalt}error(fail)}
  }
 }
 function fileOpen(restore){
@@ -3079,6 +3300,7 @@ function densityPicker(){
 function settings(){
  modal(L('Настройки','الإعدادات'),densityPicker()+speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
  '<p class="dim">'+L('Напоминания работают при открытом приложении.','التذكيرات تعمل عند فتح التطبيق.')+'</p>'+
+ (state.user?btn('exitGoogle',L('Выйти из Google','تسجيل الخروج من Google')):'')+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
  bindSpeech()
@@ -3104,6 +3326,10 @@ document.addEventListener('click',async e=>{
  case 'density':
   lsSet('density',v);applyScale();document.documentElement.dataset.density=v;
   pop.querySelectorAll('[data-x="density"]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.v===v)));return;
+ case 'exitGoogle':
+  if(fb.auth&&state.user&&confirm(L('Выйти из аккаунта на этом устройстве?','تسجيل الخروج على هذا الجهاز؟'))){
+   flushAll();await Promise.all([...pend.values()].map(x=>x.chain));lockVault();await signOut(fb.auth)
+  }return;
  case 'settings':return settings();
  case 'notify':{
  const enable=lsGet('notify')!=='yes';lsSet('notify',enable?'yes':'no');
@@ -3134,6 +3360,8 @@ document.addEventListener('click',async e=>{
  case 'newtask':return editor({kind:'task',date:state.tab==='calendar'?selected:todayKey()});
  case 'add':case 'plan':return unlock(()=>editor({kind:act==='add'?'expense':'plan',date:state.tab==='calendar'?selected:todayKey(),currency:'RUB',cat:'other'}));
  case 'unlock':return unlock();
+ case 'pinSetup':return pinSetup();
+ case 'pinOff':if(secret&&confirm(L('Отключить PIN на этом устройстве? Для входа нужен будет пароль.','تعطيل الرمز على هذا الجهاز؟ ستحتاج إلى كلمة المرور.'))){localStorage.removeItem(pinKey());renderMain()}return;
  case 'lock':return lockVault();
  case 'edit':return editor(entries.find(x=>x.id===v));
  case 'delete':case 'paid':{
