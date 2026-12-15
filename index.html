@@ -1209,11 +1209,12 @@ function localMode(){
  window.addEventListener('storage',e=>{if(e.key==='j.tasks')onData(load(),true)});
 }
 function modal(title,html){
+ finishVoice();
  pop.innerHTML=line('<strong class="big">'+title+'</strong>',btn('close','×'))+html+'<p class="red" role="alert" id="err"></p>';
  if(!pop.open)pop.showModal();pop.scrollTop=0
 }
 function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
-pop.onclose=()=>{if(pop.open)return;recognizer?.abort();recognizer=null;pop.innerHTML=''};
+pop.onclose=()=>{if(pop.open)return;finishVoice();pop.innerHTML=''};
 const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
 const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
 function home(){
@@ -1362,20 +1363,35 @@ function interpret(raw){
  return {kind,title:title||raw,date,hour,amount,currency,cat:category(raw),raw}
 }
 const dialects={'ru-RU':'Русский','ar-SA':'العربية · السعودية','ar-EG':'العربية · مصر','ar-AE':'العربية · الإمارات','ar-SY':'العربية · سوريا','ar-LB':'العربية · لبنان','ar-IQ':'العربية · العراق','ar-JO':'العربية · الأردن','ar-MA':'العربية · المغرب'};
+const androidVoice=()=>/Android/i.test(navigator.userAgent);
+function installedVoice(){
+ return androidVoice()&&['standalone','fullscreen','minimal-ui'].some(mode=>window.matchMedia?.('(display-mode: '+mode+')').matches)
+}
+function androidOptions(){
+ if(!installedVoice()||location.protocol!=='https:'||location.host!=='bananadelich.github.io')return '';
+ const page='bananadelich.github.io/zadachi/index.html?voice=android'+(location.hash==='#local'?'&mode=local':'');
+ return '<a class="x" style="display:inline-block;text-decoration:none" data-open-chrome href="intent://'+page+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+page)+';end">'+L('Открыть в Chrome','فتح في Chrome')+'</a>'
+}
+function androidHelp(){
+ return L('Android → Настройки → Приложения → Chrome → Разрешения → Микрофон. Разрешите при использовании. Если у «Журнала задач» есть своё разрешение, проверьте его тоже. В Chrome откройте Настройки → Настройки сайтов → Микрофон и проверьте bananadelich.github.io.','في إعدادات Android افتح التطبيقات ← Chrome ← الأذونات ← الميكروفون. اسمح أثناء الاستخدام وتحقق من إذن الدفتر إن وُجد. راجع إذن bananadelich.github.io في إعدادات المواقع داخل Chrome.')
+}
 function voice(){
  modal(L('Голосовой ввод','إدخال صوتي'),select(L('Язык речи','لغة الكلام'),'speech',dialects,lsGet('speech')||L('ru-RU','ar-SA'))+
  '<div id="micInfo" role="status" style="margin:10px 0;white-space:pre-line"></div>'+
- btn('micTest',L('Проверить микрофон','اختبار الميكروفون'))+
+ line(btn('micTest',L('Проверить микрофон','اختبار الميكروفون')),androidOptions())+
+ (androidVoice()?'<details><summary>'+L('Разрешения Android','أذونات Android')+'</summary><small>'+androidHelp()+'</small></details>':'')+
  '<p><small>'+L('Проверка ненадолго включает микрофон без записи. При диктовке браузер может отправить звук службе распознавания.','يشغّل الاختبار الميكروفون لحظياً دون تسجيل. أثناء الإملاء قد يرسل المتصفح الصوت إلى خدمة التعرف.')+'</small></p>'+
  line(btn('listen',L('Начать запись','ابدأ التسجيل'),'hot'),btn('stop',L('Стоп','توقف')))+
- '<div id="listening" role="status"></div><textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ '<div id="listening" role="timer" style="min-height:1.4em"></div>'+btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح'))+'<textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ const openChrome=$('[data-open-chrome]');if(openChrome)openChrome.onclick=()=>finishVoice(L('Открываю Chrome…','جارٍ فتح Chrome…'));
  $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
  $('#speech').onchange=()=>{recognizer?.abort();lsSet('speech',value('speech'))};
- const info=$('#micInfo');info.dataset.stage='idle';
+ const info=$('#micInfo');info.dataset.stage='idle';micBusy(false);info.textContent=micHint('unknown');
  micPermission().then(p=>{if(info.isConnected&&info.dataset.stage==='idle')info.textContent=micHint(p)});
 }
 async function micPermission(){
- try{return (await navigator.permissions.query({name:'microphone'})).state}catch{return 'unknown'}
+ let timer;
+ try{return await Promise.race([navigator.permissions.query({name:'microphone'}).then(x=>x.state),new Promise(resolve=>{timer=setTimeout(()=>resolve('unknown'),1500)})])}catch{return 'unknown'}finally{clearTimeout(timer)}
 }
 function micHint(p){
  if(!window.isSecureContext)return L('Откройте журнал по HTTPS в Chrome.','افتح الدفتر عبر HTTPS في Chrome.');
@@ -1385,6 +1401,7 @@ function micHint(p){
  return L('Нажмите «Проверить микрофон» и разрешите доступ по запросу браузера.','اضغط «اختبار الميكروفون» واسمح بالوصول عند طلب المتصفح.')
 }
 function blockedMic(){
+ if(androidVoice())return androidHelp();
  const mac=/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints<2;
  return L('Доступ к микрофону заблокирован. В Chrome нажмите значок слева от адреса → Настройки сайта → Микрофон → Разрешить.','الوصول إلى الميكروفون محظور. في Chrome اضغط الرمز بجوار العنوان ← إعدادات الموقع ← الميكروفون ← السماح.')+
  (mac?L('\nНа Mac проверьте «Системные настройки → Конфиденциальность и безопасность → Микрофон → Google Chrome».','\nعلى Mac تحقق من إعدادات النظام ← الخصوصية والأمان ← الميكروفون ← Google Chrome.'):L('\nПроверьте также доступ браузера к микрофону в настройках устройства.','\nتحقق أيضاً من إذن الميكروفون للمتصفح في إعدادات الجهاز.'))+
@@ -1396,6 +1413,7 @@ function voiceAlternative(){
 function voiceIssue(code,p){
  if(code==='not-allowed'||code==='service-not-allowed'){
   if(p==='denied')return blockedMic();
+  if(installedVoice())return L('Распознавание заблокировано в окне приложения. Нажмите «Открыть в Chrome» или «Диктовка клавиатуры».','التعرف محظور في نافذة التطبيق. اختر فتح في Chrome أو إملاء لوحة المفاتيح.');
   return L('Браузер отклонил запрос распознавания. Проверьте микрофон кнопкой ниже. Если проверка успешна, откройте журнал в отдельном окне Chrome и повторите запись.','رفض المتصفح طلب التعرف على الكلام. اختبر الميكروفون أدناه. إذا نجح الاختبار افتح الدفتر في نافذة Chrome مستقلة وحاول مجدداً.')
  }
  if(code==='no-speech')return L('Речь не слышна. Проверьте выбранный микрофон и повторите фразу.','لم يُسمع كلام. تحقق من الميكروفون وأعد المحاولة.');
@@ -1404,53 +1422,102 @@ function voiceIssue(code,p){
  if(code==='language-not-supported')return L('Выберите другой вариант языка речи.','اختر لهجة أخرى.');
  return voiceAlternative()
 }
+let voiceJob=null;
 function micBusy(b){
- $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b
+ $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b;
+ $('[data-x="stop"]').disabled=!b
+}
+function liveJob(job){return voiceJob===job&&job.info.isConnected&&pop.open}
+function finishVoice(message='',abort=true){
+ const j=voiceJob;if(!j)return;
+ voiceJob=null;clearTimeout(j.timer);clearInterval(j.tick);
+ if(j.info.isConnected){
+  micBusy(false);j.info.textContent=message;$('#listening').textContent=''
+ }
+ if(j.sr){
+  recognizer=null;
+  if(abort)try{j.sr.abort()}catch{}
+ }
+}
+function beginVoice(mode){
+ finishVoice();const info=$('#micInfo');info.dataset.stage=mode;info.voiceError=null;error('');micBusy(true);
+ return voiceJob={info,mode}
+}
+function waitVoice(j,seconds,label,timeout){
+ clearTimeout(j.timer);clearInterval(j.tick);j.info.textContent=label;
+ const until=Date.now()+seconds*1000;
+ const tick=()=>{if(liveJob(j))$('#listening').textContent=L('Осталось ','المتبقي ')+Math.max(0,Math.ceil((until-Date.now())/1000))+L(' с',' ث')};
+ tick();j.tick=setInterval(tick,1000);
+ j.timer=setTimeout(()=>{if(voiceJob===j)finishVoice(timeout)},seconds*1000)
+}
+const permissionTimeout=()=>installedVoice()?L('Нет ответа. Откройте разрешения Android ниже или нажмите «Открыть в Chrome».','لا يوجد رد. تحقق من أذونات Android أو افتح في Chrome.'):L('Браузер не ответил. Проверьте запрос у адресной строки и доступ к микрофону в настройках устройства. Можно повторить или выбрать «Диктовка клавиатуры».','لم يستجب المتصفح. تحقق من طلب الإذن بجوار العنوان وإعدادات الميكروفون ثم أعد المحاولة أو اختر إملاء لوحة المفاتيح.');
+function stopVoice(){
+ const j=voiceJob;if(!j)return;
+ if(!j.sr||!j.started||j.stopping)return finishVoice(L('Остановлено.','تم الإيقاف.'));
+ j.stopping=true;
+ waitVoice(j,3,L('Завершаю распознавание…','جارٍ إنهاء التعرف…'),L('Служба не ответила. Проверьте текст ниже.','لم تستجب الخدمة. راجع النص أدناه.'));
+ try{j.sr.stop()}catch{finishVoice(L('Остановлено.','تم الإيقاف.'))}
+}
+function keyboardVoice(){
+ finishVoice();const info=$('#micInfo');info.dataset.stage='keyboard';
+ info.textContent=androidVoice()?L('На клавиатуре телефона выберите русский или арабский язык и нажмите микрофон. Затем нажмите «Проверить поля».','اختر العربية أو الروسية واضغط ميكروفون لوحة المفاتيح ثم «مراجعة الحقول».'):L('На Mac выберите «Правка → Начать диктовку» в меню браузера. На телефоне нажмите микрофон клавиатуры. После ввода нажмите «Проверить поля».','على Mac اختر بدء الإملاء من قائمة التحرير. على الهاتف اضغط ميكروفون لوحة المفاتيح ثم اختر «مراجعة الحقول».');
+ $('#phrase').focus();$('#phrase').scrollIntoView?.({block:'center'})
 }
 async function testMic(){
- const info=$('#micInfo');if(!info||!pop.open)return;
- info.dataset.stage='test';error('');
- if(!navigator.mediaDevices?.getUserMedia){info.textContent=voiceAlternative();return}
- micBusy(true);info.textContent=L('Разрешите доступ, если появится запрос…','اسمح بالوصول عند ظهور الطلب…');
+ if(!pop.open||!$('#micInfo')||voiceJob)return;
+ const j=beginVoice('test');
+ if(!navigator.mediaDevices?.getUserMedia)return finishVoice(voiceAlternative());
+ waitVoice(j,15,L('Разрешите доступ в окне браузера.','اسمح بالوصول في نافذة المتصفح.'),permissionTimeout());
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  stream.getTracks().forEach(t=>t.stop());
-  info.textContent=L('Микрофон доступен. Проверка завершена. ','الميكروفون متاح. انتهى الاختبار. ')+micHint('granted')
+  for(const track of stream.getTracks())track.stop();
+  if(liveJob(j))finishVoice(L('Проверка завершена. ','انتهى الاختبار. ')+micHint('granted'))
  }catch(e){
-  info.textContent=['NotAllowedError','SecurityError'].includes(e.name)?blockedMic():voiceIssue('audio-capture')
- }finally{if(info.isConnected)micBusy(false)}
+  if(liveJob(j))finishVoice(['NotAllowedError','SecurityError'].includes(e.name)?blockedMic():voiceIssue('audio-capture'))
+ }
 }
 function preview(){
  const text=value('phrase'); if(!text)return;
+ finishVoice();
  const x=interpret(text);
  x.translation=$('#translation')?.dataset.result||'';
  editor(x)
 }
 function listen(){
+ if(voiceJob||!pop.open)return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const info=$('#micInfo'),dest=$('#phrase'),status=$('#listening');
- info.dataset.stage='speech';error('');
- if(!SR){info.textContent=voiceAlternative();dest.focus();return}
- recognizer?.abort();let r;
+ const j=beginVoice('speech'),dest=$('#phrase');
+ if(!SR){finishVoice(voiceAlternative());dest.focus();return}
  try{
-  r=recognizer=new SR();r.lang=value('speech');r.interimResults=true;
-  const current=()=>dest.isConnected&&pop.open&&recognizer===r;
-  micBusy(true);info.textContent=L('Ожидаю микрофон…','بانتظار الميكروفون…');
-  r.onstart=()=>{if(current())info.textContent=L('Слушаю…','أستمع…')};
+  const r=j.sr=recognizer=new SR();r.lang=value('speech');r.interimResults=true;
+  waitVoice(j,12,L('Ожидаю микрофон…','بانتظار الميكروفون…'),permissionTimeout());
+  r.onaudiostart=()=>{if(liveJob(j)&&!j.heard&&!j.stopping)j.info.textContent=L('Микрофон включён. Говорите…','الميكروفون يعمل. تحدث الآن…')};
+  r.onstart=()=>{
+   if(!liveJob(j))return;
+   j.started=true;
+   waitVoice(j,15,L('Слушаю…','أستمع…'),L('Не получен текст. Попробуйте диктовку клавиатуры или повторите запись.','لم يصل نص. جرّب إملاء لوحة المفاتيح أو أعد التسجيل.'))
+  };
   r.onresult=e=>{
-   if(!current())return;
+   if(!liveJob(j)||!e.results.length)return;
    dest.value=Array.from(e.results,x=>x[0].transcript).join(' ');dest.oninput();
-   if(e.results[e.results.length-1].isFinal&&dest.value.trim())preview()
+   if(e.results[e.results.length-1].isFinal&&dest.value.trim())return preview();
+   if(!j.stopping&&!j.heard){
+    j.heard=true;
+    waitVoice(j,25,L('Речь распознана. Нажмите «Стоп», когда закончите.','تم التعرف على الكلام. اضغط توقف عند الانتهاء.'),L('Запись завершена. Проверьте текст ниже.','انتهى التسجيل. راجع النص أدناه.'))
+   }
   };
-  let failed=false;
   r.onerror=async e=>{
-   if(!current())return;failed=true;micBusy(false);
-   const p=await micPermission();
-   if(current())info.textContent=e.error==='aborted'?micHint(p):voiceIssue(e.error,p)
+   if(!liveJob(j))return;
+   const marker={};j.info.voiceError=marker;
+   finishVoice(e.error==='aborted'?L('Остановлено.','تم الإيقاف.'):voiceIssue(e.error,'unknown'),false);
+   if(['not-allowed','service-not-allowed'].includes(e.error)){
+    const p=await micPermission();
+    if(j.info.isConnected&&!voiceJob&&j.info.voiceError===marker&&j.info.dataset.stage==='speech')j.info.textContent=voiceIssue(e.error,p)
+   }
   };
-  r.onend=()=>{if(current()){micBusy(false);if(!failed)info.textContent=L('Запись завершена.','انتهى التسجيل.')}};
+  r.onend=()=>{if(liveJob(j))finishVoice(j.heard?L('Проверьте текст ниже.','راجع النص أدناه.'):L('Запись завершена без текста. Повторите или выберите диктовку клавиатуры.','انتهى التسجيل بلا نص. أعد المحاولة أو استخدم إملاء لوحة المفاتيح.'),false)};
   r.start()
- }catch(e){micBusy(false);info.textContent=e.name==='NotAllowedError'?blockedMic():voiceAlternative()}
+ }catch(e){finishVoice(e.name==='NotAllowedError'?blockedMic():voiceAlternative())}
 }
 async function translate(){
  const src=value('phrase'),dest=$('#translation'),arab=/[\u0621-\u064a]/.test(src);
@@ -1512,7 +1579,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-x]');if(!b)return;
  const v=b.dataset.v,act=b.dataset.x;
  switch(act){
- case 'close':pop.close();return;
+ case 'close':finishVoice();pop.close();return;
  case 'lang':flushAll();await Promise.all([...pend.values()].map(x=>x.chain));lsSet('lang',ar?'ru':'ar');location.reload();return;
  case 'local':location.hash='local';location.reload();return;
  case 'online':location.hash='';location.reload();return;
@@ -1526,7 +1593,8 @@ document.addEventListener('click',async e=>{
  case 'voice':return voice();
  case 'micTest':return testMic();
  case 'listen':return listen();
- case 'stop':return recognizer?.stop();
+ case 'stop':return stopVoice();
+ case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
  case 'today':case 'all':focusView=act==='today';lsSet('focus',act);break;
@@ -1554,7 +1622,16 @@ document.addEventListener('click',async e=>{
 });
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
+const voiceLaunch=new URLSearchParams(location.search);
+if(voiceLaunch.get('voice')==='android'&&voiceLaunch.get('mode')==='local')history.replaceState(null,'',location.pathname+'#local');
 applyScale();renderAll();initStore();
+if(voiceLaunch.get('voice')==='android'){
+ const presentVoice=()=>{
+  if(state.gate||!state.loaded||pop.open)return;
+  observer.disconnect();history.replaceState(null,'',location.pathname+location.hash);voice()
+ };
+ const observer=new MutationObserver(presentVoice);observer.observe($('#main'),{childList:true,subtree:true});presentVoice()
+}
 })();
 
 }else{
@@ -2403,11 +2480,12 @@ function localMode(){
  window.addEventListener('storage',e=>{if(e.key==='j.tasks')onData(load(),true)});
 }
 function modal(title,html){
+ finishVoice();
  pop.innerHTML=line('<strong class="big">'+title+'</strong>',btn('close','×'))+html+'<p class="red" role="alert" id="err"></p>';
  if(!pop.open)pop.showModal();pop.scrollTop=0
 }
 function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
-pop.onclose=()=>{if(pop.open)return;recognizer?.abort();recognizer=null;pop.innerHTML=''};
+pop.onclose=()=>{if(pop.open)return;finishVoice();pop.innerHTML=''};
 const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
 const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
 function home(){
@@ -2556,20 +2634,35 @@ function interpret(raw){
  return {kind,title:title||raw,date,hour,amount,currency,cat:category(raw),raw}
 }
 const dialects={'ru-RU':'Русский','ar-SA':'العربية · السعودية','ar-EG':'العربية · مصر','ar-AE':'العربية · الإمارات','ar-SY':'العربية · سوريا','ar-LB':'العربية · لبنان','ar-IQ':'العربية · العراق','ar-JO':'العربية · الأردن','ar-MA':'العربية · المغرب'};
+const androidVoice=()=>/Android/i.test(navigator.userAgent);
+function installedVoice(){
+ return androidVoice()&&['standalone','fullscreen','minimal-ui'].some(mode=>window.matchMedia?.('(display-mode: '+mode+')').matches)
+}
+function androidOptions(){
+ if(!installedVoice()||location.protocol!=='https:'||location.host!=='bananadelich.github.io')return '';
+ const page='bananadelich.github.io/zadachi/index.html?voice=android'+(location.hash==='#local'?'&mode=local':'');
+ return '<a class="x" style="display:inline-block;text-decoration:none" data-open-chrome href="intent://'+page+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+page)+';end">'+L('Открыть в Chrome','فتح في Chrome')+'</a>'
+}
+function androidHelp(){
+ return L('Android → Настройки → Приложения → Chrome → Разрешения → Микрофон. Разрешите при использовании. Если у «Журнала задач» есть своё разрешение, проверьте его тоже. В Chrome откройте Настройки → Настройки сайтов → Микрофон и проверьте bananadelich.github.io.','في إعدادات Android افتح التطبيقات ← Chrome ← الأذونات ← الميكروفون. اسمح أثناء الاستخدام وتحقق من إذن الدفتر إن وُجد. راجع إذن bananadelich.github.io في إعدادات المواقع داخل Chrome.')
+}
 function voice(){
  modal(L('Голосовой ввод','إدخال صوتي'),select(L('Язык речи','لغة الكلام'),'speech',dialects,lsGet('speech')||L('ru-RU','ar-SA'))+
  '<div id="micInfo" role="status" style="margin:10px 0;white-space:pre-line"></div>'+
- btn('micTest',L('Проверить микрофон','اختبار الميكروفون'))+
+ line(btn('micTest',L('Проверить микрофон','اختبار الميكروفون')),androidOptions())+
+ (androidVoice()?'<details><summary>'+L('Разрешения Android','أذونات Android')+'</summary><small>'+androidHelp()+'</small></details>':'')+
  '<p><small>'+L('Проверка ненадолго включает микрофон без записи. При диктовке браузер может отправить звук службе распознавания.','يشغّل الاختبار الميكروفون لحظياً دون تسجيل. أثناء الإملاء قد يرسل المتصفح الصوت إلى خدمة التعرف.')+'</small></p>'+
  line(btn('listen',L('Начать запись','ابدأ التسجيل'),'hot'),btn('stop',L('Стоп','توقف')))+
- '<div id="listening" role="status"></div><textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ '<div id="listening" role="timer" style="min-height:1.4em"></div>'+btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح'))+'<textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ const openChrome=$('[data-open-chrome]');if(openChrome)openChrome.onclick=()=>finishVoice(L('Открываю Chrome…','جارٍ فتح Chrome…'));
  $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
  $('#speech').onchange=()=>{recognizer?.abort();lsSet('speech',value('speech'))};
- const info=$('#micInfo');info.dataset.stage='idle';
+ const info=$('#micInfo');info.dataset.stage='idle';micBusy(false);info.textContent=micHint('unknown');
  micPermission().then(p=>{if(info.isConnected&&info.dataset.stage==='idle')info.textContent=micHint(p)});
 }
 async function micPermission(){
- try{return (await navigator.permissions.query({name:'microphone'})).state}catch{return 'unknown'}
+ let timer;
+ try{return await Promise.race([navigator.permissions.query({name:'microphone'}).then(x=>x.state),new Promise(resolve=>{timer=setTimeout(()=>resolve('unknown'),1500)})])}catch{return 'unknown'}finally{clearTimeout(timer)}
 }
 function micHint(p){
  if(!window.isSecureContext)return L('Откройте журнал по HTTPS в Chrome.','افتح الدفتر عبر HTTPS في Chrome.');
@@ -2579,6 +2672,7 @@ function micHint(p){
  return L('Нажмите «Проверить микрофон» и разрешите доступ по запросу браузера.','اضغط «اختبار الميكروفون» واسمح بالوصول عند طلب المتصفح.')
 }
 function blockedMic(){
+ if(androidVoice())return androidHelp();
  const mac=/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints<2;
  return L('Доступ к микрофону заблокирован. В Chrome нажмите значок слева от адреса → Настройки сайта → Микрофон → Разрешить.','الوصول إلى الميكروفون محظور. في Chrome اضغط الرمز بجوار العنوان ← إعدادات الموقع ← الميكروفون ← السماح.')+
  (mac?L('\nНа Mac проверьте «Системные настройки → Конфиденциальность и безопасность → Микрофон → Google Chrome».','\nعلى Mac تحقق من إعدادات النظام ← الخصوصية والأمان ← الميكروفون ← Google Chrome.'):L('\nПроверьте также доступ браузера к микрофону в настройках устройства.','\nتحقق أيضاً من إذن الميكروفون للمتصفح في إعدادات الجهاز.'))+
@@ -2590,6 +2684,7 @@ function voiceAlternative(){
 function voiceIssue(code,p){
  if(code==='not-allowed'||code==='service-not-allowed'){
   if(p==='denied')return blockedMic();
+  if(installedVoice())return L('Распознавание заблокировано в окне приложения. Нажмите «Открыть в Chrome» или «Диктовка клавиатуры».','التعرف محظور في نافذة التطبيق. اختر فتح في Chrome أو إملاء لوحة المفاتيح.');
   return L('Браузер отклонил запрос распознавания. Проверьте микрофон кнопкой ниже. Если проверка успешна, откройте журнал в отдельном окне Chrome и повторите запись.','رفض المتصفح طلب التعرف على الكلام. اختبر الميكروفون أدناه. إذا نجح الاختبار افتح الدفتر في نافذة Chrome مستقلة وحاول مجدداً.')
  }
  if(code==='no-speech')return L('Речь не слышна. Проверьте выбранный микрофон и повторите фразу.','لم يُسمع كلام. تحقق من الميكروفون وأعد المحاولة.');
@@ -2598,53 +2693,102 @@ function voiceIssue(code,p){
  if(code==='language-not-supported')return L('Выберите другой вариант языка речи.','اختر لهجة أخرى.');
  return voiceAlternative()
 }
+let voiceJob=null;
 function micBusy(b){
- $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b
+ $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b;
+ $('[data-x="stop"]').disabled=!b
+}
+function liveJob(job){return voiceJob===job&&job.info.isConnected&&pop.open}
+function finishVoice(message='',abort=true){
+ const j=voiceJob;if(!j)return;
+ voiceJob=null;clearTimeout(j.timer);clearInterval(j.tick);
+ if(j.info.isConnected){
+  micBusy(false);j.info.textContent=message;$('#listening').textContent=''
+ }
+ if(j.sr){
+  recognizer=null;
+  if(abort)try{j.sr.abort()}catch{}
+ }
+}
+function beginVoice(mode){
+ finishVoice();const info=$('#micInfo');info.dataset.stage=mode;info.voiceError=null;error('');micBusy(true);
+ return voiceJob={info,mode}
+}
+function waitVoice(j,seconds,label,timeout){
+ clearTimeout(j.timer);clearInterval(j.tick);j.info.textContent=label;
+ const until=Date.now()+seconds*1000;
+ const tick=()=>{if(liveJob(j))$('#listening').textContent=L('Осталось ','المتبقي ')+Math.max(0,Math.ceil((until-Date.now())/1000))+L(' с',' ث')};
+ tick();j.tick=setInterval(tick,1000);
+ j.timer=setTimeout(()=>{if(voiceJob===j)finishVoice(timeout)},seconds*1000)
+}
+const permissionTimeout=()=>installedVoice()?L('Нет ответа. Откройте разрешения Android ниже или нажмите «Открыть в Chrome».','لا يوجد رد. تحقق من أذونات Android أو افتح في Chrome.'):L('Браузер не ответил. Проверьте запрос у адресной строки и доступ к микрофону в настройках устройства. Можно повторить или выбрать «Диктовка клавиатуры».','لم يستجب المتصفح. تحقق من طلب الإذن بجوار العنوان وإعدادات الميكروفون ثم أعد المحاولة أو اختر إملاء لوحة المفاتيح.');
+function stopVoice(){
+ const j=voiceJob;if(!j)return;
+ if(!j.sr||!j.started||j.stopping)return finishVoice(L('Остановлено.','تم الإيقاف.'));
+ j.stopping=true;
+ waitVoice(j,3,L('Завершаю распознавание…','جارٍ إنهاء التعرف…'),L('Служба не ответила. Проверьте текст ниже.','لم تستجب الخدمة. راجع النص أدناه.'));
+ try{j.sr.stop()}catch{finishVoice(L('Остановлено.','تم الإيقاف.'))}
+}
+function keyboardVoice(){
+ finishVoice();const info=$('#micInfo');info.dataset.stage='keyboard';
+ info.textContent=androidVoice()?L('На клавиатуре телефона выберите русский или арабский язык и нажмите микрофон. Затем нажмите «Проверить поля».','اختر العربية أو الروسية واضغط ميكروفون لوحة المفاتيح ثم «مراجعة الحقول».'):L('На Mac выберите «Правка → Начать диктовку» в меню браузера. На телефоне нажмите микрофон клавиатуры. После ввода нажмите «Проверить поля».','على Mac اختر بدء الإملاء من قائمة التحرير. على الهاتف اضغط ميكروفون لوحة المفاتيح ثم اختر «مراجعة الحقول».');
+ $('#phrase').focus();$('#phrase').scrollIntoView?.({block:'center'})
 }
 async function testMic(){
- const info=$('#micInfo');if(!info||!pop.open)return;
- info.dataset.stage='test';error('');
- if(!navigator.mediaDevices?.getUserMedia){info.textContent=voiceAlternative();return}
- micBusy(true);info.textContent=L('Разрешите доступ, если появится запрос…','اسمح بالوصول عند ظهور الطلب…');
+ if(!pop.open||!$('#micInfo')||voiceJob)return;
+ const j=beginVoice('test');
+ if(!navigator.mediaDevices?.getUserMedia)return finishVoice(voiceAlternative());
+ waitVoice(j,15,L('Разрешите доступ в окне браузера.','اسمح بالوصول في نافذة المتصفح.'),permissionTimeout());
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  stream.getTracks().forEach(t=>t.stop());
-  info.textContent=L('Микрофон доступен. Проверка завершена. ','الميكروفون متاح. انتهى الاختبار. ')+micHint('granted')
+  for(const track of stream.getTracks())track.stop();
+  if(liveJob(j))finishVoice(L('Проверка завершена. ','انتهى الاختبار. ')+micHint('granted'))
  }catch(e){
-  info.textContent=['NotAllowedError','SecurityError'].includes(e.name)?blockedMic():voiceIssue('audio-capture')
- }finally{if(info.isConnected)micBusy(false)}
+  if(liveJob(j))finishVoice(['NotAllowedError','SecurityError'].includes(e.name)?blockedMic():voiceIssue('audio-capture'))
+ }
 }
 function preview(){
  const text=value('phrase'); if(!text)return;
+ finishVoice();
  const x=interpret(text);
  x.translation=$('#translation')?.dataset.result||'';
  editor(x)
 }
 function listen(){
+ if(voiceJob||!pop.open)return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const info=$('#micInfo'),dest=$('#phrase'),status=$('#listening');
- info.dataset.stage='speech';error('');
- if(!SR){info.textContent=voiceAlternative();dest.focus();return}
- recognizer?.abort();let r;
+ const j=beginVoice('speech'),dest=$('#phrase');
+ if(!SR){finishVoice(voiceAlternative());dest.focus();return}
  try{
-  r=recognizer=new SR();r.lang=value('speech');r.interimResults=true;
-  const current=()=>dest.isConnected&&pop.open&&recognizer===r;
-  micBusy(true);info.textContent=L('Ожидаю микрофон…','بانتظار الميكروفون…');
-  r.onstart=()=>{if(current())info.textContent=L('Слушаю…','أستمع…')};
+  const r=j.sr=recognizer=new SR();r.lang=value('speech');r.interimResults=true;
+  waitVoice(j,12,L('Ожидаю микрофон…','بانتظار الميكروفون…'),permissionTimeout());
+  r.onaudiostart=()=>{if(liveJob(j)&&!j.heard&&!j.stopping)j.info.textContent=L('Микрофон включён. Говорите…','الميكروفون يعمل. تحدث الآن…')};
+  r.onstart=()=>{
+   if(!liveJob(j))return;
+   j.started=true;
+   waitVoice(j,15,L('Слушаю…','أستمع…'),L('Не получен текст. Попробуйте диктовку клавиатуры или повторите запись.','لم يصل نص. جرّب إملاء لوحة المفاتيح أو أعد التسجيل.'))
+  };
   r.onresult=e=>{
-   if(!current())return;
+   if(!liveJob(j)||!e.results.length)return;
    dest.value=Array.from(e.results,x=>x[0].transcript).join(' ');dest.oninput();
-   if(e.results[e.results.length-1].isFinal&&dest.value.trim())preview()
+   if(e.results[e.results.length-1].isFinal&&dest.value.trim())return preview();
+   if(!j.stopping&&!j.heard){
+    j.heard=true;
+    waitVoice(j,25,L('Речь распознана. Нажмите «Стоп», когда закончите.','تم التعرف على الكلام. اضغط توقف عند الانتهاء.'),L('Запись завершена. Проверьте текст ниже.','انتهى التسجيل. راجع النص أدناه.'))
+   }
   };
-  let failed=false;
   r.onerror=async e=>{
-   if(!current())return;failed=true;micBusy(false);
-   const p=await micPermission();
-   if(current())info.textContent=e.error==='aborted'?micHint(p):voiceIssue(e.error,p)
+   if(!liveJob(j))return;
+   const marker={};j.info.voiceError=marker;
+   finishVoice(e.error==='aborted'?L('Остановлено.','تم الإيقاف.'):voiceIssue(e.error,'unknown'),false);
+   if(['not-allowed','service-not-allowed'].includes(e.error)){
+    const p=await micPermission();
+    if(j.info.isConnected&&!voiceJob&&j.info.voiceError===marker&&j.info.dataset.stage==='speech')j.info.textContent=voiceIssue(e.error,p)
+   }
   };
-  r.onend=()=>{if(current()){micBusy(false);if(!failed)info.textContent=L('Запись завершена.','انتهى التسجيل.')}};
+  r.onend=()=>{if(liveJob(j))finishVoice(j.heard?L('Проверьте текст ниже.','راجع النص أدناه.'):L('Запись завершена без текста. Повторите или выберите диктовку клавиатуры.','انتهى التسجيل بلا نص. أعد المحاولة أو استخدم إملاء لوحة المفاتيح.'),false)};
   r.start()
- }catch(e){micBusy(false);info.textContent=e.name==='NotAllowedError'?blockedMic():voiceAlternative()}
+ }catch(e){finishVoice(e.name==='NotAllowedError'?blockedMic():voiceAlternative())}
 }
 async function translate(){
  const src=value('phrase'),dest=$('#translation'),arab=/[\u0621-\u064a]/.test(src);
@@ -2706,7 +2850,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-x]');if(!b)return;
  const v=b.dataset.v,act=b.dataset.x;
  switch(act){
- case 'close':pop.close();return;
+ case 'close':finishVoice();pop.close();return;
  case 'lang':flushAll();await Promise.all([...pend.values()].map(x=>x.chain));lsSet('lang',ar?'ru':'ar');location.reload();return;
  case 'local':location.hash='local';location.reload();return;
  case 'online':location.hash='';location.reload();return;
@@ -2720,7 +2864,8 @@ document.addEventListener('click',async e=>{
  case 'voice':return voice();
  case 'micTest':return testMic();
  case 'listen':return listen();
- case 'stop':return recognizer?.stop();
+ case 'stop':return stopVoice();
+ case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
  case 'today':case 'all':focusView=act==='today';lsSet('focus',act);break;
@@ -2748,7 +2893,16 @@ document.addEventListener('click',async e=>{
 });
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
+const voiceLaunch=new URLSearchParams(location.search);
+if(voiceLaunch.get('voice')==='android'&&voiceLaunch.get('mode')==='local')history.replaceState(null,'',location.pathname+'#local');
 applyScale();renderAll();initStore();
+if(voiceLaunch.get('voice')==='android'){
+ const presentVoice=()=>{
+  if(state.gate||!state.loaded||pop.open)return;
+  observer.disconnect();history.replaceState(null,'',location.pathname+location.hash);voice()
+ };
+ const observer=new MutationObserver(presentVoice);observer.observe($('#main'),{childList:true,subtree:true});presentVoice()
+}
 })();
 
 }
