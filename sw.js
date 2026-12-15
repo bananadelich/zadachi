@@ -1,5 +1,5 @@
-const CACHE='zadachi-journal-v2-android-3';
-const shell=['./index.html','./manifest.webmanifest','./icon.png','./small.png'];
+const CACHE='zadachi-journal-navy-14';
+const shell=['./index.html','./manifest.webmanifest','./icon.png','./small.png','./maskable.png','./bananasist.svg'];
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})));
