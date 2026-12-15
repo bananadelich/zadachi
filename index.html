@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#020d28">
+<meta name="theme-color" content="#443329">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>bananasist</title>
@@ -479,7 +479,7 @@ html:lang(ar) :is(.row-body,.proj,.mini-row,.gate .err,.kcard,.kbody){text-align
 html:lang(ar) .week>small{font-size:11px;letter-spacing:0;white-space:nowrap}
 html:lang(ar) .proj{box-shadow:inset -5px 0 0 var(--pc);padding-inline-start:18px}
 html:lang(ar) .brand h1{align-self:flex-start}
-</style></head>
+</style><link rel="stylesheet" href="glass.css"></head>
 <body>
 <div class="app">
   <header class="top">
@@ -878,15 +878,55 @@ function renderHeader(){
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
 function intro(err){
- return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в bananasist','تسجيل الدخول إلى bananasist')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','إذا تابعت دون تسجيل الدخول، فستُحفظ بياناتك في هذا المتصفح فقط.')+'</small></div></div>'
+ const google='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.94a5.08 5.08 0 0 1-2.2 3.34v2.77h3.56c2.09-1.92 3.3-4.75 3.3-8.12Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.3-2.63l-3.56-2.77c-.98.66-2.24 1.05-3.74 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.12a6.7 6.7 0 0 1 0-4.24V7.04H2.17a11 11 0 0 0 0 9.92Z"/><path fill="#EA4335" d="M12 5.35c1.62 0 3.06.55 4.2 1.64l3.15-3.15A10.58 10.58 0 0 0 12 1a11 11 0 0 0-9.83 6.04l3.67 2.84C6.71 7.28 9.14 5.35 12 5.35Z"/></svg>';
+ return '<div class="welcome"><div class="locale">'+btn('lang',L('العربية','Русский'))+'</div><div class="welcomeBody"><div class="wordmark">bananasist</div><h2>'+L('Добро пожаловать!','أهلًا وسهلًا!')+'</h2><p>'+L('Задачи, встречи и финансы в одном месте','المهام والمواعيد والشؤون المالية في مكان واحد')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+google+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Без аккаунта','المتابعة دون حساب'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
  const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
  $('#tabs').innerHTML=tabs.map(([id,label,ic])=>(id==='money'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="'+id+'" aria-selected="'+(state.tab===id)+'">'+ic+'<span>'+label+'</span></button>').join('')+'<button data-x="more" role="tab" aria-selected="'+['projects','archive'].includes(state.tab)+'">'+glyph('M4 6h16M4 12h16M4 18h16')+'<span>'+L('Ещё','المزيد')+'</span></button>'
 }
+const transferTitle=L('Перенос данных','نقل البيانات');
+function downloadJSON(name,data){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+ a.download='bananasist-'+name+'-'+todayKey()+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function transferMenu(){
+ const save=L('Скачать','تنزيل'),restore=L('Восстановить','استعادة');
+ modal(transferTitle,'<p>'+L('Задачи, встречи, проекты и архив синхронизируются при входе в один аккаунт Google. Файл задач без шифрования. Храните его в безопасном месте.','تتزامن المهام والمواعيد والمشاريع والأرشيف عند استخدام حساب Google نفسه. ملف المهام غير مشفّر، فاحفظه في مكان آمن.')+'</p>'+
+ box(heading(L('Задачи и встречи','المهام والمواعيد'))+line(btn('saveTasks',save,'hot'),btn('loadTasks',L('Добавить из файла','إضافة من ملف'))))+
+ '<p>'+L('Финансы хранятся на устройстве. Для каждой копии нужен пароль раздела, PIN не подойдёт. Восстановление заменит записи выбранного раздела.','تُحفظ البيانات المالية على الجهاز. تحتاج إلى كلمة مرور القسم لكل نسخة، ولا يكفي رمز PIN. ستستبدل الاستعادة سجلات القسم المحدد.')+'</p>'+
+ ['personal','work'].map(id=>box(heading(bookName(id))+line(localStorage.getItem(bookKey(id))?btn('saveBook',save,'hot',id):'<small>'+L('Нет данных','لا توجد بيانات محلية')+'</small>',btn('loadBook',restore,'',id)))).join(''))
+}
+async function loadTasks(){
+ const f=document.createElement('input'),account=state.user;
+ f.type='file';f.accept='.json,application/json';
+ f.onchange=async()=>{
+ if(!f.files.length)return;
+ try{
+ const obj=JSON.parse(await f.files[0].text());
+ if(state.gate||!state.loaded||account!==state.user||!pop.open)return;
+ if(obj.app!=='zhurnal-zadach'||obj.v!==1||!Array.isArray(obj.tasks)||obj.tasks.some(t=>!t||typeof t.title!=='string'||!/^[a-zA-Z0-9_-]{1,60}$/.test(t.id)))throw Error();
+ const n=new Set(obj.tasks.map(t=>t.id).filter(id=>!state.tasks.has(id))).size;
+ if(!n)return error(L('Новых записей нет','لا توجد سجلات جديدة'));
+ if(!confirm(L('Добавить новые записи? Существующие останутся без изменений.','هل تريد إضافة السجلات الجديدة؟ لن تتغير السجلات الحالية.')+' ('+n+')'))return;
+ pop.close();$('#imp-text').value=JSON.stringify(obj);runImport()
+ }catch{error(L('Выберите файл задач bananasist','اختر ملف مهام bananasist'))}
+ };f.click()
+}
+function transferBook(id,restore){
+ if(busy||!['personal','work'].includes(id)||state.gate)return;
+ moveTo('money');
+ if(restore||book!==id){lockVault();book=id}
+ choosingBook=false;section='overview';period=id==='work'?'':todayKey().slice(0,7);renderMain();
+ if(restore)return fileOpen(true);
+ if(!hasVault())return;
+ unlock(()=>{if(secret&&book===id&&revision)downloadJSON(id,{...JSON.parse(revision),book})})
+}
 function moreMenu(){
  const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
- modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
+ modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('transfer',transferTitle,'item')+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
 function moveTo(k,draft=null){
  if(pop.open)pop.close();
@@ -1609,7 +1649,7 @@ function bookMoney(){
  }
  return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل رمز PIN')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))+clearControl()
 }
-const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
+const bookKey=id=>(id==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),vaultKey=()=>bookKey(book),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
 let revision=null,busy=false;
 async function derive(password,s,exportable=false,wrap=false){
@@ -1865,6 +1905,7 @@ function fileOpen(restore){
  const data=JSON.parse(await f.files[0].text());
  if(choosingBook||target!==vaultKey()||session!==secret||state.tab!=='money')return;
  if(restore){
+  if(!data||!Array.isArray(data.ct)||!Array.isArray(data.iv)||!Array.isArray(data.salt))throw Error();
   if((data.book??'personal')!==book)return error(L('Копия другого раздела. Откройте нужный раздел.','النسخة تخص قسماً آخر. افتح القسم المناسب.'));
   return unlock(undefined,data)
  }
@@ -2199,6 +2240,10 @@ document.addEventListener('click',async e=>{
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
+ case 'transfer':return transferMenu();
+ case 'saveTasks':if(state.loaded&&!state.gate)downloadJSON('tasks',{app:'zhurnal-zadach',v:1,exportedAt:nowISO(),tasks:all().filter(t=>!t.example)});return;
+ case 'loadTasks':return loadTasks();
+ case 'saveBook':case 'loadBook':return transferBook(v,act==='loadBook');
  case 'more':return moreMenu();
  case 'goto':return moveTo(v);
  case 'kindFilter':kindFilter=v;state.filter='all';if($('.board.tb'))$('.board.tb').scrollLeft=0;break;
@@ -2605,15 +2650,55 @@ function renderHeader(){
  $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
 }
 function intro(err){
- return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в bananasist','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
+ const google='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.94a5.08 5.08 0 0 1-2.2 3.34v2.77h3.56c2.09-1.92 3.3-4.75 3.3-8.12Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.3-2.63l-3.56-2.77c-.98.66-2.24 1.05-3.74 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.12a6.7 6.7 0 0 1 0-4.24V7.04H2.17a11 11 0 0 0 0 9.92Z"/><path fill="#EA4335" d="M12 5.35c1.62 0 3.06.55 4.2 1.64l3.15-3.15A10.58 10.58 0 0 0 12 1a11 11 0 0 0-9.83 6.04l3.67 2.84C6.71 7.28 9.14 5.35 12 5.35Z"/></svg>';
+ return '<div class="welcome"><div class="locale">'+btn('lang',L('العربية','Русский'))+'</div><div class="welcomeBody"><div class="wordmark">bananasist</div><h2>'+L('Добро пожаловать!','أهلًا وسهلًا!')+'</h2><p>'+L('Задачи, встречи и финансы в одном месте','المهام والمواعيد والشؤون المالية في مكان واحد')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+google+L('Войти через Google','تسجيل الدخول باستخدام Google')+'</button>'+btn('local',L('Без аккаунта','المتابعة دون حساب'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
  const tabs=[['tasks',L('Главная','الرئيسية'),glyph('M3 10l9-7 9 7v11h-7v-7h-4v7H3z')],['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16')],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6')]];
  $('#tabs').innerHTML=tabs.map(([id,label,ic])=>(id==='money'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="'+id+'" aria-selected="'+(state.tab===id)+'">'+ic+'<span>'+label+'</span></button>').join('')+'<button data-x="more" role="tab" aria-selected="'+['projects','archive'].includes(state.tab)+'">'+glyph('M4 6h16M4 12h16M4 18h16')+'<span>'+L('Ещё','المزيد')+'</span></button>'
 }
+const transferTitle=L('Перенос данных','نقل البيانات');
+function downloadJSON(name,data){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+ a.download='bananasist-'+name+'-'+todayKey()+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function transferMenu(){
+ const save=L('Скачать','تنزيل'),restore=L('Восстановить','استعادة');
+ modal(transferTitle,'<p>'+L('Задачи, встречи, проекты и архив синхронизируются при входе в один аккаунт Google. Файл задач без шифрования. Храните его в безопасном месте.','تتزامن المهام والمواعيد والمشاريع والأرشيف عند استخدام حساب Google نفسه. ملف المهام غير مشفّر، فاحفظه في مكان آمن.')+'</p>'+
+ box(heading(L('Задачи и встречи','المهام والمواعيد'))+line(btn('saveTasks',save,'hot'),btn('loadTasks',L('Добавить из файла','إضافة من ملف'))))+
+ '<p>'+L('Финансы хранятся на устройстве. Для каждой копии нужен пароль раздела, PIN не подойдёт. Восстановление заменит записи выбранного раздела.','تُحفظ البيانات المالية على الجهاز. تحتاج إلى كلمة مرور القسم لكل نسخة، ولا يكفي رمز PIN. ستستبدل الاستعادة سجلات القسم المحدد.')+'</p>'+
+ ['personal','work'].map(id=>box(heading(bookName(id))+line(localStorage.getItem(bookKey(id))?btn('saveBook',save,'hot',id):'<small>'+L('Нет данных','لا توجد بيانات محلية')+'</small>',btn('loadBook',restore,'',id)))).join(''))
+}
+async function loadTasks(){
+ const f=document.createElement('input'),account=state.user;
+ f.type='file';f.accept='.json,application/json';
+ f.onchange=async()=>{
+ if(!f.files.length)return;
+ try{
+ const obj=JSON.parse(await f.files[0].text());
+ if(state.gate||!state.loaded||account!==state.user||!pop.open)return;
+ if(obj.app!=='zhurnal-zadach'||obj.v!==1||!Array.isArray(obj.tasks)||obj.tasks.some(t=>!t||typeof t.title!=='string'||!/^[a-zA-Z0-9_-]{1,60}$/.test(t.id)))throw Error();
+ const n=new Set(obj.tasks.map(t=>t.id).filter(id=>!state.tasks.has(id))).size;
+ if(!n)return error(L('Новых записей нет','لا توجد سجلات جديدة'));
+ if(!confirm(L('Добавить новые записи? Существующие останутся без изменений.','هل تريد إضافة السجلات الجديدة؟ لن تتغير السجلات الحالية.')+' ('+n+')'))return;
+ pop.close();$('#imp-text').value=JSON.stringify(obj);runImport()
+ }catch{error(L('Выберите файл задач bananasist','اختر ملف مهام bananasist'))}
+ };f.click()
+}
+function transferBook(id,restore){
+ if(busy||!['personal','work'].includes(id)||state.gate)return;
+ moveTo('money');
+ if(restore||book!==id){lockVault();book=id}
+ choosingBook=false;section='overview';period=id==='work'?'':todayKey().slice(0,7);renderMain();
+ if(restore)return fileOpen(true);
+ if(!hasVault())return;
+ unlock(()=>{if(secret&&book===id&&revision)downloadJSON(id,{...JSON.parse(revision),book})})
+}
 function moreMenu(){
  const jump=(k,label,ic)=>'<button type="button" class="x item" data-x="goto" data-v="'+k+'">'+label+ic+'</button>';
- modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
+ modal(L('Ещё','المزيد'),jump('projects',L('Проекты','المشاريع'),ICON.proj)+jump('archive',L('Архив','الأرشيف'),ICON.archive)+btn('transfer',transferTitle,'item')+btn('report',L('Отчёт за неделю','تقرير الأسبوع'),'item')+btn('settings',L('Настройки','الإعدادات'),'item'))
 }
 function moveTo(k,draft=null){
  if(pop.open)pop.close();
@@ -3336,7 +3421,7 @@ function bookMoney(){
  }
  return h+line(btn('import',L('Импорт JSON','استيراد JSON')),btn('backup',L('Сохранить копию','حفظ نسخة')))+(pinConfig()?btn('pinOff',L('Отключить PIN','تعطيل الرمز')):'')+btn('password',L('Сменить пароль','تغيير كلمة المرور'))+clearControl()
 }
-const vaultKey=()=>(book==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),hasVault=()=>!!localStorage.getItem(vaultKey());
+const bookKey=id=>(id==='work'?'journal.work.cash.':'journal.cash.')+(state.user?.uid||'local'),vaultKey=()=>bookKey(book),hasVault=()=>!!localStorage.getItem(vaultKey());
 const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n));
 let revision=null,busy=false;
 async function derive(password,s,exportable=false,wrap=false){
@@ -3592,6 +3677,7 @@ function fileOpen(restore){
  const data=JSON.parse(await f.files[0].text());
  if(choosingBook||target!==vaultKey()||session!==secret||state.tab!=='money')return;
  if(restore){
+  if(!data||!Array.isArray(data.ct)||!Array.isArray(data.iv)||!Array.isArray(data.salt))throw Error();
   if((data.book??'personal')!==book)return error(L('Копия другого раздела. Откройте нужный раздел.','النسخة تخص قسماً آخر. افتح القسم المناسب.'));
   return unlock(undefined,data)
  }
@@ -3926,6 +4012,10 @@ document.addEventListener('click',async e=>{
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
+ case 'transfer':return transferMenu();
+ case 'saveTasks':if(state.loaded&&!state.gate)downloadJSON('tasks',{app:'zhurnal-zadach',v:1,exportedAt:nowISO(),tasks:all().filter(t=>!t.example)});return;
+ case 'loadTasks':return loadTasks();
+ case 'saveBook':case 'loadBook':return transferBook(v,act==='loadBook');
  case 'more':return moreMenu();
  case 'goto':return moveTo(v);
  case 'kindFilter':kindFilter=v;state.filter='all';if($('.board.tb'))$('.board.tb').scrollLeft=0;break;

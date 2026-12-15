@@ -1,0 +1,67 @@
+:root[data-theme=dark]{
+ --bg:#382b24;--surface:#534338;--surface-2:#45362d;--ink:#fffcf6;--muted:#f1e7dc;--faint:#d6c6b8;--line:#fff4e52e;
+ --accent:#e7fc86;--accent-ink:#262518;--accent-soft:#515634;--glass:#f6e5cf19;--glass2:#ffeedd14;--red:#ffada0
+}
+:root[data-theme=light]{--accent:#24543d;--accent-ink:#fff;--accent-soft:#deedda;--ink:#21332b;--muted:#536156;--glass:#ffffffba;--glass2:#f0ede6}
+[data-theme=dark] body{background:linear-gradient(#372b246e,#291e19a8),url(walnut.jpg) center/cover no-repeat}
+[data-theme=dark] .app{background:#31261f52;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px)}
+html header.top{border-bottom:1px solid var(--line);margin:0 12px 10px;padding-inline:3px}
+html .brand:before,html[data-theme=dark] .brand:before{background:transparent url(bunch.png) center/contain no-repeat;filter:drop-shadow(0 2px 2px #24130455)}
+html .brand h1,html[data-density=compact] .brand h1{font:bold 21px/1 Georgia,serif;color:var(--ink);letter-spacing:-.6px}
+.brand h1:before,.wordmark:before{content:'In Control';display:block;font:italic 12px/1.2 'Snell Roundhand','Segoe Script',cursive;letter-spacing:0;text-align:left}
+.brand .date{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+html #prefs button.x{color:var(--ink);background:none;border:none;padding-inline:7px}
+html .daily,html .board.tb .kcol,html .box,html .bookCard,html .quiet,html .quick form,html .row,html .proj,html .bookHeader,html nav.tabs{
+ background:var(--glass);box-shadow:inset 0 0 0 1px #ffffff0f;border:1px solid var(--line);color:var(--ink)
+}
+html .daily h2,html .figures b,html .daily small,html .figures button{color:var(--ink)}
+html .figures button[aria-pressed=true]{color:var(--accent)}
+html .dailyHead .x{background:var(--ink);color:var(--bg);border-radius:8px}
+html .board .kcard,html .box .item,html .week .x:not(.on):not(.hot){background:var(--glass2);border:1px solid var(--line)}
+html .kmark{border-color:var(--muted)}
+html .boardTools>div{background:transparent;flex:1;justify-content:space-between}
+html .boardTools{border-bottom:1px solid var(--line)}
+html .boardTools .x,html .boardTools .x.on{border-radius:0;background:transparent;color:var(--ink);border:0}
+html .boardTools .x.on{box-shadow:0 3px var(--accent)}
+html .quick form .field-big{background:transparent}
+html .quick form input::placeholder{color:var(--muted)}
+html .app nav.tabs{width:calc(100% - 20px);margin:5px auto max(8px,env(safe-area-inset-bottom));border-radius:22px;padding:4px 3px}
+html nav.tabs button[aria-selected=true] svg{background:none}
+html nav.tabs #mic{background:var(--accent);color:var(--accent-ink);box-shadow:none;border-radius:50%;transform:none;width:56px;height:56px;flex:0 0 56px}
+[data-theme=dark] :is(.x.item,.bookHeader,.cashActions .x,.week .x){border-color:var(--line)}
+[data-theme=dark] .cashActions .x{background:var(--glass);color:var(--ink)}
+[data-theme=dark] .cashSummary b{color:var(--accent)}
+[data-theme=dark] .x.red{color:#ffb8ac}
+[data-theme=dark] .x.green{color:#d8f8b1}
+[data-theme=dark] dialog,[data-theme=dark] .sheet{background:#40332c}
+html main:has(.welcome){padding:0;display:flex}
+.app:has(.welcome){max-width:none}
+.app:has(.welcome) header.top{display:none}
+html .welcome{margin:auto;min-height:100%;width:100%;max-width:none;display:flex;align-items:center;justify-content:center;position:relative;background:#17341e url(leaves.jpg) 70% center/cover no-repeat;border:none;border-radius:0;padding:62px 18px 26px;color:#113e2b}
+.welcome .locale{position:absolute;top:14px;inset-inline-end:16px}
+.welcome .locale button{color:#183d29;background:#fffff4eb}
+html .welcomeBody{background:#fffcf0d9;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);width:min(98%,390px);border-radius:27px;border:1px solid #fff9;padding:34px 20px;box-shadow:0 10px 35px #001c1522}
+html .welcomeBody p,html .welcomeBody small{color:#324638}
+html .welcomeBody h2{color:#123d29;font-size:23px;margin:26px 0 12px}
+html .welcomeBody .err{color:#962f21}
+html .welcomeBody button.big-btn{background:white;border:1px solid #b5b6b0;border-radius:26px;color:#202124;display:flex;align-items:center;gap:12px;font-size:15px}
+html .welcomeBody .x{color:#184936;background:none;border:0;text-decoration:underline}
+.wordmark{display:inline-block;direction:ltr;position:relative;font:bold clamp(26px,7vw,37px)/1 Georgia,serif;padding-left:1.55em}
+.wordmark:before{font-size:.51em}
+.wordmark:after{content:'';position:absolute;inset:0 auto 0 0;width:1.45em;background:currentColor;mask:url(mark.svg) center/contain no-repeat;-webkit-mask:url(mark.svg) center/contain no-repeat}
+@media(min-width:850px){
+ html .welcome{justify-content:flex-start;background:#fbf5eb url(leaves.jpg) right center/auto 100% no-repeat;padding-inline-start:5vw;direction:ltr}
+ html .welcomeBody{width:min(44vw,540px);padding:48px;background:#fffcf2ed}
+ html:lang(ar) .welcomeBody{direction:rtl}
+}
+@media(max-width:365px){html .brand h1,html[data-density=compact] .brand h1{font-size:17px}html #prefs button.x{padding-inline:4px}}
+html .app nav.tabs #mic{margin:0;align-self:center;justify-self:center}
+html .boardTools .x.on{border:0;box-shadow:inset 0 -3px var(--accent)}
+html .boardTools>div{border:0}
+html .box b.big{color:var(--accent)}
+html .brand h1:before{font-size:13px;font-weight:600}
+html .welcomeBody .wordmark:after{width:1.55em;transform:scale(1.35);transform-origin:70% 50%}
+html .welcomeBody .wordmark{padding-left:1.65em}
+html .board.tb .kdot{margin-left:0;margin-right:0;margin-inline-end:6px}
+html .board .khint{color:var(--muted)}
+html[data-theme=dark] .app{background:#35292036}
