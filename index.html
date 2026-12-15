@@ -323,6 +323,16 @@ header.top{align-items:center;padding-top:16px}.brand{flex:1}.brand h1{letter-sp
 .x,.box,dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}.x{min-height:40px;padding:8px 13px;font-weight:550;font-size:14px}.x:hover,.x.on{background:var(--accent-soft);color:var(--accent)}.x.hot,nav #mic{background:var(--accent);color:var(--accent-ink)}.box{padding:16px;margin:12px 0;overflow-wrap:anywhere}.box h3,h2{margin:0 0 10px}.box small,dialog small,.dim{color:var(--muted);font-size:14px}.box b{font-variant-numeric:tabular-nums}.big{font-size:24px;letter-spacing:-.5px}.grid,.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.week{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px}.week .x{padding:4px;min-height:57px}.week .on{outline:2px solid var(--accent)}.week small{display:block;font-size:12px;color:var(--accent);height:18px}.week em{color:var(--done)}.red{color:var(--danger)}.green{color:var(--done)}
 dialog{width:min(94vw,480px);max-height:90dvh;padding:20px;box-shadow:var(--shadow)}dialog::backdrop{background:var(--scrim)}dialog label,.grid label{display:block;font-size:14px;color:var(--muted);margin:7px 0}dialog .inp{margin:4px 0;width:100%;min-width:0}dialog textarea{min-height:68px}dialog [hidden]{display:none!important}.x.item{display:flex;width:100%;justify-content:space-between;text-align:start;gap:12px;margin:6px 0;align-items:center}.item span{min-width:0;overflow-wrap:anywhere}.item b{flex-shrink:0}nav #mic{align-self:center;flex:0 0 48px;border-radius:22px;height:48px;justify-content:center}nav.tabs{align-items:center;padding-inline:5px}nav.tabs button{padding-inline:1px;font-size:clamp(10px,2.7vw,12px);min-width:0}#prefs button{padding:6px 10px;font-size:16px}.tally{flex-basis:100%}.tally .tile{flex:1}.row-body,.kbody,.kcard,.proj,[dir=rtl] button:not(.x){text-align:start}progress{width:100%;accent-color:var(--accent)}.feature{background:var(--accent-soft);border:none}.feature .row{border-radius:12px;margin:5px 0}.x:focus-visible{outline:2px solid var(--accent)}[dir=rtl] .badge{right:60%;left:auto}
 dialog::backdrop{backdrop-filter:blur(4px)}dialog .big{font-size:21px}dialog input,dialog textarea,dialog select{color:var(--ink)}dialog .inp:disabled{opacity:.6}dialog textarea.inp{min-height:84px;resize:vertical;padding:10px 12px}.x.item{line-height:1.55}.feature h3{margin:0}.box h3{font-size:17px}.week>small{font-size:12px}nav.tabs{flex-shrink:0}.row-body{text-align:start}#mic:focus-visible{outline:2px solid var(--ink)}@media(max-width:375px){.brand h1{font-size:18px}#prefs button{font-size:14px;padding:5px 8px}main{padding-inline:10px}.box{padding:10px}.x{font-size:13px}} 
+</style><style>:root{--accent:#3053c5;--bg:#f4f6fb;--accent-soft:#e6edff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#98b6ff;--bg:#101622;--accent-soft:#213360}}
+:root[data-theme=dark]{--accent:#98b6ff;--bg:#101622;--accent-soft:#213360}
+.app{max-width:790px}header.top{padding:16px 21px 14px;gap:7px}.brand{min-width:0;padding-inline-start:46px;position:relative}.brand:before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:12px;background:#3154c5;box-shadow:0 4px 10px #21459822}.brand:after{content:"";width:15px;height:8px;position:absolute;inset-inline-start:9px;top:50%;border:solid white;border-width:0 0 3px 3px;transform:translateY(-70%) rotate(-45deg)}.brand h1{font-size:20px;letter-spacing:-.4px}.brand .date{font-size:12px;margin:0}#prefs{gap:5px}#prefs button{display:grid;place-items:center;min-height:38px;font-size:14px;padding:6px 9px;border-radius:12px}#prefs svg{width:19px}#tally{display:none}main{padding:0 20px 24px}.scene{position:relative;overflow:hidden;background:linear-gradient(112deg,#183894,#426adb 70%,#769eef);border-radius:23px;color:white;padding:22px 24px 44px;isolation:isolate}.scene>div{color:#e2ebff;font-size:15px;font-weight:500}.scene strong{display:block;font-size:34px;letter-spacing:-1px;margin-top:3px;line-height:1.2}.sky{position:absolute;height:100%;width:auto;inset-inline-end:0;bottom:0;z-index:-1}[dir=rtl] .sky{transform:scaleX(-1)}[dir=rtl] :is(.brand h1,.scene strong){letter-spacing:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:-25px 14px 14px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 4px;box-shadow:0 7px 17px #192e630b}.metric{border:0;background:transparent;font-size:13px;font-weight:500;color:var(--muted);padding:3px;position:relative;border-radius:12px}.metric+.metric:before{content:"";position:absolute;inset-inline-start:0;inset-block:8px;width:1px;background:var(--line)}.metric span{display:flex;align-items:center;justify-content:center;gap:7px}.metric b{font-size:24px;color:var(--ink)}.metric svg{width:19px;color:var(--accent)}.late svg,.late h2{color:var(--danger)}.done svg,.done h2{color:var(--done)}.metric:hover,.metric[aria-pressed=true]{background:var(--accent-soft)}
+.quick{padding:5px 0 9px}.quick form{border-radius:17px;border:1px solid var(--line);background:var(--surface);padding:5px;align-items:center;box-shadow:0 3px 8px #11235505}.quick .field-big{height:43px;border:none;padding-inline:12px}.quick form:focus-within{border-color:var(--accent)}.quick .field-big:focus{box-shadow:none}.quick .btn-add{height:42px;width:44px}.src-row{padding-inline:3px}.src-row .chip{font-size:13px}.dayTabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);margin:5px 0 13px}.dayTabs .x{background:none;border:none;color:var(--muted);padding:10px 12px;border-radius:0;font-size:15px}.dayTabs button.on{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}.dayTabs button:last-child{margin-inline-start:auto;display:flex;align-items:center;gap:4px;font-size:13px}.dayTabs svg{width:17px}.taskGroup h2{display:flex;align-items:center;gap:8px;margin:17px 0 8px;font-size:17px}.taskGroup small{color:var(--muted);font-weight:500}.taskGroup .row{align-items:center;padding:15px}.row-body{text-align:start}.list{border-radius:17px}.check{border-color:var(--faint)}.quiet,.welcome{border-radius:21px;border:1px solid var(--line);background:var(--surface);text-align:center;overflow:hidden}.quiet{padding:25px 18px}.quiet>svg{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);padding:10px;color:var(--accent)}.quiet h3{margin:8px 0 4px;font-size:19px}.quiet p,.welcomeBody p,.welcomeBody small{max-width:38ch;color:var(--muted);margin:0 auto 15px;font-size:14px}.welcome{max-width:530px;margin:clamp(16px,7vh,80px) auto 15px;box-shadow:0 20px 60px #10266c0b}.welcome .scene{text-align:start;border-radius:0;padding-block:36px}.welcome .scene strong{font-size:25px;max-width:55%}.welcomeBody{padding:28px}.welcomeBody button{width:100%;justify-content:center;min-height:48px;margin:6px 0}.welcomeBody small{display:block;margin:6px auto;font-size:13px}
+nav.tabs{padding-top:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #223a7207}nav.tabs button[aria-selected=true] svg{background:var(--accent-soft);width:46px;height:30px;padding:4px;border-radius:20px}nav.tabs button:not(#mic) svg{height:30px}nav #mic{border-radius:18px;box-shadow:0 4px 12px #26439133}#mic span{font-size:10px;font-weight:650}nav.tabs button:not(#mic){align-items:center;min-height:62px}
+.langPick{display:flex;align-items:end;gap:10px;margin-bottom:12px}.langPick label{flex:1;min-width:0;margin:0}.langPick .x,.langPick .inp{height:44px;margin-bottom:0}.recordPanel{text-align:center;background:var(--surface-2);border-radius:20px;padding:14px 10px;display:grid;justify-items:center;gap:8px}.pulse{border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);height:44px;width:44px}.recordPanel[data-mode=speech] .pulse{background:#cb3a50;color:white;box-shadow:0 0 0 6px #cb3a501c}.recordPanel[data-mode=test] .pulse{color:var(--wait);background:var(--wait-soft)}#micInfo{white-space:pre-line;font-weight:550;font-size:15px}#listening:empty{display:none}.voiceButtons{display:flex;gap:10px;margin:14px 0}.voiceButtons button{flex:1;min-height:46px}.voiceButtons button:disabled{display:none}.voiceButtons [data-x=stop]{background:#bb2944;color:white}dialog button:disabled{opacity:.55}dialog #phrase{height:78px;min-height:60px}dialog:has(#phrase){padding:16px}dialog:has(#phrase)>.line:first-child{margin-top:0}
+@media(max-width:540px){main{padding-inline:12px}header.top{padding:12px 14px}.brand h1{font-size:18px}.scene{padding:17px 18px 39px}.sky{height:85%}.scene strong{font-size:29px}.scene>div{font-size:13px}.metric{font-size:12px}.metrics{margin-inline:8px;padding:6px 3px;margin-bottom:8px}.dayTabs .x{font-size:14px;padding:10px 8px}.welcomeBody{padding:22px}.welcome .sky{height:71%}.welcome .scene strong{font-size:22px}.row .pill{font-size:11px}}
+@media(max-width:385px){.brand h1{font-size:16px}#prefs button{padding:5px 6px}.brand{padding-inline-start:39px}.sky{height:72%}.metric{font-size:11px}.dayTabs .x{font-size:13px;padding:8px 5px}.welcome .sky{height:60%}.langPick .x{font-size:12px;padding:6px}.langPick .inp{font-size:15px;padding-inline:6px}}
 </style></head>
 <body>
 <div class="app">
@@ -709,41 +719,42 @@ function renderAll(){
   renderHeader(); renderMain(); renderNav(); renderSheet(false); renderDatalist();
 }
 function tile(n, label, cls){ return '<div class="tile ' + (cls || '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; }
+const scenery='<svg class="sky" aria-hidden="true" viewBox="0 0 310 140" fill="none"><circle cx="224" cy="68" r="52" fill="#ffffff" opacity=".09"/><circle cx="224" cy="68" r="34" fill="#ffda91"/><path d="M25 140L115 65Q121 60 128 66L155 84 186 52Q192 47 197 53L225 79 269 44 310 63V140" fill="#94bafa"/><path d="M131 108L207 66 242 87 310 55V140H55" fill="#6089dc"/><path d="M0 140Q105 80 165 106T310 75V140" fill="#324fb0"/><path d="M86 140Q156 111 185 116T310 94V140" fill="#243d90"/><path d="M99 35q6-2 11 4 3-7 11-7m8 16q4-1 7 3 2-4 7-5" stroke="#fff" opacity=".85" stroke-width="2" stroke-linecap="round"/><path d="M269 46V14" stroke="#fff" stroke-width="2"/><path d="M269 14h25l-6 7 6 7h-25" fill="#ffab87"/></svg>';
 function renderHeader(){
-  const tk = todayKey(); const list = all();
-  const doneToday = list.filter(t => t.status === 'done' && t.closedAt && dayKeyISO(t.closedAt) === tk).length;
-  const active = list.filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
-  const overdue = list.filter(t => ACTIVE.includes(t.status) && t.due && t.due < tk).length;
-  $('#prefs').innerHTML=btn('lang',L('العربية','Русский'))+btn('theme','◐')+btn('settings','⚙');
-  $('#head-date').textContent = cap(F_HEAD.format(new Date()));
-  $('#tally').innerHTML = tile(doneToday, 'أنجزت اليوم', 'done') + tile(active, 'نشطة') + (overdue ? tile(overdue, 'متأخرة', 'over') : '');
+ $('#prefs').innerHTML=btn('lang',L('العربية','Русский'))+
+ btn('theme',glyph('M20.5 14A9 9 0 0110 3a9 9 0 1010.5 11Z')+'<span class="sr">'+L('Тема','المظهر')+'</span>')+
+ btn('settings',glyph('M4 7h6m4 0h6M4 17h10m4 0h2M10 7a2 2 0 104 0 2 2 0 10-4 0M14 17a2 2 0 104 0 2 2 0 10-4 0')+'<span class="sr">'+L('Настройки','الإعدادات')+'</span>');
+ $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
+}
+function intro(err){
+ return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в журнал','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
   const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
   const tabs = [['tasks', 'المهام', ICON.tasks, active], ['projects', 'المشاريع', ICON.proj, 0], ['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16'),0],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6'),0],['archive', 'الأرشيف', ICON.archive, 0]];
-  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic:'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
+  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
 function topHTML(){
  if(['calendar','money'].includes(state.tab))return '';
-  if (state.tab === 'tasks') return '<div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">تكليف جديد</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="ما المهمة الجديدة؟"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
+  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">تكليف جديد</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="أضف مهمة…"><button class="btn-add" type="submit" aria-label="إضافة مهمة">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
   if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">مشروع جديد</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="مشروع جديد، مثل معرض"><button class="btn-add" type="submit" aria-label="إنشاء مشروع">' + ICON.plus + '</button></form></div>';
   return '<div class="quick"><label class="sr" for="arch-q">بحث في الأرشيف</label><input id="arch-q" type="search" class="field-big" placeholder="بحث في الأرشيف" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
 function gateHTML(){
   const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
   if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
-  if (state.gate === 'login') return '<div class="gate"><h2>الدخول إلى الدفتر</h2><p>سجّل الدخول بحساب Google لعرض مهامك.</p>' + err + '<button type="button" class="big-btn" data-act="login">الدخول عبر Google</button></div>';
+  if (state.gate === 'login') return intro(err);
   return '<div class="gate"><p>جارٍ التحميل…</p>' + err + '</div>';
 }
 function renderMain(){
   const main = $('#main');
-  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = state.gate==='login'?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
   $('#tabs').hidden = false;
-  $('.app').classList.toggle('wide', (state.tab === 'tasks' && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
+  $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
-  if (state.tab === 'tasks') renderSrcRow();
+  if (state.tab === 'tasks'){ renderSrcRow(); $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>جارٍ تحميل المهام…</p></div>'
     : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
 }
@@ -1128,8 +1139,9 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target.dataset.form;
   if (f === 'quick'){
+    slice='today';
     const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
-    createTask({title, kind:'task', source: state.src}); inp.value = ''; inp.focus();
+    createTask({title, kind:'task', source: state.src});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
     if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
   } else if (f === 'proj'){
     const inp = $('#p-input'); const title = inp.value.trim(); if (!title) return;
@@ -1187,7 +1199,7 @@ document.addEventListener('drop', e => {
 });
 
 const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
-const mic='<button id="mic" data-x="voice" aria-label="'+L('Голосовой ввод','إدخال صوتي')+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</button>';
+const mic=()=>'<button id="mic" data-x="voice" aria-label="'+L('Начать запись','ابدأ التسجيل')+' · '+dialects[speechChoice()]+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'<span>'+(speechChoice()==='ar-SY'?'عربي':'RU')+'</span></button>';
 const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
 const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
 let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=lsGet('focus')!=='all',entries=[],secret=null,salt,recognizer,lockTimer;
@@ -1205,7 +1217,7 @@ function localMode(){
  const load=()=>new Map(JSON.parse(localStorage.getItem('j.tasks')||'[]'));
  function save(id,x,patch){const map=load();if(!x)map.delete(id);else map.set(id,{...patch&&map.get(id),...x,id});localStorage.setItem('j.tasks',JSON.stringify([...map]))}
  resolveStore({set:save,update:(i,x)=>save(i,x,true),remove:i=>save(i)});
- state.gate='';onData(load(),true);showBanner('local',L('Локальный журнал · данные только в этом браузере','دفتر محلي · البيانات في هذا المتصفح فقط'));
+ state.gate='';onData(load(),true);
  window.addEventListener('storage',e=>{if(e.key==='j.tasks')onData(load(),true)});
 }
 function modal(title,html){
@@ -1217,14 +1229,33 @@ function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
 pop.onclose=()=>{if(pop.open)return;finishVoice();pop.innerHTML=''};
 const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
 const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
+let slice='today';
+function daySummary(){
+ const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.kind==='task'&&t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||(a.hour||'99').localeCompare(b.hour||'99')),late=a.filter(t=>t.due&&t.due<d);
+ return {a,done,due,late,d}
+}
+function overviewDay(){
+ const {done,due,late}=daySummary();
+ const metric=(k,n,label,icon)=>'<button data-x="slice" data-v="'+k+'" class="metric '+k+'" aria-pressed="'+(focusView&&slice===k)+'"><span>'+glyph(icon)+'<b>'+n+'</b></span>'+label+'</button>';
+ return '<div class="scene">'+scenery+'<div>'+cap(F_HEAD.format(new Date()))+'</div><strong>'+L('Мой день','يومي')+'</strong></div><div class="metrics">'+
+ metric('due',due.length,L('На сегодня','لليوم'),'M4 5h16v16H4zM8 3v4m8-4v4M4 11h16')+
+ metric('late',late.length,L('Просрочено','متأخرة'),'M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+
+ metric('done',done.length,L('Готово сегодня','أُنجزت اليوم'),'M12 3a9 9 0 100 18 9 9 0 100-18M8 12l3 3 5-6')+'</div>'
+}
 function home(){
- const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d),late=a.filter(t=>t.due&&t.due<d);
- let h=line('<div class="flex">'+btn('today',L('Сегодня','اليوم'),focusView?'hot':'')+btn('all',L('Все задачи','كل المهام'),focusView?'':'hot')+'</div>',btn('report',L('За 7 дней','آخر ٧ أيام')));
+ const {d,a,done,due,late}=daySummary();
+ let h='<div class="dayTabs">'+btn('today',L('Сегодня','اليوم'),focusView&&slice==='today'?'on':'')+btn('all',L('Все задачи','كل المهام')+' · '+a.length,!focusView?'on':'')+btn('report',glyph('M4 20V10m7 10V4m7 16v-7')+L('7 дней','٧ أيام'))+'</div>';
  if(!focusView)return h+tasksHTML();
- const top=a.filter(t=>t.urgent||t.due&&t.due<=d).concat(a.filter(t=>!t.urgent&&(!t.due||t.due>d))).slice(0,3);
- h+=box(line(heading(L('Главное на сегодня','أولويات اليوم')),btn('newtask',L('+ Задача','+ مهمة')))+(rows(top)||L('Здесь появятся три приоритетные задачи.','ستظهر هنا أهم ثلاث مهام.')),'feature');
- for(const [label,list] of [[L('Просрочено','متأخرة'),late],[L('Срок сегодня','موعدها اليوم'),due],[L('Жду ответа','بانتظار الرد'),a.filter(t=>t.status==='wait')],[L('Выполнено','مكتملة'),done]])if(list.length)h+=box(heading(label+' · '+list.length)+rows(list));
- return h+(a.length>3?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
+ const section=(title,list,cls='')=>list.length?'<section class="taskGroup '+cls+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="list">'+rows(list)+'</div></section>':'';
+ const empty=(title,body)=>'<div class="quiet">'+glyph('M5 4h14v16H5zM9 10l2 2 4-5M9 16h6')+'<h3>'+title+'</h3><p>'+body+'</p>'+btn('newtask',L('+ Задача на сегодня','+ مهمة لليوم'),'hot')+'</div>';
+ if(slice!=='today'){
+  const [title,list,msg]={late:[L('Просрочено','متأخرة'),late,L('Просроченных задач нет','لا توجد مهام متأخرة')],due:[L('План на сегодня','خطة اليوم'),due,L('На сегодня задач нет','لا توجد مهام لليوم')],done:[L('Выполнено сегодня','أُنجزت اليوم'),done,L('Пока нет завершённых задач','لا توجد مهام مكتملة بعد')]}[slice];
+  return h+btn('today',L('Показать весь день','عرض اليوم كاملاً'),'reset')+(section(title,list,slice)||empty(msg,L('Здесь будут задачи выбранной группы.','ستظهر هنا مهام هذه المجموعة.')))
+ }
+ const other=a.filter(t=>!t.due||t.due>d),urgent=other.filter(t=>t.urgent),wait=other.filter(t=>!t.urgent&&t.status==='wait'),free=other.filter(t=>!t.urgent&&!t.due&&t.status!=='wait'),future=other.filter(t=>!t.urgent&&t.due&&t.status!=='wait');
+ const plan=section(L('Просрочено','متأخرة'),late,'late')+section(L('План на сегодня','خطة اليوم'),due,'due')+section(L('Срочно','عاجلة'),urgent);
+ h+=plan||(a.length?'<div class="line"><b>'+L('На сегодня задач нет','لا توجد مهام لليوم')+'</b>'+btn('newtask',L('+ На сегодня','+ لليوم'))+'</div>':empty(done.length?L('План на сегодня закрыт','اكتملت مهام اليوم'):L('День свободен','يومك خالٍ من المواعيد'),L('Добавьте задачу выше или нажмите микрофон и скажите, что нужно сделать.','أضف مهمة أعلاه أو اضغط الميكروفون وقل ما تريد إنجازه.')));
+ return h+section(L('Жду ответа','بانتظار الرد'),wait)+section(L('Без срока','بلا موعد'),free.slice(0,3))+section(L('Ближайшие задачи','المهام القادمة'),future.slice(0,3))+section(L('Выполнено сегодня','أُنجزت اليوم'),done,'done')+((future.length>3||free.length>3)?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
 }
 function monthHeader(k,act){return line(btn(act,'−','',-1),'<b>'+cap(F({month:'long',year:'numeric'}).format(parseKey(k+'-01')))+'</b>'+btn(act,'+','',1))}
 function calendar(){
@@ -1362,7 +1393,36 @@ function interpret(raw){
  const title=financial?raw.replace(/^.*?(?:على|\sна)\s+(?=[а-яёА-ЯЁء-ي])/u,'').trim():raw;
  return {kind,title:title||raw,date,hour,amount,currency,cat:category(raw),raw}
 }
-const dialects={'ru-RU':'Русский','ar-SA':'العربية · السعودية','ar-EG':'العربية · مصر','ar-AE':'العربية · الإمارات','ar-SY':'العربية · سوريا','ar-LB':'العربية · لبنان','ar-IQ':'العربية · العراق','ar-JO':'العربية · الأردن','ar-MA':'العربية · المغرب'};
+const dialects={'ru-RU':'Русский','ar-SY':'العربية (سوريا)'};
+function deviceSpeech(){
+ for(const tag of [navigator.language,...(navigator.languages||[])]){
+  const base=(tag||'').toLowerCase().split(/[-_]/)[0];
+  if(base==='ar')return 'ar-SY';
+  if(base==='ru')return 'ru-RU'
+ }
+ return L('ru-RU','ar-SY')
+}
+function speechChoice(){
+ const v=lsGet('voiceLanguage');
+ return Object.hasOwn(dialects,v)?v:deviceSpeech()
+}
+function speechPicker(){
+ return '<div class="langPick">'+select(L('Язык речи','لغة الكلام'),'speech',dialects,speechChoice())+
+ btn('systemVoice',L('Как в системе','حسب النظام'),speechChoice()===deviceSpeech()?'on':'')+'</div>'
+}
+function bindSpeech(){
+ const s=$('#speech');
+ const change=reset=>{
+  const restart=voiceJob?.mode==='speech'&&!voiceJob.stopping;
+  finishVoice();
+  if(reset)s.value=deviceSpeech();
+  lsSet('voiceLanguage',reset?'':s.value);
+  $('[data-x="systemVoice"]').classList.toggle('on',s.value===deviceSpeech());
+  renderNav();if(restart)listen()
+ };
+ s.onchange=()=>change(false);
+ $('[data-x="systemVoice"]').onclick=()=>change(true)
+}
 const androidVoice=()=>/Android/i.test(navigator.userAgent);
 function installedVoice(){
  return androidVoice()&&['standalone','fullscreen','minimal-ui'].some(mode=>window.matchMedia?.('(display-mode: '+mode+')').matches)
@@ -1375,18 +1435,21 @@ function androidOptions(){
 function androidHelp(){
  return L('Android → Настройки → Приложения → Chrome → Разрешения → Микрофон. Разрешите при использовании. Если у «Журнала задач» есть своё разрешение, проверьте его тоже. В Chrome откройте Настройки → Настройки сайтов → Микрофон и проверьте bananadelich.github.io.','في إعدادات Android افتح التطبيقات ← Chrome ← الأذونات ← الميكروفون. اسمح أثناء الاستخدام وتحقق من إذن الدفتر إن وُجد. راجع إذن bananadelich.github.io في إعدادات المواقع داخل Chrome.')
 }
-function voice(){
- modal(L('Голосовой ввод','إدخال صوتي'),select(L('Язык речи','لغة الكلام'),'speech',dialects,lsGet('speech')||L('ru-RU','ar-SA'))+
- '<div id="micInfo" role="status" style="margin:10px 0;white-space:pre-line"></div>'+
- line(btn('micTest',L('Проверить микрофон','اختبار الميكروفون')),androidOptions())+
+function voice(start=false){
+ modal(L('Голосовой ввод','إدخال صوتي'),speechPicker()+
+ '<div class="recordPanel"><span class="pulse">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</span><div id="micInfo" role="status"></div><small id="listening" role="timer"></small></div>'+
+ '<div class="voiceButtons">'+btn('listen',L('Начать запись','ابدأ التسجيل'),'hot')+btn('stop',L('Стоп','توقف'))+btn('close',L('Отмена','إلغاء'))+'</div>'+
+ '<textarea class="inp" dir="auto" id="phrase" aria-label="'+L('Текст записи','نص التسجيل')+'" placeholder="'+L('Здесь появится текст…','سيظهر النص هنا…')+'"></textarea>'+
+ line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>'+
+ line(btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح')),btn('micTest',L('Проверить микрофон','اختبار الميكروفون')))+androidOptions()+
  (androidVoice()?'<details><summary>'+L('Разрешения Android','أذونات Android')+'</summary><small>'+androidHelp()+'</small></details>':'')+
- '<p><small>'+L('Проверка ненадолго включает микрофон без записи. При диктовке браузер может отправить звук службе распознавания.','يشغّل الاختبار الميكروفون لحظياً دون تسجيل. أثناء الإملاء قد يرسل المتصفح الصوت إلى خدمة التعرف.')+'</small></p>'+
- line(btn('listen',L('Начать запись','ابدأ التسجيل'),'hot'),btn('stop',L('Стоп','توقف')))+
- '<div id="listening" role="timer" style="min-height:1.4em"></div>'+btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح'))+'<textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ '<small>'+L('Браузер может передавать звук службе распознавания. Сохранение только после проверки.','قد يرسل المتصفح الصوت لخدمة التعرف. لا يتم الحفظ إلا بعد المراجعة.')+'</small>');
  const openChrome=$('[data-open-chrome]');if(openChrome)openChrome.onclick=()=>finishVoice(L('Открываю Chrome…','جارٍ فتح Chrome…'));
  $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
- $('#speech').onchange=()=>{recognizer?.abort();lsSet('speech',value('speech'))};
- const info=$('#micInfo');info.dataset.stage='idle';micBusy(false);info.textContent=micHint('unknown');
+ bindSpeech();
+ const info=$('#micInfo');info.dataset.stage='idle';micBusy(false);
+ if(start){listen();return}
+ info.textContent=micHint('unknown');
  micPermission().then(p=>{if(info.isConnected&&info.dataset.stage==='idle')info.textContent=micHint(p)});
 }
 async function micPermission(){
@@ -1424,7 +1487,9 @@ function voiceIssue(code,p){
 }
 let voiceJob=null;
 function micBusy(b){
- $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b;
+ $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b&&voiceJob?.mode==='test';
+ const panel=$('.recordPanel');if(panel)panel.dataset.mode=b?voiceJob.mode:'idle';
+ $('[data-x="systemVoice"]').disabled=$('#speech').disabled;
  $('[data-x="stop"]').disabled=!b
 }
 function liveJob(job){return voiceJob===job&&job.info.isConnected&&pop.open}
@@ -1440,8 +1505,8 @@ function finishVoice(message='',abort=true){
  }
 }
 function beginVoice(mode){
- finishVoice();const info=$('#micInfo');info.dataset.stage=mode;info.voiceError=null;error('');micBusy(true);
- return voiceJob={info,mode}
+ finishVoice();const info=$('#micInfo');info.dataset.stage=mode;info.voiceError=null;error('');voiceJob={info,mode};micBusy(true);
+ return voiceJob
 }
 function waitVoice(j,seconds,label,timeout){
  clearTimeout(j.timer);clearInterval(j.tick);j.info.textContent=label;
@@ -1560,10 +1625,11 @@ function report(){
  modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join(''))+(secret?overview(entries.filter(x=>x.date>=start&&x.date<=now),true):btn('unlockReport',L('Включить финансы','إضافة المالية'))))
 }
 function settings(){
- modal(L('Настройки','الإعدادات'),'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
+ modal(L('Настройки','الإعدادات'),speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
  '<p class="dim">'+L('Напоминания работают при открытом журнале. Финансы блокируются после 5 минут бездействия.','التذكيرات تعمل عند فتح الدفتر. تقفل المالية بعد ٥ دقائق من الخمول.')+'</p>'+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
+ bindSpeech()
 }
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
@@ -1590,14 +1656,15 @@ document.addEventListener('click',async e=>{
  pop.close();toast(enable?L('Напоминания в приложении включены','التذكيرات مفعلة'):L('Выключено','تم الإيقاف'));return}
  case 'theme':{const dark=document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;lsSet('theme',document.documentElement.dataset.theme=dark?'light':'dark');return}
  case 'reword':voice();$('#phrase').value=v;return;
- case 'voice':return voice();
+ case 'voice':return voice(true);
  case 'micTest':return testMic();
  case 'listen':return listen();
  case 'stop':return stopVoice();
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
- case 'today':case 'all':focusView=act==='today';lsSet('focus',act);break;
+ case 'slice':slice=slice===v&&focusView?'today':v;focusView=true;lsSet('focus','today');break;
+ case 'today':case 'all':slice='today';focusView=act==='today';lsSet('focus',act);break;
  case 'report':return report();
  case 'unlockReport':return unlock(report);
  case 'day':selected=v;break;
@@ -1980,41 +2047,42 @@ function renderAll(){
   renderHeader(); renderMain(); renderNav(); renderSheet(false); renderDatalist();
 }
 function tile(n, label, cls){ return '<div class="tile ' + (cls || '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; }
+const scenery='<svg class="sky" aria-hidden="true" viewBox="0 0 310 140" fill="none"><circle cx="224" cy="68" r="52" fill="#ffffff" opacity=".09"/><circle cx="224" cy="68" r="34" fill="#ffda91"/><path d="M25 140L115 65Q121 60 128 66L155 84 186 52Q192 47 197 53L225 79 269 44 310 63V140" fill="#94bafa"/><path d="M131 108L207 66 242 87 310 55V140H55" fill="#6089dc"/><path d="M0 140Q105 80 165 106T310 75V140" fill="#324fb0"/><path d="M86 140Q156 111 185 116T310 94V140" fill="#243d90"/><path d="M99 35q6-2 11 4 3-7 11-7m8 16q4-1 7 3 2-4 7-5" stroke="#fff" opacity=".85" stroke-width="2" stroke-linecap="round"/><path d="M269 46V14" stroke="#fff" stroke-width="2"/><path d="M269 14h25l-6 7 6 7h-25" fill="#ffab87"/></svg>';
 function renderHeader(){
-  const tk = todayKey(); const list = all();
-  const doneToday = list.filter(t => t.status === 'done' && t.closedAt && dayKeyISO(t.closedAt) === tk).length;
-  const active = list.filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
-  const overdue = list.filter(t => ACTIVE.includes(t.status) && t.due && t.due < tk).length;
-  $('#prefs').innerHTML=btn('lang',L('العربية','Русский'))+btn('theme','◐')+btn('settings','⚙');
-  $('#head-date').textContent = cap(F_HEAD.format(new Date()));
-  $('#tally').innerHTML = tile(doneToday, 'сделано сегодня', 'done') + tile(active, 'активных') + (overdue ? tile(overdue, 'просрочено', 'over') : '');
+ $('#prefs').innerHTML=btn('lang',L('العربية','Русский'))+
+ btn('theme',glyph('M20.5 14A9 9 0 0110 3a9 9 0 1010.5 11Z')+'<span class="sr">'+L('Тема','المظهر')+'</span>')+
+ btn('settings',glyph('M4 7h6m4 0h6M4 17h10m4 0h2M10 7a2 2 0 104 0 2 2 0 10-4 0M14 17a2 2 0 104 0 2 2 0 10-4 0')+'<span class="sr">'+L('Настройки','الإعدادات')+'</span>');
+ $('#head-date').textContent=state.gate?'':local?L('На устройстве','على الجهاز'):L('Аккаунт Google','حساب Google');
+}
+function intro(err){
+ return '<div class="welcome"><div class="scene">'+scenery+'<div>'+L('Мой день','يومي')+'</div><strong>'+cap(F_HEAD.format(new Date()))+'</strong></div><div class="welcomeBody"><h2>'+L('Войти в журнал','الدخول إلى الدفتر')+'</h2><p>'+L('Войдите, чтобы видеть свои задачи и проекты на разных устройствах.','سجّل الدخول لمتابعة مهامك ومشاريعك على أجهزتك.')+'</p>'+err+'<button type="button" class="big-btn" data-act="login">'+L('Войти через Google','الدخول عبر Google')+'</button>'+btn('local',L('Открыть без входа','المتابعة دون تسجيل الدخول'))+'<small>'+L('Без входа записи останутся только в этом браузере.','دون تسجيل الدخول تبقى البيانات في هذا المتصفح فقط.')+'</small></div></div>'
 }
 function renderNav(){
   const active = all().filter(t => t.kind === 'task' && ACTIVE.includes(t.status)).length;
   const tabs = [['tasks', 'Задачи', ICON.tasks, active], ['projects', 'Проекты', ICON.proj, 0], ['calendar',L('Календарь','التقويم'),glyph('M4 5h16v16H4z M8 3v5m8-5v5M4 11h16'),0],['money',L('Финансы','المالية'),glyph('M3 5h17v15H3z M20 11h-6v4h6'),0],['archive', 'Архив', ICON.archive, 0]];
-  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic:'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
+  $('#tabs').innerHTML = tabs.map(([id, label, ic, n]) => (id==='calendar'?mic():'')+'<button type="button" role="tab" data-act="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + ic + '<span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('');
 }
 function renderDatalist(){ $('#src-list').innerHTML = sources().map(s => '<option value="' + esc(s) + '"></option>').join(''); }
 
 function topHTML(){
  if(['calendar','money'].includes(state.tab))return '';
-  if (state.tab === 'tasks') return '<div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">Новое поручение</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="Что поручили?"><button class="btn-add" type="submit" aria-label="Записать задачу">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
+  if (state.tab === 'tasks') return '<div id="overviewDay"></div><div class="quick"><form data-form="quick" autocomplete="off"><label class="sr" for="q-input">Новое поручение</label><input id="q-input" class="field-big" enterkeyhint="done" placeholder="Добавить задачу…"><button class="btn-add" type="submit" aria-label="Записать задачу">' + ICON.plus + '</button></form><div class="src-row" id="src-row"></div></div>';
   if (state.tab === 'projects') return '<div class="quick"><form data-form="proj" autocomplete="off"><label class="sr" for="p-input">Новый проект</label><input id="p-input" class="field-big" enterkeyhint="done" placeholder="Новый проект, например «Выставка»"><button class="btn-add" type="submit" aria-label="Создать проект">' + ICON.plus + '</button></form></div>';
   return '<div class="quick"><label class="sr" for="arch-q">Поиск по архиву</label><input id="arch-q" type="search" class="field-big" placeholder="Поиск по архиву" autocomplete="off" value="' + esc(state.query) + '"></div>';
 }
 function gateHTML(){
   const err = state.gateError ? '<p class="err">' + esc(state.gateError) + '</p>' : '';
   if (state.gate === 'config') return '<div class="gate"><h2>Журнал ещё не подключён к базе</h2><p>Открой файл index.html и вставь между строками «НАЧАЛО НАСТРОЕК» и «КОНЕЦ НАСТРОЕК» блок firebaseConfig из консоли Firebase. Это шаг 5 инструкции.</p>' + err + '</div>';
-  if (state.gate === 'login') return '<div class="gate"><h2>Вход в журнал</h2><p>Войди своим Google-аккаунтом. Каждый аккаунт видит только свои задачи, так что чужие люди твой журнал не увидят.</p>' + err + '<button type="button" class="big-btn" data-act="login">Войти через Google</button></div>';
+  if (state.gate === 'login') return intro(err);
   return '<div class="gate"><p>Загружаю…</p>' + err + '</div>';
 }
 function renderMain(){
   const main = $('#main');
-  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
+  if (state.gate){ main.dataset.tab = 'gate'; main.innerHTML = state.gate==='login'?gateHTML():gateHTML()+'<center>'+btn('local',L('Открыть на этом устройстве','فتح محلياً'))+'</center>'; $('#tabs').hidden = true; return; }
   $('#tabs').hidden = false;
-  $('.app').classList.toggle('wide', (state.tab === 'tasks' && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
+  $('.app').classList.toggle('wide', (state.tab === 'tasks' && !focusView && state.taskView === 'board') || (state.tab === 'archive' && state.archView === 'board'));
   if (main.dataset.tab !== state.tab){ main.dataset.tab = state.tab; main.innerHTML = topHTML() + '<div id="dyn"></div>'; main.scrollTop = 0; }
-  if (state.tab === 'tasks') renderSrcRow();
+  if (state.tab === 'tasks'){ renderSrcRow(); $('#overviewDay').innerHTML=state.loaded?overviewDay():'' }
   $('#dyn').innerHTML = !state.loaded ? '<div class="empty"><p>Загружаю задачи…</p></div>'
     : state.tab==='calendar'?calendar():state.tab==='money'?money():state.tab === 'tasks' ? home() : state.tab === 'projects' ? projectsHTML() : archiveHTML();
 }
@@ -2399,8 +2467,9 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target.dataset.form;
   if (f === 'quick'){
+    slice='today';
     const inp = $('#q-input'); const title = inp.value.trim(); if (!title) return;
-    createTask({title, kind:'task', source: state.src}); inp.value = ''; inp.focus();
+    createTask({title, kind:'task', source: state.src});toast(L('Задача добавлена','تمت إضافة المهمة')); inp.value = ''; inp.focus();
     if (state.filter !== 'all' && state.filter !== 'new'){ state.filter = 'all'; renderMain(); }
   } else if (f === 'proj'){
     const inp = $('#p-input'); const title = inp.value.trim(); if (!title) return;
@@ -2458,7 +2527,7 @@ document.addEventListener('drop', e => {
 });
 
 const glyph=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
-const mic='<button id="mic" data-x="voice" aria-label="'+L('Голосовой ввод','إدخال صوتي')+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</button>';
+const mic=()=>'<button id="mic" data-x="voice" aria-label="'+L('Начать запись','ابدأ التسجيل')+' · '+dialects[speechChoice()]+'">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'<span>'+(speechChoice()==='ar-SY'?'عربي':'RU')+'</span></button>';
 const btn=(action,label,cls='',value='')=>'<button type="button" class="x '+cls+'" data-x="'+action+'" data-v="'+esc(value)+'">'+label+'</button>';
 const pop=$('#pop'),local=location.protocol==='file:'||location.hash==='#local';
 let selected=todayKey(),period=selected.slice(0,7),section='overview',focusView=lsGet('focus')!=='all',entries=[],secret=null,salt,recognizer,lockTimer;
@@ -2476,7 +2545,7 @@ function localMode(){
  const load=()=>new Map(JSON.parse(localStorage.getItem('j.tasks')||'[]'));
  function save(id,x,patch){const map=load();if(!x)map.delete(id);else map.set(id,{...patch&&map.get(id),...x,id});localStorage.setItem('j.tasks',JSON.stringify([...map]))}
  resolveStore({set:save,update:(i,x)=>save(i,x,true),remove:i=>save(i)});
- state.gate='';onData(load(),true);showBanner('local',L('Локальный журнал · данные только в этом браузере','دفتر محلي · البيانات في هذا المتصفح فقط'));
+ state.gate='';onData(load(),true);
  window.addEventListener('storage',e=>{if(e.key==='j.tasks')onData(load(),true)});
 }
 function modal(title,html){
@@ -2488,14 +2557,33 @@ function error(msg){if(pop.open)$('#err').textContent=msg;else toast(msg)}
 pop.onclose=()=>{if(pop.open)return;finishVoice();pop.innerHTML=''};
 const activeTasks=()=>all().filter(t=>t.kind==='task'&&ACTIVE.includes(t.status)).sort(cmpActive);
 const rows=a=>a.map(t=>rowHTML(t,{pill:true})).join('');
+let slice='today';
+function daySummary(){
+ const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.kind==='task'&&t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||(a.hour||'99').localeCompare(b.hour||'99')),late=a.filter(t=>t.due&&t.due<d);
+ return {a,done,due,late,d}
+}
+function overviewDay(){
+ const {done,due,late}=daySummary();
+ const metric=(k,n,label,icon)=>'<button data-x="slice" data-v="'+k+'" class="metric '+k+'" aria-pressed="'+(focusView&&slice===k)+'"><span>'+glyph(icon)+'<b>'+n+'</b></span>'+label+'</button>';
+ return '<div class="scene">'+scenery+'<div>'+cap(F_HEAD.format(new Date()))+'</div><strong>'+L('Мой день','يومي')+'</strong></div><div class="metrics">'+
+ metric('due',due.length,L('На сегодня','لليوم'),'M4 5h16v16H4zM8 3v4m8-4v4M4 11h16')+
+ metric('late',late.length,L('Просрочено','متأخرة'),'M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l3 2')+
+ metric('done',done.length,L('Готово сегодня','أُنجزت اليوم'),'M12 3a9 9 0 100 18 9 9 0 100-18M8 12l3 3 5-6')+'</div>'
+}
 function home(){
- const d=todayKey(),a=activeTasks(),done=all().filter(t=>t.status==='done'&&t.closedAt&&dayKeyISO(t.closedAt)===d),due=a.filter(t=>t.due===d),late=a.filter(t=>t.due&&t.due<d);
- let h=line('<div class="flex">'+btn('today',L('Сегодня','اليوم'),focusView?'hot':'')+btn('all',L('Все задачи','كل المهام'),focusView?'':'hot')+'</div>',btn('report',L('За 7 дней','آخر ٧ أيام')));
+ const {d,a,done,due,late}=daySummary();
+ let h='<div class="dayTabs">'+btn('today',L('Сегодня','اليوم'),focusView&&slice==='today'?'on':'')+btn('all',L('Все задачи','كل المهام')+' · '+a.length,!focusView?'on':'')+btn('report',glyph('M4 20V10m7 10V4m7 16v-7')+L('7 дней','٧ أيام'))+'</div>';
  if(!focusView)return h+tasksHTML();
- const top=a.filter(t=>t.urgent||t.due&&t.due<=d).concat(a.filter(t=>!t.urgent&&(!t.due||t.due>d))).slice(0,3);
- h+=box(line(heading(L('Главное на сегодня','أولويات اليوم')),btn('newtask',L('+ Задача','+ مهمة')))+(rows(top)||L('Здесь появятся три приоритетные задачи.','ستظهر هنا أهم ثلاث مهام.')),'feature');
- for(const [label,list] of [[L('Просрочено','متأخرة'),late],[L('Срок сегодня','موعدها اليوم'),due],[L('Жду ответа','بانتظار الرد'),a.filter(t=>t.status==='wait')],[L('Выполнено','مكتملة'),done]])if(list.length)h+=box(heading(label+' · '+list.length)+rows(list));
- return h+(a.length>3?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
+ const section=(title,list,cls='')=>list.length?'<section class="taskGroup '+cls+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="list">'+rows(list)+'</div></section>':'';
+ const empty=(title,body)=>'<div class="quiet">'+glyph('M5 4h14v16H5zM9 10l2 2 4-5M9 16h6')+'<h3>'+title+'</h3><p>'+body+'</p>'+btn('newtask',L('+ Задача на сегодня','+ مهمة لليوم'),'hot')+'</div>';
+ if(slice!=='today'){
+  const [title,list,msg]={late:[L('Просрочено','متأخرة'),late,L('Просроченных задач нет','لا توجد مهام متأخرة')],due:[L('План на сегодня','خطة اليوم'),due,L('На сегодня задач нет','لا توجد مهام لليوم')],done:[L('Выполнено сегодня','أُنجزت اليوم'),done,L('Пока нет завершённых задач','لا توجد مهام مكتملة بعد')]}[slice];
+  return h+btn('today',L('Показать весь день','عرض اليوم كاملاً'),'reset')+(section(title,list,slice)||empty(msg,L('Здесь будут задачи выбранной группы.','ستظهر هنا مهام هذه المجموعة.')))
+ }
+ const other=a.filter(t=>!t.due||t.due>d),urgent=other.filter(t=>t.urgent),wait=other.filter(t=>!t.urgent&&t.status==='wait'),free=other.filter(t=>!t.urgent&&!t.due&&t.status!=='wait'),future=other.filter(t=>!t.urgent&&t.due&&t.status!=='wait');
+ const plan=section(L('Просрочено','متأخرة'),late,'late')+section(L('План на сегодня','خطة اليوم'),due,'due')+section(L('Срочно','عاجلة'),urgent);
+ h+=plan||(a.length?'<div class="line"><b>'+L('На сегодня задач нет','لا توجد مهام لليوم')+'</b>'+btn('newtask',L('+ На сегодня','+ لليوم'))+'</div>':empty(done.length?L('План на сегодня закрыт','اكتملت مهام اليوم'):L('День свободен','يومك خالٍ من المواعيد'),L('Добавьте задачу выше или нажмите микрофон и скажите, что нужно сделать.','أضف مهمة أعلاه أو اضغط الميكروفون وقل ما تريد إنجازه.')));
+ return h+section(L('Жду ответа','بانتظار الرد'),wait)+section(L('Без срока','بلا موعد'),free.slice(0,3))+section(L('Ближайшие задачи','المهام القادمة'),future.slice(0,3))+section(L('Выполнено сегодня','أُنجزت اليوم'),done,'done')+((future.length>3||free.length>3)?btn('all',L('Все задачи','كل المهام')+' · '+a.length):'')
 }
 function monthHeader(k,act){return line(btn(act,'−','',-1),'<b>'+cap(F({month:'long',year:'numeric'}).format(parseKey(k+'-01')))+'</b>'+btn(act,'+','',1))}
 function calendar(){
@@ -2633,7 +2721,36 @@ function interpret(raw){
  const title=financial?raw.replace(/^.*?(?:على|\sна)\s+(?=[а-яёА-ЯЁء-ي])/u,'').trim():raw;
  return {kind,title:title||raw,date,hour,amount,currency,cat:category(raw),raw}
 }
-const dialects={'ru-RU':'Русский','ar-SA':'العربية · السعودية','ar-EG':'العربية · مصر','ar-AE':'العربية · الإمارات','ar-SY':'العربية · سوريا','ar-LB':'العربية · لبنان','ar-IQ':'العربية · العراق','ar-JO':'العربية · الأردن','ar-MA':'العربية · المغرب'};
+const dialects={'ru-RU':'Русский','ar-SY':'العربية (سوريا)'};
+function deviceSpeech(){
+ for(const tag of [navigator.language,...(navigator.languages||[])]){
+  const base=(tag||'').toLowerCase().split(/[-_]/)[0];
+  if(base==='ar')return 'ar-SY';
+  if(base==='ru')return 'ru-RU'
+ }
+ return L('ru-RU','ar-SY')
+}
+function speechChoice(){
+ const v=lsGet('voiceLanguage');
+ return Object.hasOwn(dialects,v)?v:deviceSpeech()
+}
+function speechPicker(){
+ return '<div class="langPick">'+select(L('Язык речи','لغة الكلام'),'speech',dialects,speechChoice())+
+ btn('systemVoice',L('Как в системе','حسب النظام'),speechChoice()===deviceSpeech()?'on':'')+'</div>'
+}
+function bindSpeech(){
+ const s=$('#speech');
+ const change=reset=>{
+  const restart=voiceJob?.mode==='speech'&&!voiceJob.stopping;
+  finishVoice();
+  if(reset)s.value=deviceSpeech();
+  lsSet('voiceLanguage',reset?'':s.value);
+  $('[data-x="systemVoice"]').classList.toggle('on',s.value===deviceSpeech());
+  renderNav();if(restart)listen()
+ };
+ s.onchange=()=>change(false);
+ $('[data-x="systemVoice"]').onclick=()=>change(true)
+}
 const androidVoice=()=>/Android/i.test(navigator.userAgent);
 function installedVoice(){
  return androidVoice()&&['standalone','fullscreen','minimal-ui'].some(mode=>window.matchMedia?.('(display-mode: '+mode+')').matches)
@@ -2646,18 +2763,21 @@ function androidOptions(){
 function androidHelp(){
  return L('Android → Настройки → Приложения → Chrome → Разрешения → Микрофон. Разрешите при использовании. Если у «Журнала задач» есть своё разрешение, проверьте его тоже. В Chrome откройте Настройки → Настройки сайтов → Микрофон и проверьте bananadelich.github.io.','في إعدادات Android افتح التطبيقات ← Chrome ← الأذونات ← الميكروفون. اسمح أثناء الاستخدام وتحقق من إذن الدفتر إن وُجد. راجع إذن bananadelich.github.io في إعدادات المواقع داخل Chrome.')
 }
-function voice(){
- modal(L('Голосовой ввод','إدخال صوتي'),select(L('Язык речи','لغة الكلام'),'speech',dialects,lsGet('speech')||L('ru-RU','ar-SA'))+
- '<div id="micInfo" role="status" style="margin:10px 0;white-space:pre-line"></div>'+
- line(btn('micTest',L('Проверить микрофон','اختبار الميكروفون')),androidOptions())+
+function voice(start=false){
+ modal(L('Голосовой ввод','إدخال صوتي'),speechPicker()+
+ '<div class="recordPanel"><span class="pulse">'+glyph('M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6')+'</span><div id="micInfo" role="status"></div><small id="listening" role="timer"></small></div>'+
+ '<div class="voiceButtons">'+btn('listen',L('Начать запись','ابدأ التسجيل'),'hot')+btn('stop',L('Стоп','توقف'))+btn('close',L('Отмена','إلغاء'))+'</div>'+
+ '<textarea class="inp" dir="auto" id="phrase" aria-label="'+L('Текст записи','نص التسجيل')+'" placeholder="'+L('Здесь появится текст…','سيظهر النص هنا…')+'"></textarea>'+
+ line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>'+
+ line(btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح')),btn('micTest',L('Проверить микрофон','اختبار الميكروفون')))+androidOptions()+
  (androidVoice()?'<details><summary>'+L('Разрешения Android','أذونات Android')+'</summary><small>'+androidHelp()+'</small></details>':'')+
- '<p><small>'+L('Проверка ненадолго включает микрофон без записи. При диктовке браузер может отправить звук службе распознавания.','يشغّل الاختبار الميكروفون لحظياً دون تسجيل. أثناء الإملاء قد يرسل المتصفح الصوت إلى خدمة التعرف.')+'</small></p>'+
- line(btn('listen',L('Начать запись','ابدأ التسجيل'),'hot'),btn('stop',L('Стоп','توقف')))+
- '<div id="listening" role="timer" style="min-height:1.4em"></div>'+btn('keyboardVoice',L('Диктовка клавиатуры','إملاء لوحة المفاتيح'))+'<textarea class="inp" dir="auto" id="phrase" placeholder="صرفت ٥٠٠ روبل على البنزين"></textarea>'+line(btn('parse',L('Проверить поля','مراجعة الحقول'),'hot'),btn('translate',L('Перевести','ترجمة')))+'<p id="translation" dir="auto"></p>');
+ '<small>'+L('Браузер может передавать звук службе распознавания. Сохранение только после проверки.','قد يرسل المتصفح الصوت لخدمة التعرف. لا يتم الحفظ إلا بعد المراجعة.')+'</small>');
  const openChrome=$('[data-open-chrome]');if(openChrome)openChrome.onclick=()=>finishVoice(L('Открываю Chrome…','جارٍ فتح Chrome…'));
  $('#phrase').oninput=()=>{$('#translation').textContent='';$('#translation').dataset.result=''};
- $('#speech').onchange=()=>{recognizer?.abort();lsSet('speech',value('speech'))};
- const info=$('#micInfo');info.dataset.stage='idle';micBusy(false);info.textContent=micHint('unknown');
+ bindSpeech();
+ const info=$('#micInfo');info.dataset.stage='idle';micBusy(false);
+ if(start){listen();return}
+ info.textContent=micHint('unknown');
  micPermission().then(p=>{if(info.isConnected&&info.dataset.stage==='idle')info.textContent=micHint(p)});
 }
 async function micPermission(){
@@ -2695,7 +2815,9 @@ function voiceIssue(code,p){
 }
 let voiceJob=null;
 function micBusy(b){
- $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b;
+ $('[data-x="micTest"]').disabled=b;$('[data-x="listen"]').disabled=b;$('#speech').disabled=b&&voiceJob?.mode==='test';
+ const panel=$('.recordPanel');if(panel)panel.dataset.mode=b?voiceJob.mode:'idle';
+ $('[data-x="systemVoice"]').disabled=$('#speech').disabled;
  $('[data-x="stop"]').disabled=!b
 }
 function liveJob(job){return voiceJob===job&&job.info.isConnected&&pop.open}
@@ -2711,8 +2833,8 @@ function finishVoice(message='',abort=true){
  }
 }
 function beginVoice(mode){
- finishVoice();const info=$('#micInfo');info.dataset.stage=mode;info.voiceError=null;error('');micBusy(true);
- return voiceJob={info,mode}
+ finishVoice();const info=$('#micInfo');info.dataset.stage=mode;info.voiceError=null;error('');voiceJob={info,mode};micBusy(true);
+ return voiceJob
 }
 function waitVoice(j,seconds,label,timeout){
  clearTimeout(j.timer);clearInterval(j.tick);j.info.textContent=label;
@@ -2831,10 +2953,11 @@ function report(){
  modal(L('Последние 7 дней','آخر سبعة أيام'),dateText(start)+' — '+dateText(now)+box(heading(L('Выполнено','مكتملة')+' · '+done.length)+done.map(t=>'<p>'+esc(t.title)+'</p>').join(''))+(secret?overview(entries.filter(x=>x.date>=start&&x.date<=now),true):btn('unlockReport',L('Включить финансы','إضافة المالية'))))
 }
 function settings(){
- modal(L('Настройки','الإعدادات'),'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
+ modal(L('Настройки','الإعدادات'),speechPicker()+'<p>'+esc(state.user?.email||L('Локальный журнал','دفتر محلي'))+'</p>'+line(btn('notify',L('Напоминания','التذكيرات')+(lsGet('notify')==='yes'?' ✓':' ○')),btn('report',L('За 7 дней','آخر ٧ أيام')))+
  '<p class="dim">'+L('Напоминания работают при открытом журнале. Финансы блокируются после 5 минут бездействия.','التذكيرات تعمل عند فتح الدفتر. تقفل المالية بعد ٥ دقائق من الخمول.')+'</p>'+
  (local&&location.protocol!=='file:'?btn('online',L('Вход через Google','دخول Google')):'')+
  '<p>'+L('На телефоне откройте меню браузера → «На экран Домой».','على الهاتف اختر إضافة إلى الشاشة الرئيسية من قائمة المتصفح.')+'</p>')
+ bindSpeech()
 }
 function reminders(){
  if(state.gate||lsGet('notify')!=='yes')return;
@@ -2861,14 +2984,15 @@ document.addEventListener('click',async e=>{
  pop.close();toast(enable?L('Напоминания в приложении включены','التذكيرات مفعلة'):L('Выключено','تم الإيقاف'));return}
  case 'theme':{const dark=document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;lsSet('theme',document.documentElement.dataset.theme=dark?'light':'dark');return}
  case 'reword':voice();$('#phrase').value=v;return;
- case 'voice':return voice();
+ case 'voice':return voice(true);
  case 'micTest':return testMic();
  case 'listen':return listen();
  case 'stop':return stopVoice();
  case 'keyboardVoice':return keyboardVoice();
  case 'translate':return translate();
  case 'parse':preview();return;
- case 'today':case 'all':focusView=act==='today';lsSet('focus',act);break;
+ case 'slice':slice=slice===v&&focusView?'today':v;focusView=true;lsSet('focus','today');break;
+ case 'today':case 'all':slice='today';focusView=act==='today';lsSet('focus',act);break;
  case 'report':return report();
  case 'unlockReport':return unlock(report);
  case 'day':selected=v;break;
