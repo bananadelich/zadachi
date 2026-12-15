@@ -7,6 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>bananasist</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="bananasist-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="bananasist-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="bananasist-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="bananasist-touch-180.png">
+<meta name="apple-mobile-web-app-title" content="bananasist">
 
 
 
@@ -318,7 +324,7 @@ nav.tabs[hidden]{display:none}
 }
 @media (min-width:1100px){ .board.tb{grid-template-columns:repeat(6,minmax(0,1fr))} }
 </style>
-<link rel="icon" type="image/png" href="small.png?v=14"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png?v=14"><style>:root{--accent:#2456bf;--bg:#f4f6fb;--font-body:system-ui,sans-serif;--font-display:system-ui,sans-serif}
+<style>:root{--accent:#2456bf;--bg:#f4f6fb;--font-body:system-ui,sans-serif;--font-display:system-ui,sans-serif}
 header.top{align-items:center;padding-top:16px}.brand{flex:1}.brand h1{letter-spacing:-.6px;font-size:23px}.flex,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.line{justify-content:space-between;margin:10px 0}
 .x,.box,dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}.x{min-height:40px;padding:8px 13px;font-weight:550;font-size:14px}.x:hover,.x.on{background:var(--accent-soft);color:var(--accent)}.x.hot,nav #mic{background:var(--accent);color:var(--accent-ink)}.box{padding:16px;margin:12px 0;overflow-wrap:anywhere}.box h3,h2{margin:0 0 10px}.box small,dialog small,.dim{color:var(--muted);font-size:14px}.box b{font-variant-numeric:tabular-nums}.big{font-size:24px;letter-spacing:-.5px}.grid,.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.week{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px}.week .x{padding:4px;min-height:57px}.week .on{outline:2px solid var(--accent)}.week small{display:block;font-size:12px;color:var(--accent);height:18px}.week em{color:var(--done)}.red{color:var(--danger)}.green{color:var(--done)}
 dialog{width:min(94vw,480px);max-height:90dvh;padding:20px;box-shadow:var(--shadow)}dialog::backdrop{background:var(--scrim)}dialog label,.grid label{display:block;font-size:14px;color:var(--muted);margin:7px 0}dialog .inp{margin:4px 0;width:100%;min-width:0}dialog textarea{min-height:68px}dialog [hidden]{display:none!important}.x.item{display:flex;width:100%;justify-content:space-between;text-align:start;gap:12px;margin:6px 0;align-items:center}.item span{min-width:0;overflow-wrap:anywhere}.item b{flex-shrink:0}nav #mic{align-self:center;flex:0 0 48px;border-radius:22px;height:48px;justify-content:center}nav.tabs{align-items:center;padding-inline:5px}nav.tabs button{padding-inline:1px;font-size:clamp(10px,2.7vw,12px);min-width:0}#prefs button{padding:6px 10px;font-size:16px}.tally{flex-basis:100%}.tally .tile{flex:1}.row-body,.kbody,.kcard,.proj,[dir=rtl] button:not(.x){text-align:start}progress{width:100%;accent-color:var(--accent)}.feature{background:var(--accent-soft);border:none}.feature .row{border-radius:12px;margin:5px 0}.x:focus-visible{outline:2px solid var(--accent)}[dir=rtl] .badge{right:60%;left:auto}

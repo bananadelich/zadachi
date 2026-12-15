@@ -1,5 +1,5 @@
-const CACHE='zadachi-journal-navy-14';
-const shell=['./index.html','./manifest.webmanifest','./icon.png','./small.png','./maskable.png','./bananasist.svg'];
+const CACHE='zadachi-journal-navy-15';
+const shell=['./index.html','./manifest.webmanifest','./icon.png','./small.png','./maskable.png','./bananasist.svg','./bananasist-192.png','./bananasist-48.png','./bananasist-512.png','./bananasist-android-512.png','./bananasist-touch-180.png'];
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})));
