@@ -3,8 +3,8 @@
   "short_name": "bananasist",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#443329",
-  "theme_color": "#443329",
+  "background_color": "#164C39",
+  "theme_color": "#164C39",
   "icons": [
     {
       "src": "bananasist-512.png",
