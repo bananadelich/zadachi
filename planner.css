@@ -1,0 +1,30 @@
+/* Forecast and unlocked daily allowance */
+html .cashBar .cashSwitch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1}
+html .cashBar .cashSwitch .x {padding-inline:3px;white-space:normal;line-height:1.15;overflow-wrap:anywhere;min-height:42px}
+.bp {font-variant-numeric:tabular-nums}
+.bp-pair,.bp-summary,.bp .bp-item,.bp-buttons,.bp-units {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bp-pair {margin-block:8px;overflow-wrap:anywhere}
+.bp-pair h3 {margin:0}
+.bp-pair strong,.bp-item strong {margin-inline-start:auto;text-align:end;min-width:0}
+.bp-summary {margin:8px 0;padding:6px 12px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:14px}
+.bp-summary .bp-pair {flex:1 1 190px}
+.bp-summary .x {font-size:13px;border:0;background:transparent;color:inherit;padding:5px}
+.bp-units>.x,.bp-buttons>.x {flex:1 1 64px;min-height:44px}
+.bp summary {font-weight:600;cursor:pointer;padding:7px 0;color:var(--accent)}
+.bp .box p,.bp .box small,#bp-form small {line-height:1.5;color:var(--muted);font-size:14px}
+.bp .box p.red {color:var(--danger)}
+.bp-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:7px;margin:12px 0 16px}
+.bp-cards>div {background:var(--surface-2);border-radius:14px;padding:14px;font-size:14px}
+.bp-cards>div:first-child {background:var(--accent);color:var(--accent-ink)}
+.bp-cards strong {font-size:clamp(18px,4vw,25px);display:block;margin-top:6px;font-weight:650;line-height:1.15}
+.bp-dates {border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.bp-dates ol {list-style:none;padding:0;max-height:42dvh;overflow:auto}
+.bp-dates li {border-top:1px solid var(--line);padding-block:5px}
+.bp-events {font-size:14px;color:var(--muted);padding-inline-start:8px}
+.bp .bp-item {width:100%;margin:7px 0;text-align:start;padding:12px;overflow-wrap:anywhere;background:var(--surface-2)}
+.bp .bp-item>span {flex:1 1 153px;min-width:0}
+.bp .bp-item small {font-weight:400;display:block;margin-top:3px}
+#bp-form .bp-buttons {margin:14px 0 0}
+#bp-form .bp-check {display:flex;align-items:center;gap:12px;line-height:1.45;margin:12px 0}
+#bp-form .bp-check input {width:21px;height:21px;flex:none;accent-color:var(--accent)}
+@media(max-width:375px){html .cashBar .cashSwitch .x{font-size:12px}}

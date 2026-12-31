@@ -1,0 +1,183 @@
+/* Shared workspace styles. Keep the original walnut background as an explicit choice. */
+:root[data-palette=light]{
+  --bg:#f7f5ef;--surface:#fff;--surface-2:#efefe8;--glass:#fff;--glass2:#fff;
+  --ink:#252d29;--muted:#52635b;--faint:#64736c;--line:#dce1da;
+  --accent:#164c39;--accent-ink:#fff;--accent-soft:#deeee5;
+  --new:#52665e;--new-soft:#e3ebe5;--doing:#185d96;--doing-soft:#e1efff;--wait:#93570c;--wait-soft:#fcecc8;
+  --later:#715397;--later-soft:#eee7fa;--done:#146141;--done-soft:#dff1e3;--cancel:#7e5155;--cancel-soft:#f9e6e5;
+  --danger:#ac3032;--red:#ac3032;--shadow:0 6px 24px #1438290d;
+  color-scheme:light
+}
+:root[data-palette=dark]{
+  --bg:#11251f;--surface:#1b332a;--surface-2:#192d27;--glass:#1b332a;--glass2:#233f34;
+  --ink:#f7f8ee;--muted:#c0d3ca;--faint:#adc5b9;--line:#365346;
+  --accent:#acdfbd;--accent-ink:#122c23;--accent-soft:#294d3f;--danger:#ffaaa5;--red:#ffaaa5;
+  --new:#cfe0d8;--new-soft:#364c43;--doing:#b8d7ff;--doing-soft:#1d405c;--wait:#f8cc73;--wait-soft:#463920;
+  --later:#dfc1fc;--later-soft:#403451;--done:#a0e2b9;--done-soft:#254837;--cancel:#ffbdb0;--cancel-soft:#503637;
+  color-scheme:dark
+}
+html[data-palette=dark] body,html[data-palette=dark] .app {background:var(--bg);backdrop-filter:none}
+html[data-palette=dark] dialog,html[data-palette=dark] .sheet {background:var(--surface)}
+html[data-palette] header.top{padding-block:12px;margin-bottom:12px}
+html[data-palette=light] .brand h1{color:var(--accent)}
+#prefs{gap:2px;flex-wrap:nowrap}
+html #prefs button.x{min-height:42px;min-width:40px}
+html[data-palette] .app .daily{
+ background:linear-gradient(108deg,#113e2efc 3%,#154c39ea 53%,#153928b8),url(leaves.jpg) center right/75% auto no-repeat,#164c39;
+ border:none;box-shadow:none;padding:22px 24px;border-radius:20px;gap:4%;
+}
+html[data-palette] .app .daily .dailyHead>div{display:block;min-width:0}
+html[data-palette] .dailyHead h2{color:#fffefa;font-size:clamp(23px,2.4vw,32px);line-height:1.15;margin:4px 0;overflow-wrap:anywhere;letter-spacing:-.4px}
+html[data-palette] .dailyHead small,html[data-palette] .tallyDay{color:#e0ede4;font-size:14px}
+html[data-palette] .dailyHead .x{background:#f4cf58;color:#193628;border-radius:12px;font-weight:650;min-height:44px;flex:none}
+html[data-palette] .daily .figures{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+html[data-palette] .figures button{min-height:52px;color:#ecf6ed;font-size:13px;border-radius:0;padding:2px 6px 2px 12px}
+html[data-palette] .figures b{font-size:26px;color:#fff;line-height:1.24}
+html[data-palette] .figures button:is(:hover,[aria-pressed=true]) :is(b,span){color:#ffe187}
+html[data-palette] .figures button[aria-pressed=true]{color:#ffe187;text-decoration:none}
+html[data-palette] .figures button[aria-pressed=true] span{border-bottom:2px solid currentColor}
+html .nextMeeting{border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--ink);padding:11px 15px}
+html .nextMeeting svg{color:var(--accent)}
+html .nextMeeting b{font-size:15px}
+.callDue{display:block;width:100%;margin:7px 0;padding:10px 15px;border-radius:12px;border:0;background:var(--wait-soft);color:var(--wait);text-align:start;font-weight:600;overflow-wrap:anywhere}
+.capture{position:sticky;top:0;z-index:3;background:var(--bg)}
+.capture .quick{position:static}
+html .capture form{padding:5px;gap:3px;border-radius:16px;box-shadow:0 2px 7px #18332406}
+html .capture form:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.capture [data-day=find]:first-child{border:0;border-inline-end:1px solid var(--line);color:var(--muted);background:none;width:48px;height:40px;display:grid;place-items:center;flex:none}
+.capture [data-day=find][aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-radius:11px}
+html .capture #q-action{border-radius:12px;min-height:44px;color:var(--accent-ink);background:var(--accent)}
+html .capture #q-input{padding-inline:10px;font-size:16px;min-width:0;text-align:start}
+#q-hint button,.sliceTag{border:none;background:var(--accent-soft);color:var(--accent);padding:9px 14px;font-weight:600;border-radius:12px;margin:0 0 7px;font-size:14px}
+.resultCount{font-size:13px;color:var(--muted);padding-block:4px 12px}
+html .boardTools{margin:4px 0 13px;border-bottom:1px solid var(--line);gap:4px}
+html .boardTools>div{flex:0 1 auto;padding:0;justify-content:start;gap:5px}
+html .boardTools .x{min-height:43px;padding:8px 14px;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:7px}
+html .boardTools .x.on{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+html .boardTools .viewMode{color:var(--accent);padding-inline-end:2px;font-size:14px}
+.boardTools .viewMode svg{width:20px}
+html .board.tb{gap:12px;padding-block:0 5px}
+html .board.tb .kcol{min-width:0;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface-2) 85%,transparent);padding:12px;min-height:190px}
+html .board.tb .kcol.drop,.fold.drop{border-color:var(--accent);background:var(--accent-soft)}
+html .board.tb .khead{align-items:center;min-height:30px}
+html .board.tb .khead b{font-size:15px;display:flex;align-items:center}
+html .board.tb .kdot{width:9px;height:9px;margin-inline-end:8px}
+html .board.tb .kcount{min-width:25px;height:25px;font-size:13px;text-align:center;display:grid;place-items:center;border-radius:9px}
+html .board .kcard{border-radius:13px;gap:5px;padding:10px 12px 10px 5px;align-items:center;min-height:62px;padding-inline:5px 12px}
+html .board .kbody{min-width:0;display:block;text-align:start}
+html .kcard .ktitle,html .row .row-title{font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+html .kcard .meta,html .row .meta{font-size:13px;line-height:1.5;margin-top:3px;color:var(--muted);overflow-wrap:anywhere}
+html .kcard .kmark, html .row .check{width:44px;height:44px;margin:0;flex:none;border:0;background:none;position:relative;place-items:center;color:transparent}
+html :is(.kmark,.check)::before{content:'';position:absolute;inset:11px;border:1.7px solid var(--faint);border-radius:50%}
+html :is(.kmark.on,.row.is-done .check)::before{border-color:var(--done);background:var(--done)}
+html :is(.kmark.on,.row.is-done .check) svg{z-index:1;color:var(--surface)}
+html :is(.row.is-cancel .check,.kcard.is-cancel .kmark) svg{color:var(--cancel)}
+html :is(.kmark,.check):hover{color:var(--done)}
+html :is(.kmark,.check):hover::before{border-color:var(--done)}
+.list .row{padding:11px 13px;padding-inline-start:5px;gap:6px;align-items:center;border-radius:0;border-width:0 0 1px}
+.list .row:last-child{border-bottom:0}
+html .filters{padding:2px 0 8px;gap:7px;scrollbar-width:thin}
+html .filters .chip{padding:9px 12px;flex:none;min-height:39px}
+.folds{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html .fold.kcol{display:block;padding:0;border-radius:14px;min-width:0;background:var(--glass);align-self:start;overflow:hidden}
+.fold summary{padding:15px 17px;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer}
+.fold summary small{font-weight:400;padding-inline-start:5px}
+.fold .copy{margin:12px 16px}
+.waitForm{display:grid;gap:9px;padding:15px;background:var(--surface-2);border-radius:15px}
+.waitForm label{font-size:14px;min-width:0;color:var(--muted)}
+.waitForm label .inp{display:block;margin-top:5px}
+.waitOptions,.palette{display:flex;gap:7px;flex-wrap:wrap}
+.palette{margin-block:13px}
+.waitOptions .chip,.palette .chip{min-height:38px}
+html[data-palette] nav.tabs{background:var(--surface);box-shadow:0 4px 24px #11251f0b}
+html[data-palette] .app nav.tabs #mic{background:#f4cf58;color:#16392b}
+html[data-palette] nav.tabs button[aria-selected=true]{color:var(--accent)}
+html[data-palette] button:focus-visible,html[data-palette] summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html[data-palette] .daily button:focus-visible{outline-color:#f4cf58}
+html .cashBar{flex-wrap:wrap;gap:6px}
+html .cashSwitch{flex-wrap:wrap}
+html .cashBar .x{padding-inline:8px}
+html .cashBar [data-v=forecast]{font-weight:700}
+html .cashBar .cashSwitch{flex-shrink:1}
+html .sheet :is(input,textarea,select),html dialog .inp{max-width:100%;min-width:0}
+html .grid>*{min-width:0}
+html .sheet .status-picker button{min-height:39px}
+html .sheet-body{gap:15px}
+html .week .x{min-width:0;padding-inline:0}
+html #reminder-panel{font-size:14px;overflow-wrap:anywhere}
+#reminder-panel summary{cursor:pointer;padding:7px 0}
+#reminder-panel small{display:block;color:var(--muted)}
+#reminder-panel button{margin-block:4px}
+#pop .group{margin-top:13px}
+#pop .group h2{font-size:13px}
+#pop .tools-box{padding:7px}
+html[data-density=compact] .app .daily{padding:13px 15px}
+html[data-density=compact] .app .dailyHead h2{font-size:21px}
+html[data-density=compact] .app .figures b{font-size:20px}
+html[data-density=compact] .kcard .ktitle,html[data-density=compact] .row .row-title{font-size:15px}
+html[data-density=compact] .list .row{padding-block:5px}
+html[data-density=compact] .board .kcard{padding-block:5px;padding-inline-start:2px}
+html[data-density=compact] .board .kcard .kmark{width:44px;height:44px}
+@media(min-width:850px){
+ html .app.wide .daily{grid-template-columns:42% 54%}
+ html .board.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ html .app.wide .board.tb .kcol{min-width:0}
+}
+@media(max-width:849px){
+ html[data-palette] .app .daily{padding:16px 17px}
+ html[data-palette] .figures button{padding-inline:6px;font-size:12px;line-height:1.35}
+ html[data-palette] .figures button:first-child{padding-inline-start:0}
+ html[data-palette] .figures button:last-child{padding-inline-end:0}
+ html[data-palette] .figures b{font-size:22px}
+ html .app .board.tb .kcol{flex:0 0 min(82%,320px)}
+ html .app .folds{grid-template-columns:minmax(0,1fr);gap:8px}
+ html .dailyHead .x{padding-inline:11px}
+ html .app .boardTools .x{font-size:14px;padding-inline:10px}
+ html .app .boardTools .viewMode{padding-inline:5px}
+ html .app .boardTools>div{gap:1px}
+ html .sheet-body{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
+@media(max-width:540px){
+ html[data-palette] header.top{margin-bottom:5px;padding-block:5px}
+ .app .daily .figures{margin-top:12px}
+ html[data-palette] .app .daily{padding:14px}
+ html[data-palette] .app .daily .figures{grid-template-columns:1fr 1.24fr .76fr 1.15fr}
+ html[data-palette] .app .figures button{min-height:44px;text-align:center;letter-spacing:-.3px;font-size:clamp(10px,2.95vw,13px);padding-inline:2px}
+ html[data-palette] .app .dailyHead small,html[data-palette] .tallyDay{font-size:12px}
+ html .capture #q-input{padding-inline:4px;font-size:15px}
+ html .app .boardTools .viewMode span{display:none}
+ html .app .boardTools .viewMode{min-width:42px;justify-content:center}
+ html .app .boardTools .x{font-size:14px;padding-inline:9px}
+ html .app .boardTools{margin-bottom:8px}
+ html .capture [data-day=find]:first-child{width:38px}
+ html .filters .chip{font-size:13px;padding-inline:9px}
+ html .waitForm{padding:11px}
+ html .waitForm .grid{grid-template-columns:1fr 1fr}
+ html .waitOptions .chip{font-size:12px}
+ html .cashBar .cashSwitch .x{font-size:12px;padding-inline:6px}
+ html .cashBar .cashSwitch{flex-wrap:nowrap}
+ html .cashBar{flex-wrap:wrap}
+html .list .row .pill{max-width:26%;white-space:normal;text-align:center}
+}
+@media(max-width:365px){
+ html .app .boardTools .x{font-size:13px;padding-inline:7px}
+ html .app .dailyHead .x{padding-inline:8px;font-size:12px}
+ html .app .dailyHead .x svg{width:16px}
+ html .app .dailyHead h2{font-size:21px}
+ html .app .capture #q-input{font-size:14px}
+ html #prefs button.x{padding-inline:4px;min-width:35px}
+ html .cashBar .cashSwitch{flex-wrap:wrap}
+ html dialog{padding:13px}
+}
+.toast{width:max-content;pointer-events:none}.toast button{pointer-events:auto}.toast span{overflow-wrap:anywhere;max-height:4.5em;overflow:hidden}
+@media(max-width:540px){html main .board{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
+#oneReminder:empty{display:none}
+#oneReminder .x{width:100%;text-align:center}
+@media(max-width:365px){
+ html[data-palette] .app nav.tabs button:not(#mic){font-size:10px}
+ html .nextMeeting small{font-size:12px}
+}
+
+.clipActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.clipActions .x{font-size:13px}
+#whenSummary{font-size:13px;color:var(--accent);font-weight:600;min-height:1em}
